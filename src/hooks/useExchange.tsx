@@ -27,8 +27,9 @@ export const useExchange = ({
   const [exchangeAmount, setExchangeAmount] = useState("");
   const [exchangeDirection, setExchangeDirection] = useState<ExchangeDirection>('eth_to_usdt');
   const [estimatedResult, setEstimatedResult] = useState<number | null>(null);
-  const [exchangeRate, setExchangeRate] = useState<number>(2074);
-  const [isLoadingRate, setIsLoadingRate] = useState(false);
+  // null until the rate is loaded, and again whenever it can't be obtained
+  const [exchangeRate, setExchangeRate] = useState<number | null>(null);
+  const [isLoadingRate, setIsLoadingRate] = useState(true);
   const { toast } = useToast();
   
   const reverseExchangeRate = calculateReverseRate(exchangeRate);

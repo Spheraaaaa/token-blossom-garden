@@ -113,6 +113,11 @@ export const rateLimitCheck = (key: string, maxRequests: number, windowMs: numbe
   // Add current request
   requests.push(now);
   localStorage.setItem(`rateLimit_${key}`, JSON.stringify(requests));
-  
+
   return true;
+};
+
+/** Forgets the attempts counted under `key`. Called after a success, so only failures add up. */
+export const rateLimitReset = (key: string) => {
+  localStorage.removeItem(`rateLimit_${key}`);
 };

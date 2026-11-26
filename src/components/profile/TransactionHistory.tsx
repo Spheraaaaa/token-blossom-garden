@@ -2,48 +2,38 @@ import React, { useEffect, useRef } from "react";
 import { Panel } from "./Panel";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { ArrowUpRight, ArrowDownLeft, RotateCw, ShoppingCart, Tag } from "lucide-react";
 import type { Transaction } from "@/types/user";
 import { Spinner } from "@/components/ui/spinner";
+import { formatEth } from "@/lib/bids";
+import { formatDateTime, formatSlashDate } from "@/lib/walletFormat";
+
+const ON_HOLD = {
+  variant: "outline" as const,
+  className: "border-orange-500/30 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 hover:text-orange-400",
+  text: "On hold"
+};
+
+const PENDING = {
+  variant: "outline" as const,
+  className: "border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-400",
+  text: "Pending"
+};
 
 // Function to determine status color and text
 const getStatusDetails = (status: string, isFrozen: boolean, isFrozenExchange: boolean, type: string) => {
   // For exchange transactions, check if it's pending first
-  if (type === 'exchange' && status === 'pending') {
-    return {
-      variant: "outline" as const,
-      className: "border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-400",
-      text: "Pending"
-    };
-  }
+  if (type === 'exchange' && status === 'pending') return PENDING;
 
-  // For sale transactions, they should be shown as frozen if funds go to hold
-  if (type === 'sale' && isFrozen) {
-    return {
-      variant: "outline" as const,
-      className: "border-yellow-500/30 bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 hover:text-yellow-400",
-      text: "Frozen"
-    };
-  }
+  // A sale whose proceeds are still in the hold balance
+  if (type === 'sale' && isFrozen) return ON_HOLD;
 
-  // For frozen balance but not frozen exchange, show as Frozen
-  if (isFrozen && !isFrozenExchange) {
-    return {
-      variant: "outline" as const,
-      className: "border-yellow-500/30 bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 hover:text-yellow-400",
-      text: "Frozen"
-    };
-  }
+  // Held funds that are not being exchanged
+  if (isFrozen && !isFrozenExchange) return ON_HOLD;
 
-  // For exchange transactions from frozen balance, they're pending not frozen
-  if (isFrozenExchange) {
-    return {
-      variant: "outline" as const,
-      className: "border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-400",
-      text: "Pending"
-    };
-  }
+  // An exchange out of the hold balance is waiting to be processed, not held
+  if (isFrozenExchange) return PENDING;
+
   switch (status) {
     case "completed":
       return {
@@ -52,11 +42,7 @@ const getStatusDetails = (status: string, isFrozen: boolean, isFrozenExchange: b
         text: "Completed"
       };
     case "pending":
-      return {
-        variant: "outline" as const,
-        className: "border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-400",
-        text: "Pending"
-      };
+      return PENDING;
     case "processing":
       return {
         variant: "outline" as const,
@@ -121,20 +107,6 @@ const getTypeDetails = (type: string) => {
   }
 };
 
-// Function to get currency badge style
-const getCurrencyBadge = (currencyType: string) => {
-  if (currencyType === 'usdt') {
-    return {
-      text: "USDT",
-      className: "border-green-500/20 bg-green-500/5 text-green-400"
-    };
-  } else {
-    return {
-      text: "ETH",
-      className: "border-blue-500/20 bg-blue-500/5 text-blue-400"
-    };
-  }
-};
 interface TransactionHistoryProps {
   transactions: Transaction[];
   onLoadMore?: () => void;
@@ -147,7 +119,6 @@ export const TransactionHistory = ({
   isFetchingNext = false,
   hasMore = false
 }: TransactionHistoryProps) => {
-  const isMobile = useIsMobile();
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -172,21 +143,24 @@ export const TransactionHistory = ({
     return (
       <Panel title="Transaction History">
         <div className="py-8 text-center">
-          <p className="font-medium text-foreground">No transactions found</p>
-          <p className="mt-1 text-sm text-muted-foreground">Deposits, withdrawals, purchases and sales will appear here.</p>
+          <p className="font-medium text-foreground">No transactions yet</p>
+          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+            Deposits, withdrawals, purchases, sales and exchanges are listed here as they happen.
+          </p>
         </div>
       </Panel>
     );
   }
 
-  const cellX = "first:pl-5 last:pr-5 md:first:pl-7 md:last:pr-7";
+  const headClass = "h-11 text-xs font-medium text-muted-foreground";
+  const countLabel = `${transactions.length}${hasMore ? "+" : ""} ${transactions.length === 1 && !hasMore ? "transaction" : "transactions"}`;
 
   return (
     <Panel
       title="Transaction History"
       actions={
         <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium tabular-nums text-muted-foreground">
-          {transactions.length} transactions
+          {countLabel}
         </span>
       }
       bodyClassName="p-0 md:p-0"
@@ -195,10 +169,9 @@ export const TransactionHistory = ({
         <Table>
           <TableHeader>
             <TableRow className="border-b border-border hover:bg-transparent">
-              <TableHead className={`h-11 text-xs font-medium text-muted-foreground ${cellX}`}>Date</TableHead>
-              {!isMobile && <TableHead className={`h-11 text-xs font-medium text-muted-foreground ${cellX}`}>Type</TableHead>}
-              <TableHead className={`h-11 text-right text-xs font-medium text-muted-foreground ${cellX}`}>Amount</TableHead>
-              <TableHead className={`h-11 text-right text-xs font-medium text-muted-foreground ${cellX}`}>Status</TableHead>
+              <TableHead className={`${headClass} pl-5 md:pl-7`}>Transaction</TableHead>
+              <TableHead className={`${headClass} pr-5 text-right sm:pr-4`}>Amount</TableHead>
+              <TableHead className={`${headClass} hidden pr-5 text-right sm:table-cell md:pr-7`}>Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -207,46 +180,61 @@ export const TransactionHistory = ({
               const statusDetails = getStatusDetails(transaction.status, transaction.is_frozen || false, transaction.is_frozen_exchange || false, transaction.type);
               const isCredit = transaction.type === 'deposit' || transaction.type === 'sale';
               const isDebit = transaction.type === 'withdraw' || transaction.type === 'purchase';
+              const isExchange = transaction.type === 'exchange';
+
+              // currency_type names the currency of the amount, except for an exchange:
+              // there the amount is what was given and currency_type is what is received.
+              const named = transaction.currency_type === 'usdt' ? 'usdt' : 'eth';
+              const unit = isExchange ? (named === 'usdt' ? 'eth' : 'usdt') : named;
+              const amount = unit === 'usdt'
+                ? parseFloat(transaction.amount).toFixed(2)
+                : formatEth(transaction.amount);
+
+              const title = isExchange
+                ? `${typeDetails.label} ${unit.toUpperCase()} to ${named.toUpperCase()}`
+                : typeDetails.label;
+              const when = formatDateTime(transaction.raw_created_at) ?? transaction.created_at;
+              const heldUntil = statusDetails === ON_HOLD ? formatSlashDate(transaction.frozen_until) : null;
+
+              const status = (
+                <>
+                  <Badge variant={statusDetails.variant} className={`rounded-full px-2.5 py-0.5 text-xs ${statusDetails.className}`}>
+                    {statusDetails.text}
+                  </Badge>
+                  {heldUntil && <p className="mt-1 whitespace-nowrap text-xs text-muted-foreground">until {heldUntil}</p>}
+                </>
+              );
 
               return (
                 <TableRow key={transaction.id} className="border-b border-border/60 transition-colors hover:bg-muted/40">
-                  <TableCell className={`py-3.5 text-sm tabular-nums text-muted-foreground ${cellX}`}>
-                    {transaction.created_at}
-                  </TableCell>
-
-                  {!isMobile && (
-                    <TableCell className={`py-3.5 ${cellX}`}>
-                      <div className="flex items-center gap-2.5">
-                        <span className={`flex h-7 w-7 items-center justify-center rounded-full ${typeDetails.className}`}>
-                          {typeDetails.icon}
-                        </span>
-                        <span className="text-sm font-medium text-foreground">{typeDetails.label}</span>
-                      </div>
-                    </TableCell>
-                  )}
-
-                  <TableCell className={`py-3.5 text-right ${cellX}`}>
-                    <div className="flex items-center justify-end gap-2">
-                      {isMobile && (
-                        <span className={`flex h-6 w-6 items-center justify-center rounded-full ${typeDetails.className}`}>
-                          {typeDetails.icon}
-                        </span>
-                      )}
-                      <span
-                        className={`text-sm font-semibold tabular-nums ${
-                          isCredit ? 'text-accent' : isDebit ? 'text-red-400' : 'text-foreground'
-                        }`}
-                      >
-                        {isCredit ? '+' : isDebit ? '-' : ''}
-                        {parseFloat(transaction.amount).toFixed(transaction.currency_type === 'eth' ? 3 : 2)}
+                  <TableCell className="py-3.5 pl-5 md:pl-7">
+                    <div className="flex items-center gap-3">
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${typeDetails.className}`}>
+                        {typeDetails.icon}
                       </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground">{title}</p>
+                        <p className="text-xs tabular-nums text-muted-foreground">{when}</p>
+                      </div>
                     </div>
                   </TableCell>
 
-                  <TableCell className={`py-3.5 text-right ${cellX}`}>
-                    <Badge variant={statusDetails.variant} className={`rounded-full px-2.5 py-0.5 text-xs ${statusDetails.className}`}>
-                      {statusDetails.text}
-                    </Badge>
+                  <TableCell className="py-3.5 pr-5 text-right align-middle sm:pr-4">
+                    <p
+                      className={`whitespace-nowrap text-sm font-semibold tabular-nums ${
+                        isCredit ? 'text-accent' : isDebit ? 'text-red-400' : 'text-foreground'
+                      }`}
+                    >
+                      {isCredit ? '+' : isDebit ? '-' : ''}
+                      {amount}
+                      <span className="ml-1 font-medium text-muted-foreground">{unit.toUpperCase()}</span>
+                    </p>
+                    {/* On narrow screens the status sits under the amount instead of in its own column */}
+                    <div className="mt-1.5 sm:hidden">{status}</div>
+                  </TableCell>
+
+                  <TableCell className="hidden py-3.5 pr-5 text-right sm:table-cell md:pr-7">
+                    {status}
                   </TableCell>
                 </TableRow>
               );

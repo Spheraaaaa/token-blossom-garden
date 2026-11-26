@@ -6,12 +6,15 @@ interface EstimatedResultProps {
   estimatedResult: number | null;
   exchangeDirection: 'eth_to_usdt' | 'usdt_to_eth';
   accentColor?: string;
+  // false while the rate is unknown: no estimate can be shown then
+  isRateAvailable?: boolean;
 }
 
 export const EstimatedResult = ({
   estimatedResult,
   exchangeDirection,
-  accentColor = 'purple'
+  accentColor = 'purple',
+  isRateAvailable = true
 }: EstimatedResultProps) => {
   const getGlowEffect = () => {
     return accentColor === 'amber' 
@@ -58,7 +61,7 @@ export const EstimatedResult = ({
         
         <div className="flex items-center gap-2">
           <span className="text-xl font-semibold text-foreground">
-            {estimatedResult ? parseFloat(estimatedResult.toFixed(6)) : '0.00'}
+            {!isRateAvailable ? '—' : estimatedResult ? parseFloat(estimatedResult.toFixed(6)) : '0.00'}
           </span>
           <span className="text-sm text-primary px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20">
             {exchangeDirection === 'eth_to_usdt' ? 'USDT' : 'ETH'}

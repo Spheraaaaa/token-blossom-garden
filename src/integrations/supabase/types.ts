@@ -63,6 +63,7 @@ export type Database = {
         Row: {
           bid_amount: number
           bidder_address: string
+          bidder_id: string
           created_at: string | null
           id: string
           marketplace: string | null
@@ -72,6 +73,7 @@ export type Database = {
         Insert: {
           bid_amount: number
           bidder_address: string
+          bidder_id: string
           created_at?: string | null
           id?: string
           marketplace?: string | null
@@ -81,6 +83,7 @@ export type Database = {
         Update: {
           bid_amount?: number
           bidder_address?: string
+          bidder_id?: string
           created_at?: string | null
           id?: string
           marketplace?: string | null
@@ -297,6 +300,7 @@ export type Database = {
     }
     Functions: {
       accept_bid: { Args: { bid_id: string }; Returns: Json }
+      cancel_bid: { Args: { p_bid_id: string }; Returns: Json }
       decline_bid: { Args: { bid_id: string }; Returns: Json }
       exchange_to_usdt:
         | { Args: { amount: number }; Returns: Json }
@@ -317,9 +321,14 @@ export type Database = {
           total_withdrawals: number
         }[]
       }
+      place_bid: {
+        Args: { p_amount: number; p_nft_id: string }
+        Returns: Json
+      }
       process_expired_frozen_transactions: { Args: never; Returns: number }
       process_frozen_balances: { Args: never; Returns: undefined }
       purchase_nft: { Args: { nft_id: string }; Returns: Json }
+      release_matured_holds: { Args: never; Returns: Json }
       scheduled_process_expired_frozen_transactions: {
         Args: never
         Returns: undefined

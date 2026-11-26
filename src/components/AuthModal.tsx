@@ -22,7 +22,7 @@ import { supabase } from "@/lib/supabase";
 import { useNavigate } from "react-router-dom";
 import { KeyRound, Mail, User } from "lucide-react";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
-import { validateEmail, validatePassword, sanitizeText, rateLimitCheck } from "@/utils/validation";
+import { validateEmail, validatePassword, sanitizeText, rateLimitCheck, rateLimitReset } from "@/utils/validation";
 
 interface AuthModalProps {
   trigger: React.ReactNode;
@@ -76,6 +76,9 @@ export const AuthModal = ({ trigger }: AuthModalProps) => {
 
         if (error) throw error;
 
+        // Signing in and out repeatedly must not lock the form: only failed attempts count
+        rateLimitReset('auth_attempt');
+
         setIsOpen(false);
         navigate("/profile");
       } else {
@@ -124,6 +127,8 @@ export const AuthModal = ({ trigger }: AuthModalProps) => {
           });
 
           if (signInError) throw signInError;
+
+          rateLimitReset('auth_attempt');
 
           setIsOpen(false);
           navigate("/profile");

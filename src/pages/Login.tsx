@@ -7,7 +7,7 @@ import { notifications } from "@/utils/notifications";
 import { supabase } from "@/lib/supabase";
 import { useNavigate, Link } from "react-router-dom";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
-import { validateEmail, rateLimitCheck } from "@/utils/validation";
+import { validateEmail, rateLimitCheck, rateLimitReset } from "@/utils/validation";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { BrandMark } from "@/components/BrandLogo";
@@ -72,6 +72,9 @@ const Login = () => {
       });
 
       if (error) throw error;
+
+      // Signing in and out repeatedly must not lock the form: only failed attempts count
+      rateLimitReset('login_attempt');
 
       // Check if there's a redirect URL stored in localStorage
       const redirectPath = localStorage.getItem('redirectAfterLogin');

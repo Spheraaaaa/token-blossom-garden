@@ -12,6 +12,7 @@ import { PurchaseButton } from "@/components/nft/PurchaseButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ActiveBids from "@/components/nft/ActiveBids";
+import { BidPanel } from "@/components/nft/BidPanel";
 import type { NFT } from "@/types/nft";
 import { useState, useEffect } from "react"; 
 import { motion } from "framer-motion";
@@ -274,8 +275,19 @@ const NFTDetail = () => {
               )}
             </motion.div>
 
+            {/* Offers go to a seller, so only NFTs listed by another user can be bid on */}
+            {user && nft.owner_id && isForSale && !isOwned && (
+              <motion.div variants={itemVariants}>
+                <BidPanel
+                  nftId={nft.id}
+                  userId={user.id}
+                  balance={userData ? Number(userData.balance ?? 0) : null}
+                />
+              </motion.div>
+            )}
+
             <motion.div variants={itemVariants}>
-              <NFTDetails 
+              <NFTDetails
                 tokenStandard={nft.token_standard}
                 properties={nft.properties}
               />

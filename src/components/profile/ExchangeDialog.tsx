@@ -122,9 +122,10 @@ export const ExchangeDialog = ({
           />
           
           <EstimatedResult 
-            estimatedResult={estimatedResult} 
-            exchangeDirection={exchangeDirection} 
+            estimatedResult={estimatedResult}
+            exchangeDirection={exchangeDirection}
             accentColor={accent}
+            isRateAvailable={exchangeRate !== null}
           />
           
           <ExchangeDetails 

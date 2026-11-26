@@ -1,7 +1,10 @@
 import { TransactionHistory } from "./TransactionHistory";
 import { WalletBalance } from "./WalletBalance";
 import { TransactionButtons } from "./TransactionButtons";
+import { MyBids } from "./MyBids";
 import { Panel } from "./Panel";
+import { useWalletSummary } from "@/hooks/useWallet";
+import { formatUsd } from "@/lib/walletFormat";
 import type { UserData, Transaction, FrozenBalanceInfo } from "@/types/user";
 
 interface WalletTabProps {
@@ -15,6 +18,8 @@ interface WalletTabProps {
   onLoadMore?: () => void;
   isFetchingNext?: boolean;
   hasMore?: boolean;
+  /** Called when a cancelled bid returned its reserve, so the balances need a reload. */
+  onBalanceChanged?: () => void;
 }
 
 export const WalletTab = ({
@@ -27,11 +32,21 @@ export const WalletTab = ({
   setExchangeType,
   onLoadMore,
   isFetchingNext,
-  hasMore
+  hasMore,
+  onBalanceChanged
 }: WalletTabProps) => {
+  const summary = useWalletSummary(userData);
+
+  // Without a rate there is no dollar estimate, only the balances themselves
+  const description = !summary.usd
+    ? "Your balances in ETH and USDT"
+    : summary.usd.total > 0
+      ? `Estimated total ${formatUsd(summary.usd.total)} at 1 ETH ≈ ${formatUsd(summary.rate ?? 0)}`
+      : "Your wallet is empty. Deposit ETH to start buying and bidding.";
+
   return (
     <div className="space-y-6">
-      <Panel title="Wallet" actions={<TransactionButtons />}>
+      <Panel title="Wallet" description={description} actions={<TransactionButtons />}>
         <WalletBalance
           userData={userData}
           frozenBalanceDetails={frozenBalanceDetails}
@@ -39,8 +54,12 @@ export const WalletTab = ({
           setShowFrozenDetails={setShowFrozenDetails}
           setIsExchangeDialogOpen={setIsExchangeDialogOpen}
           setExchangeType={setExchangeType}
+          summary={summary}
+          transactions={transactions}
         />
       </Panel>
+
+      <MyBids userId={userData?.id} onBalanceChanged={onBalanceChanged} />
 
       <TransactionHistory
         transactions={transactions}

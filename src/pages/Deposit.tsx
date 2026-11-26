@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { CountdownTimer } from "@/components/CountdownTimer";
 import { Loader2, HelpCircle, ExternalLink, ArrowLeft, ArrowDownCircle, Copy, CheckCircle, AlertCircle, Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -94,10 +93,9 @@ const Deposit = () => {
     setStep('hash');
   };
 
-  const handleCancel = (shouldResetTimer: boolean = false) => {
-    if (shouldResetTimer) {
-      localStorage.removeItem('countdownEndTime');
-    }
+  const handleCancel = () => {
+    // Left behind by the countdown this page used to show
+    localStorage.removeItem('countdownEndTime');
     navigate('/profile');
   };
 
@@ -199,16 +197,6 @@ const Deposit = () => {
                       <p className="text-center text-sm text-foreground font-medium">
                         Request created for {depositAmount} ETH
                       </p>
-                      
-                      <div className="mt-3 bg-muted/30 rounded-lg p-2">
-                        <div className="flex justify-between items-center text-xs text-muted-foreground">
-                          <span>Time remaining</span>
-                          <span>Complete deposit before timer ends</span>
-                        </div>
-                        <div className="mt-1">
-                          <CountdownTimer endTime={new Date(new Date().getTime() + 30 * 60000).toISOString()} />
-                        </div>
-                      </div>
                     </div>
                     
                     <div className="space-y-3 mt-4">
@@ -233,12 +221,6 @@ const Deposit = () => {
                         <div className="mt-2 text-xs text-muted-foreground flex items-center gap-1">
                           <AlertCircle className="h-3 w-3" />
                           ERC-20 Network Only
-                        </div>
-                      </div>
-                      <div className="text-xs text-muted-foreground bg-muted/20 p-3 rounded-lg border border-border/50">
-                        <div className="flex items-start gap-2">
-                          <AlertCircle className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground mt-0.5" />
-                          <p>If you have already transferred Ethereum, but the timer has expired, the funds will be credited back to your original wallet.</p>
                         </div>
                       </div>
                     </div>
@@ -278,7 +260,7 @@ const Deposit = () => {
                       <Button 
                         variant="outline"
                         className="flex-1"
-                        onClick={() => handleCancel(true)}
+                        onClick={handleCancel}
                       >
                         Cancel
                       </Button>

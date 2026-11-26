@@ -25,8 +25,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>As NFT technology continues to mature, we can expect to see more innovative applications and use cases emerge. The future of NFTs looks promising, with ongoing developments in functionality, accessibility, and sustainability.</p>
     `,
-    author: "Alex Thompson",
-    date: "March 15, 2024",
+    author: "pixelnomad",
+    date: "March 15, 2026",
     readTime: "5 min read",
     category: "Technology",
     image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=800",
@@ -52,8 +52,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>Collecting digital art can be a rewarding experience. With the right knowledge and tools, you can build a collection that reflects your taste and passion for art.</p>
     `,
-    author: "Sarah Chen",
-    date: "March 12, 2024",
+    author: "mintedmira",
+    date: "March 12, 2026",
     readTime: "7 min read",
     category: "Guide",
     image: "https://images.unsplash.com/photo-1559336197-ded8aaa244bc?auto=format&fit=crop&q=80&w=800",
@@ -79,8 +79,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>Understanding blockchain security is essential for anyone involved in the digital asset space. By leveraging its unique features, we can create a more secure digital future.</p>
     `,
-    author: "Michael Garcia",
-    date: "March 10, 2024",
+    author: "hashguard77",
+    date: "March 10, 2026",
     readTime: "6 min read",
     category: "Security",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800",
@@ -106,8 +106,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>The rise of digital art marketplaces is reshaping the art landscape. As they continue to evolve, they will play a significant role in the future of art and creativity.</p>
     `,
-    author: "Emma Wilson",
-    date: "March 8, 2024",
+    author: "artloop_",
+    date: "March 8, 2026",
     readTime: "8 min read",
     category: "Market",
     image: "https://images.unsplash.com/photo-1569242840510-5c2efa57c638?auto=format&fit=crop&q=80&w=800",
@@ -133,8 +133,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>NFT gaming is paving the way for a new era of entertainment. By embracing this technology, we can create more engaging and rewarding gaming experiences.</p>
     `,
-    author: "David Park",
-    date: "March 5, 2024",
+    author: "questbyte",
+    date: "March 5, 2026",
     readTime: "10 min read",
     category: "Gaming",
     image: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?auto=format&fit=crop&q=80&w=800",
@@ -160,8 +160,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>As the NFT space evolves, addressing environmental concerns will be vital for its sustainability. By adopting innovative solutions, we can create a more eco-friendly future.</p>
     `,
-    author: "Lisa Green",
-    date: "March 3, 2024",
+    author: "mossyledger",
+    date: "March 3, 2026",
     readTime: "9 min read",
     category: "Environment",
     image: "https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&q=80&w=800",
@@ -187,8 +187,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>As the NFT market grows, understanding authentication and verification will be vital for buyers and sellers alike. By prioritizing these practices, we can foster a more trustworthy ecosystem.</p>
     `,
-    author: "James Chen",
-    date: "March 1, 2024",
+    author: "0xverity",
+    date: "March 1, 2026",
     readTime: "6 min read",
     category: "Security",
     image: "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&q=80&w=800",
@@ -214,8 +214,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>Curating a digital art collection is a rewarding experience. By implementing these strategies, you can create a collection that reflects your passion for art.</p>
     `,
-    author: "Maria Rodriguez",
-    date: "February 28, 2024",
+    author: "curatrix",
+    date: "February 28, 2026",
     readTime: "7 min read",
     category: "Guide",
     image: "https://images.unsplash.com/photo-1561998338-13ad7883b20f?auto=format&fit=crop&q=80&w=800",
@@ -241,8 +241,8 @@ const blogPosts = [
       <h2>Conclusion</h2>
       <p>The future of digital ownership is bright. By embracing these changes, we can create a more equitable and accessible digital landscape.</p>
     `,
-    author: "Thomas Wright",
-    date: "February 25, 2024",
+    author: "chainowl",
+    date: "February 25, 2026",
     readTime: "8 min read",
     category: "Technology",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",

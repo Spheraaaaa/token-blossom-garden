@@ -173,6 +173,11 @@ const Profile = () => {
           return;
         }
         
+        // Sales whose hold period has ended move from the hold balance to the available
+        // one before anything is read. A failure here must not block the page: the
+        // background job in the database does the same release.
+        await supabase.rpc('release_matured_holds');
+
         const { data: totalsData, error: totalsError } = await supabase.rpc(
           'get_user_transaction_totals',
           { user_uuid: currentUser.id }
@@ -294,6 +299,28 @@ const Profile = () => {
     };
   }, []);
 
+  // Reloads the four balances after an operation that moved money (e.g. a cancelled bid)
+  const refreshBalances = async () => {
+    if (!user?.id) return;
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('balance, usdt_balance, frozen_balance, frozen_usdt_balance')
+      .eq('user_id', user.id)
+      .single();
+
+    // On failure the balances already on screen stay as they are
+    if (error || !data) return;
+
+    setUserData(prev => prev ? {
+      ...prev,
+      balance: data.balance?.toString() || "0.0",
+      usdt_balance: data.usdt_balance?.toString() || "0.0",
+      frozen_balance: data.frozen_balance?.toString() || "0.0",
+      frozen_usdt_balance: data.frozen_usdt_balance?.toString() || "0.0"
+    } : prev);
+  };
+
   const fetchMoreTransactions = async () => {
     if (isFetchingNext || !hasMore) return;
     try {
@@ -389,7 +416,8 @@ const Profile = () => {
 
       <div className="container relative mx-auto px-4 sm:px-6 pt-8 pb-16 md:pt-12">
         <Tabs defaultValue="profile" className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          {/* min-w-0 lets the tab strip scroll inside the column instead of widening the page on phones */}
+          <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <ProfileHeader userData={userData} handleAvatarUpload={handleAvatarUpload} />
 
             <TabsList
@@ -430,6 +458,7 @@ const Profile = () => {
                 onLoadMore={fetchMoreTransactions}
                 isFetchingNext={isFetchingNext}
                 hasMore={hasMore}
+                onBalanceChanged={refreshBalances}
               />
             </TabsContent>
 

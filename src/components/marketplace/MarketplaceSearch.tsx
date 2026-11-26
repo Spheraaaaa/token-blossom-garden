@@ -17,6 +17,7 @@ interface MarketplaceSearchProps {
 }
 
 const sortOptions = [
+  { value: "random", label: "Random" },
   { value: "newest", label: "Newest First" },
   { value: "oldest", label: "Oldest First" },
   { value: "price-asc", label: "Price: Low to High" },

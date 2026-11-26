@@ -39,11 +39,13 @@ export const ExchangeDetails = ({
             <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
             <span className="text-sm text-muted-foreground">Loading...</span>
           </div>
+        ) : exchangeRate === null || reverseExchangeRate === null ? (
+          <span className="text-sm text-muted-foreground">Unavailable right now</span>
         ) : (
           <span className="text-sm font-medium text-foreground">
-            {exchangeDirection === 'eth_to_usdt' 
-              ? `1 ETH ≈ ${exchangeRate?.toFixed(2)} USDT` 
-              : `1 USDT ≈ ${reverseExchangeRate?.toFixed(6)} ETH`
+            {exchangeDirection === 'eth_to_usdt'
+              ? `1 ETH ≈ ${exchangeRate.toFixed(2)} USDT`
+              : `1 USDT ≈ ${reverseExchangeRate.toFixed(6)} ETH`
             }
           </span>
         )}
