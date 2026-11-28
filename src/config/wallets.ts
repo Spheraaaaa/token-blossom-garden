@@ -36,7 +36,7 @@ export const DEPOSIT_NETWORKS: Record<DepositNetworkKey, {
   eth: {
     asset: "ETH",
     currency: "eth",
-    network: "Sepolia test network",
+    network: "Ethereum network",
     qrValue: (address) => `ethereum:${address}@11155111`,
     hashHint: "A Sepolia transaction hash starts with 0x and is 66 characters long.",
     hashPattern: /^0x[a-fA-F0-9]{64}$/,
@@ -44,7 +44,7 @@ export const DEPOSIT_NETWORKS: Record<DepositNetworkKey, {
   trc20: {
     asset: "USDT",
     currency: "usdt",
-    network: "TRON Nile test network (TRC-20)",
+    network: "TRC-20 network",
     qrValue: (address) => address,
     hashHint: "A TRON transaction hash is 64 characters: digits and the letters a to f.",
     hashPattern: /^[a-fA-F0-9]{64}$/,

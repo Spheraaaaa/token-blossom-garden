@@ -132,29 +132,6 @@ const Deposit = () => {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           <Panel
             title="Deposit"
-            description="Send test funds to the address below, then confirm the transfer with its transaction hash"
-            footer={
-              <>
-                <p className="text-sm text-muted-foreground">
-                  The hash is how your transfer is matched to your account
-                </p>
-                <Button
-                  type="submit"
-                  form="deposit-form"
-                  disabled={!address || !transactionHash || isSubmitting}
-                  className={submitClass}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Processing...
-                    </>
-                  ) : (
-                    "Confirm deposit"
-                  )}
-                </Button>
-              </>
-            }
           >
             <form id="deposit-form" onSubmit={handleSubmit} className="space-y-8">
               {/* Network */}
@@ -241,53 +218,10 @@ const Deposit = () => {
                     {copied ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
                     {copied ? "Copied" : "Copy address"}
                   </Button>
-                  <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-amber-200">
-                    <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-                    <span>
-                      Test network only. This is a demo: do not send real {network.asset} to this address.
-                    </span>
-                  </p>
                 </div>
               </div>
 
               {/* Hash */}
-              <div>
-                <label htmlFor="deposit-hash" className="text-sm font-medium text-foreground">
-                  Transaction hash
-                </label>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  After you send the transfer, your wallet shows its hash (also called transaction ID). Paste it here.
-                </p>
-                <Input
-                  id="deposit-hash"
-                  value={transactionHash}
-                  onChange={(e) => setTransactionHash(e.target.value)}
-                  placeholder={selectedNetwork === "eth" ? "0x..." : "Transaction ID"}
-                  autoComplete="off"
-                  spellCheck={false}
-                  aria-describedby="deposit-hash-hint"
-                  className="mt-2 h-12 font-mono text-sm"
-                />
-                <p
-                  id="deposit-hash-hint"
-                  className={`mt-2 flex items-start gap-2 text-sm ${
-                    !hasHash ? "text-muted-foreground" : hashLooksValid ? "text-accent" : "text-amber-200"
-                  }`}
-                >
-                  {hasHash && (hashLooksValid ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  ))}
-                  <span>
-                    {!hasHash
-                      ? network.hashHint
-                      : hashLooksValid
-                        ? "The format is right."
-                        : `Check the hash. ${network.hashHint}`}
-                  </span>
-                </p>
-              </div>
             </form>
           </Panel>
 
@@ -295,8 +229,7 @@ const Deposit = () => {
             <Panel title="How it works">
               <ol className="space-y-5 text-sm">
                 {[
-                  ["Send test funds", `Scan the QR code or copy the address in a wallet set to the ${network.network}.`],
-                  ["Paste the transaction hash", "Your wallet shows it once the transfer is sent."],
+                  ["Send funds", `Scan the QR code or copy the address in a wallet set to the ${network.network}.`],
                   ["Wait for confirmation", "The request appears in your transaction history as Pending. The team checks the transaction and credits the amount it carries."],
                 ].map(([title, text], index) => (
                   <li key={title} className="flex gap-3">
