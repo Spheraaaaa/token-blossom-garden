@@ -1,12 +1,14 @@
 import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X } from "lucide-react"
+import { AlertCircle, AlertTriangle, Bell, CheckCircle2, Info, X, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 const ToastProvider = ToastPrimitives.Provider
 
+// Under the header, at the top right: the bottom of the window belongs to the demo
+// notice and to the bars that stick above it.
 const ToastViewport = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Viewport>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Viewport>
@@ -14,7 +16,7 @@ const ToastViewport = React.forwardRef<
   <ToastPrimitives.Viewport
     ref={ref}
     className={cn(
-      "fixed bottom-[env(safe-area-inset-bottom)] left-1/2 z-[100] flex w-full -translate-x-1/2 flex-col gap-2 p-2 sm:bottom-0 sm:right-0 sm:left-auto sm:translate-x-0 sm:flex-col sm:p-4 md:max-w-[420px] max-w-[92%]",
+      "fixed inset-x-0 top-[4.5rem] z-[100] flex max-h-[calc(100dvh-5.5rem)] flex-col gap-2 p-3 outline-none sm:left-auto sm:right-0 sm:top-20 sm:w-full sm:max-w-[400px] sm:p-4",
       className
     )}
     {...props}
@@ -22,17 +24,18 @@ const ToastViewport = React.forwardRef<
 ))
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName
 
+// Every kind of toast is the same card. The kind is told by the icon, its colour and the
+// colour of the timer line: tinted backgrounds made the text hard to read.
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-xl border border-border/40 p-6 pr-10 shadow-2xl backdrop-blur-xl transition-all duration-500 data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full hover:shadow-3xl",
+  "group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-2xl border border-border bg-popover p-4 pr-12 text-popover-foreground shadow-xl shadow-black/50 data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[swipe=end]:animate-out sm:data-[state=open]:slide-in-from-right-full",
   {
     variants: {
       variant: {
-        default: "bg-card/80 text-card-foreground border-l-4 border-l-primary shadow-primary/10",
-        destructive:
-          "bg-destructive/10 text-destructive-foreground border-l-4 border-l-destructive shadow-destructive/20",
-        success: "bg-accent/10 text-accent-foreground border-l-4 border-l-accent shadow-accent/20",
-        warning: "bg-orange-500/10 text-orange-200 border-l-4 border-l-orange-500 shadow-orange-500/20",
-        info: "bg-blue-500/10 text-blue-200 border-l-4 border-l-blue-500 shadow-blue-500/20",
+        default: "",
+        destructive: "",
+        success: "",
+        warning: "",
+        info: "",
       },
     },
     defaultVariants: {
@@ -40,6 +43,16 @@ const toastVariants = cva(
     },
   }
 )
+
+type ToastVariant = NonNullable<VariantProps<typeof toastVariants>["variant"]>
+
+const VARIANT_LOOK: Record<ToastVariant, { icon: LucideIcon; chip: string; line: string }> = {
+  default: { icon: Bell, chip: "bg-primary/15 text-primary", line: "bg-primary/70" },
+  destructive: { icon: AlertCircle, chip: "bg-red-500/15 text-red-400", line: "bg-red-400/80" },
+  success: { icon: CheckCircle2, chip: "bg-emerald-500/15 text-emerald-400", line: "bg-emerald-400/80" },
+  warning: { icon: AlertTriangle, chip: "bg-amber-500/15 text-amber-400", line: "bg-amber-400/80" },
+  info: { icon: Info, chip: "bg-sky-500/15 text-sky-400", line: "bg-sky-400/80" },
+}
 
 const Toast = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Root>,
@@ -56,6 +69,27 @@ const Toast = React.forwardRef<
 })
 Toast.displayName = ToastPrimitives.Root.displayName
 
+const ToastIcon = ({ variant }: { variant?: ToastVariant | null }) => {
+  const { icon: Icon, chip } = VARIANT_LOOK[variant ?? "default"]
+  return (
+    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", chip)} aria-hidden="true">
+      <Icon className="h-[18px] w-[18px]" />
+    </span>
+  )
+}
+
+/** A line along the bottom that runs out as the toast's time does; it waits while the toast is hovered */
+const ToastProgress = ({ variant, duration }: { variant?: ToastVariant | null; duration: number }) => (
+  <span
+    aria-hidden="true"
+    className={cn(
+      "absolute inset-x-0 bottom-0 h-0.5 origin-left group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:hidden",
+      VARIANT_LOOK[variant ?? "default"].line
+    )}
+    style={{ animation: `toast-progress ${duration}ms linear forwards` }}
+  />
+)
+
 const ToastAction = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Action>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Action>
@@ -63,7 +97,7 @@ const ToastAction = React.forwardRef<
   <ToastPrimitives.Action
     ref={ref}
     className={cn(
-      "inline-flex h-8 shrink-0 items-center justify-center rounded-lg border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-full border border-border bg-transparent px-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
       className
     )}
     {...props}
@@ -77,14 +111,15 @@ const ToastClose = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Close
     ref={ref}
+    aria-label="Close"
     className={cn(
-      "absolute right-3 top-3 rounded-lg p-1.5 text-foreground/50 opacity-0 transition-all duration-200 hover:text-foreground hover:bg-secondary/50 focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:hover:bg-red-900/20 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      "absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       className
     )}
     toast-close=""
     {...props}
   >
-    <X className="h-4 w-4" />
+    <X className="h-4 w-4" aria-hidden="true" />
   </ToastPrimitives.Close>
 ))
 ToastClose.displayName = ToastPrimitives.Close.displayName
@@ -95,7 +130,7 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Title
     ref={ref}
-    className={cn("text-sm font-semibold tracking-tight mb-1", className)}
+    className={cn("text-sm font-semibold leading-5 text-foreground", className)}
     {...props}
   />
 ))
@@ -107,7 +142,7 @@ const ToastDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Description
     ref={ref}
-    className={cn("text-sm opacity-90 leading-relaxed", className)}
+    className={cn("mt-0.5 break-words text-sm leading-5 text-muted-foreground", className)}
     {...props}
   />
 ))
@@ -123,6 +158,8 @@ export {
   ToastProvider,
   ToastViewport,
   Toast,
+  ToastIcon,
+  ToastProgress,
   ToastTitle,
   ToastDescription,
   ToastClose,

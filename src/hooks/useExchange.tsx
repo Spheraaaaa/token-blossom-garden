@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { UserData, Transaction } from "@/types/user";
 import { useToast } from "@/hooks/use-toast";
+import { notifyFailure } from "@/utils/notifications";
 import { 
   fetchExchangeRate, 
   calculateReverseRate, 
@@ -59,15 +60,6 @@ export const useExchange = ({
     setExchangeAmount("");
   };
   
-  // Get available balance based on exchange direction and type
-  const getAvailableBalance = () => {
-    if (exchangeDirection === 'eth_to_usdt') {
-      return `${Number(exchangeType === 'regular' ? userData?.balance || 0 : userData?.frozen_balance || 0).toFixed(4)} ETH`;
-    } else {
-      return `${Number(exchangeType === 'regular' ? userData?.usdt_balance || 0 : userData?.frozen_usdt_balance || 0).toFixed(2)} USDT`;
-    }
-  };
-  
   // Handle exchange submission
   const handleExchange = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,8 +68,8 @@ export const useExchange = ({
     // Validation
     if (exchangeAmountNum <= 0) {
       toast({
-        title: "Error",
-        description: "Please enter a valid amount greater than 0",
+        title: "Enter an amount",
+        description: "The amount to exchange must be greater than 0.",
         variant: "destructive"
       });
       return false;
@@ -90,8 +82,8 @@ export const useExchange = ({
       
       if (exchangeAmountNum > balanceNum) {
         toast({
-          title: "Insufficient funds",
-          description: `Your ${exchangeType === 'regular' ? '' : 'frozen '}ETH balance (${balanceNum} ETH) is less than the requested exchange amount`,
+          title: "Not enough ETH",
+          description: `You have ${balanceNum} ETH ${exchangeType === 'regular' ? 'available' : 'on hold'}, which is less than the amount to exchange.`,
           variant: "destructive"
         });
         return false;
@@ -102,8 +94,8 @@ export const useExchange = ({
       
       if (exchangeAmountNum > usdtBalanceNum) {
         toast({
-          title: "Insufficient funds",
-          description: `Your ${exchangeType === 'regular' ? '' : 'frozen '}USDT balance (${usdtBalanceNum} USDT) is less than the requested exchange amount`,
+          title: "Not enough USDT",
+          description: `You have ${usdtBalanceNum} USDT ${exchangeType === 'regular' ? 'available' : 'on hold'}, which is less than the amount to exchange.`,
           variant: "destructive"
         });
         return false;
@@ -163,11 +155,7 @@ export const useExchange = ({
       return true; // Return success status
     } catch (error) {
       console.error("Error processing exchange:", error);
-      toast({
-        title: "Error",
-        description: "Failed to process exchange. Please try again.",
-        variant: "destructive"
-      });
+      notifyFailure("Exchange not requested", "The request wasn't saved and your balance is unchanged. Please try again.", error);
       return false; // Return failure status
     }
   };
@@ -182,7 +170,6 @@ export const useExchange = ({
     isLoadingRate,
     fetchCurrentExchangeRate,
     toggleExchangeDirection,
-    getAvailableBalance,
     handleExchange
   };
 };

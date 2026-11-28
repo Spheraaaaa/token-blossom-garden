@@ -9,7 +9,9 @@ import { RadioGroup } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, Loader2, AlertCircle, CheckCircle2, ExternalLink } from "lucide-react";
 import { Panel } from "@/components/profile/Panel";
+import { TokenIcon } from "@/components/icons/TokenIcon";
 import { useToast } from "@/hooks/use-toast";
+import { notifyFailure } from "@/utils/notifications";
 import { supabase } from "@/lib/supabase";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
 import { fetchExchangeRate } from "@/utils/exchangeRate";
@@ -94,11 +96,7 @@ const Withdraw = () => {
         });
       } catch (error) {
         console.error("Error fetching user data:", error);
-        toast({
-          title: "Error",
-          description: "Failed to fetch balance data",
-          variant: "destructive"
-        });
+        notifyFailure("Balance not loaded", "We couldn't load your balance. Reload the page to try again.", error);
       } finally {
         setIsLoadingBalance(false);
       }
@@ -117,8 +115,8 @@ const Withdraw = () => {
 
     if (withdrawAmountNum <= 0) {
       toast({
-        title: "Error",
-        description: "Please enter a valid amount greater than 0",
+        title: "Enter an amount",
+        description: "The amount to withdraw must be greater than 0.",
         variant: "destructive"
       });
       return;
@@ -126,8 +124,8 @@ const Withdraw = () => {
 
     if (withdrawAmountNum > balanceNum) {
       toast({
-        title: "Insufficient funds",
-        description: `Your balance (${balanceNum} ${currencyLabel}) is less than the requested withdrawal amount`,
+        title: `Not enough ${currencyLabel}`,
+        description: `You have ${balanceNum} ${currencyLabel} available, which is less than the amount to withdraw.`,
         variant: "destructive"
       });
       return;
@@ -135,8 +133,8 @@ const Withdraw = () => {
 
     if (!withdrawWalletAddress) {
       toast({
-        title: "Error",
-        description: "Please enter a wallet address for the withdrawal",
+        title: "Enter a wallet address",
+        description: "Tell us which wallet the withdrawal should go to.",
         variant: "destructive"
       });
       return;
@@ -145,8 +143,8 @@ const Withdraw = () => {
     if (selectedCurrency === 'eth') {
       if (!withdrawWalletAddress.match(/^0x[a-fA-F0-9]{40}$/)) {
         toast({
-          title: "Invalid wallet address",
-          description: "Please enter a valid Ethereum wallet address",
+          title: "Check the wallet address",
+          description: "An Ethereum address starts with 0x and is 42 characters long.",
           variant: "destructive"
         });
         return;
@@ -154,8 +152,8 @@ const Withdraw = () => {
     } else {
       if (!withdrawWalletAddress.match(/^T[a-zA-Z0-9]{33}$/)) {
         toast({
-          title: "Invalid wallet address",
-          description: "Please enter a valid USDT (TRC-20) wallet address",
+          title: "Check the wallet address",
+          description: "A USDT (TRC-20) address starts with T and is 34 characters long.",
           variant: "destructive"
         });
         return;
@@ -187,11 +185,7 @@ const Withdraw = () => {
       navigate('/profile');
     } catch (error) {
       console.error("Error submitting withdrawal:", error);
-      toast({
-        title: "Error",
-        description: "Failed to process withdrawal. Please try again.",
-        variant: "destructive"
-      });
+      notifyFailure("Withdrawal not requested", "The request wasn't saved and your balance is unchanged. Please try again.", error);
     } finally {
       setIsLoading(false);
     }
@@ -236,12 +230,6 @@ const Withdraw = () => {
 
   return (
     <div className="relative min-h-screen">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[360px]"
-        style={{ background: "radial-gradient(50% 100% at 20% 0%, hsl(263 84% 74% / 0.10), transparent 70%)" }}
-      />
-
       <div className="container relative mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 md:pt-12">
         <Button
           variant="ghost"
@@ -302,13 +290,7 @@ const Withdraw = () => {
                             selected ? "border-primary/60 bg-primary/5" : "border-border hover:border-primary/30"
                           }`}
                         >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted" aria-hidden="true">
-                            {key === 'eth' ? (
-                              <img src="/lovable-uploads/7dcd0dff-e904-44df-813e-caf5a6160621.png" alt="" className="h-6 w-6" />
-                            ) : (
-                              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-usdt text-xs font-bold text-white">$</span>
-                            )}
-                          </span>
+                          <TokenIcon token={key} className="h-10 w-10" />
                           <span className="min-w-0 flex-1">
                             <span className="block font-medium text-foreground">{option.label}</span>
                             <span className="block truncate text-sm tabular-nums text-muted-foreground">
@@ -379,7 +361,7 @@ const Withdraw = () => {
                   </p>
                 ) : (
                   <p id="withdraw-amount-hint" className="mt-2 text-sm text-muted-foreground">
-                    Only your available balance can be withdrawn. Funds on hold or reserved in bids are not included.
+                    Only your available balance can be withdrawn. Funds on hold are not included.
                   </p>
                 )}
               </div>

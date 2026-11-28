@@ -1,10 +1,13 @@
 import React, { useState } from "react";
-import { CheckCircle2, Copy, Check, AlertCircle } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import { copyText } from "@/lib/clipboard";
+import { notifications } from "@/utils/notifications";
 import type { UserData } from "@/types/user";
-import { DEPOSIT_ADDRESSES } from "@/config/wallets";
+import { DEPOSIT_NETWORKS, type DepositNetworkKey } from "@/config/wallets";
+import { useDepositAddresses } from "@/hooks/useDepositAddresses";
 import { Panel } from "./Panel";
 
 interface ProfileInfoProps {
@@ -18,20 +21,28 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
   </div>
 );
 
-const AddressValue = ({ address, network }: { address: string; network: string }) => {
+const AddressValue = ({ address, network }: { address: string | null; network: string }) => {
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
-  const copy = () => {
-    navigator.clipboard.writeText(address);
+  const copy = async () => {
+    if (!address) return;
+    if (!(await copyText(address))) {
+      notifications.error.copyFailed(address);
+      return;
+    }
     setCopied(true);
-    toast({ title: "Address Copied", description: `${network} address copied to clipboard` });
+    toast({ title: "Address copied", description: `The ${network} address is in your clipboard.`, variant: "success" });
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className="flex items-center gap-2 rounded-xl border border-border bg-background/60 py-1.5 pl-4 pr-1.5">
-      <code className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">{address}</code>
+      {address ? (
+        <code className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">{address}</code>
+      ) : (
+        <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">Loading address…</span>
+      )}
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -40,6 +51,7 @@ const AddressValue = ({ address, network }: { address: string; network: string }
               size="icon"
               className="h-9 w-9 shrink-0 rounded-lg hover:bg-primary/10 hover:text-primary"
               onClick={copy}
+              disabled={!address}
               aria-label={`Copy ${network} address`}
             >
               {copied ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
@@ -55,6 +67,8 @@ const AddressValue = ({ address, network }: { address: string; network: string }
 };
 
 export const ProfileInfo = ({ userData }: ProfileInfoProps) => {
+  const { addresses } = useDepositAddresses(userData?.id);
+
   return (
     <Panel title="Profile Information" bodyClassName="py-2">
       <dl className="divide-y divide-border">
@@ -64,27 +78,14 @@ export const ProfileInfo = ({ userData }: ProfileInfoProps) => {
 
         <Row label="Country">{userData?.country}</Row>
 
-        <Row label="Verification Status">
-          {userData?.verified ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-accent ring-1 ring-inset ring-accent/25">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              Verified Account
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-3 py-1 text-sm font-medium text-orange-400 ring-1 ring-inset ring-orange-500/25">
-              <AlertCircle className="h-4 w-4" aria-hidden="true" />
-              Not Verified
-            </span>
-          )}
-        </Row>
-
-        <Row label="PureNFT Deposit Address — ETH (ERC-20)">
-          <AddressValue address={DEPOSIT_ADDRESSES.eth} network="Ethereum ERC-20" />
-        </Row>
-
-        <Row label="PureNFT Deposit Address — USDT (TRC-20)">
-          <AddressValue address={DEPOSIT_ADDRESSES.trc20} network="USDT TRC-20" />
-        </Row>
+        {(Object.keys(DEPOSIT_NETWORKS) as DepositNetworkKey[]).map((key) => (
+          <Row
+            key={key}
+            label={`PureNFT Deposit Address — ${DEPOSIT_NETWORKS[key].asset}, ${DEPOSIT_NETWORKS[key].network}`}
+          >
+            <AddressValue address={addresses ? addresses[key] : null} network={DEPOSIT_NETWORKS[key].network} />
+          </Row>
+        ))}
       </dl>
     </Panel>
   );

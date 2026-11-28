@@ -1,21 +1,27 @@
-import { useEffect, lazy, Suspense } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/lib/supabase";
+import { useEffect, useMemo, lazy, Suspense } from "react";
+import { itemPath, useMarketFeed } from "@/hooks/useMarketFeed";
+import { useEthUsdPrice, useMarketPulse } from "@/hooks/useOpenSeaCollections";
+import { formatAmount } from "@/lib/collectionFormat";
 import { HeroSection } from "@/components/home/HeroSection";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
+import { MarketTicker } from "@/components/home/MarketTicker";
+import type { Lot } from "@/components/home/LotSlider";
 
 // Lazy load non-critical components to improve TTI
-const StatsSection = lazy(() => import("@/components/home/StatsSection").then(module => ({ default: module.StatsSection })));
+const SpotlightBanners = lazy(() => import("@/components/home/SpotlightBanners").then(module => ({ default: module.SpotlightBanners })));
+const FreshNfts = lazy(() => import("@/components/home/FreshNfts").then(module => ({ default: module.FreshNfts })));
 const HowItWorksSection = lazy(() => import("@/components/home/HowItWorksSection").then(module => ({ default: module.HowItWorksSection })));
-const TrustIndicators = lazy(() => import("@/components/home/TrustIndicators").then(module => ({ default: module.TrustIndicators })));
-const Carousel = lazy(() => import("@/components/ui/carousel").then(module => ({ default: module.Carousel })));
-const CarouselContent = lazy(() => import("@/components/ui/carousel").then(module => ({ default: module.CarouselContent })));
-const CarouselItem = lazy(() => import("@/components/ui/carousel").then(module => ({ default: module.CarouselItem })));
-const CarouselNext = lazy(() => import("@/components/ui/carousel").then(module => ({ default: module.CarouselNext })));
-const CarouselPrevious = lazy(() => import("@/components/ui/carousel").then(module => ({ default: module.CarouselPrevious })));
-const NFTCard = lazy(() => import("@/components/NFTCard").then(module => ({ default: module.NFTCard })));
+const MarketBoard = lazy(() => import("@/components/home/MarketBoard").then(module => ({ default: module.MarketBoard })));
+const StatsSection = lazy(() => import("@/components/home/StatsSection").then(module => ({ default: module.StatsSection })));
+const ClosingBand = lazy(() => import("@/components/home/ClosingBand").then(module => ({ default: module.ClosingBand })));
+
+// Collections the page's freshly listed pieces are pulled from: one request each
+const FEED_COLLECTIONS = 6;
+// Pieces in the slider of the first screen: the newest listing of that many collections
+const HERO_LOTS = 5;
+// Pieces in the row further down
+const FRESH_PIECES = 10;
+// Collections on the ticker tape; the banners under it are picked from the same list
+const PULSE_SIZE = 12;
 
 const Index = () => {
   useEffect(() => {
@@ -23,7 +29,7 @@ const Index = () => {
     const title = "PureNFT: Buy & Sell NFTs | NFT Marketplace";
     document.title = title;
 
-    const descContent = "Discover, buy and sell NFTs on PureNFT — a secure NFT marketplace with verified artists and low fees.";
+    const descContent = "PureNFT: freshly listed NFTs and live market data on the top Ethereum collections, in one place.";
     let metaDesc = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     if (!metaDesc) {
       metaDesc = document.createElement('meta');
@@ -63,104 +69,74 @@ const Index = () => {
     };
   }, []);
 
-  // Defer featured NFTs query to not block initial render
-  const { data: featuredNFTs, isLoading: featuredLoading } = useQuery({
-    queryKey: ['featured-nfts'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('nfts')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(5);
+  // Single NFTs just put up for sale in the collections trending today: the same feed
+  // the marketplace shows, so going there from here costs no new requests
+  const feed = useMarketFeed("trending", FEED_COLLECTIONS);
+  const { price: ethUsd } = useEthUsdPrice();
+  const pulse = useMarketPulse(PULSE_SIZE);
 
-      if (error) throw error;
-      return data;
-    },
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    refetchOnWindowFocus: false,
-  });
+  // The newest listing of each collection, for the first screen
+  const heroLots = useMemo<Lot[]>(
+    () =>
+      feed.lots.slice(0, HERO_LOTS).flatMap((item) =>
+        item.imageUrl
+          ? [
+              {
+                id: item.key,
+                name: item.name,
+                image: item.largeImageUrl ?? item.imageUrl,
+                thumbnail: item.imageUrl,
+                price: formatAmount(item.price),
+                collection: item.collectionName,
+                href: itemPath(item),
+              },
+            ]
+          : [],
+      ),
+    [feed.lots],
+  );
+
+  // The row further down carries on where the slider stops
+  const freshItems = useMemo(() => {
+    const onShow = new Set(heroLots.map((lot) => lot.id));
+    return feed.items.filter((item) => !onShow.has(item.key)).slice(0, FRESH_PIECES);
+  }, [feed.items, heroLots]);
 
   return (
     <div className="relative min-h-screen bg-background">
       <section id="hero" aria-label="Hero">
-        <HeroSection />
+        <HeroSection lots={heroLots} isLoadingLots={feed.isPending} />
+      </section>
+
+      <section id="ticker" aria-label="Floor prices of today's top collections">
+        <MarketTicker rows={pulse.rows} isPending={pulse.isPending} />
       </section>
 
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
+        <section id="spotlight" aria-label="Collections leading the market today">
+          <SpotlightBanners rows={pulse.rows} isSettled={pulse.isSettled} />
+        </section>
+
+        <section id="fresh" aria-label="New in the marketplace" className="border-y border-border/60 bg-card/40">
+          <FreshNfts items={freshItems} isPending={feed.isPending} ethUsd={ethUsd} />
+        </section>
+
         <section id="how-it-works" aria-label="How it works">
           <HowItWorksSection />
         </section>
 
-        <section id="trust" aria-label="Trust indicators" className="border-y border-border/60 bg-card/40">
-          <TrustIndicators />
+        <section id="market-board" aria-label="Today's market ranking" className="border-y border-border/60 bg-card/40">
+          <MarketBoard rows={pulse.rows} isPending={pulse.isPending} isSettled={pulse.isSettled} />
         </section>
 
         <section id="stats" aria-label="Platform statistics">
           <StatsSection />
         </section>
+
+        <section id="closing" aria-label="Get started" className="border-t border-border/60">
+          <ClosingBand lots={heroLots} />
+        </section>
       </Suspense>
-
-      <section aria-labelledby="featured-heading" className="border-t border-border/60 bg-card/40">
-        <div className="container mx-auto px-4 sm:px-6 py-20 md:py-28">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl">
-              <h2 id="featured-heading" className="font-display text-3xl md:text-5xl font-bold text-foreground">
-                Discover Unique Digital Art
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                Explore extraordinary NFTs from talented creators around the world
-              </p>
-            </div>
-            <Link
-              to="/marketplace"
-              className="group inline-flex w-fit items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary"
-            >
-              Explore All Collections
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-12">
-            <Suspense
-              fallback={
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {[...Array(3)].map((_, i) => (
-                    <div key={i} className="rounded-2xl border border-border bg-card p-4">
-                      <Skeleton className="mb-4 aspect-square w-full rounded-xl" />
-                      <Skeleton className="h-5 w-3/4" />
-                      <Skeleton className="mt-3 h-4 w-1/2" />
-                    </div>
-                  ))}
-                </div>
-              }
-            >
-              <Carousel className="w-full" opts={{ align: "start" }}>
-                <CarouselContent className="-ml-5">
-                  {featuredLoading
-                    ? [...Array(3)].map((_, i) => (
-                        <CarouselItem key={i} className="pl-5 md:basis-1/2 lg:basis-1/3">
-                          <div className="rounded-2xl border border-border bg-card p-4">
-                            <Skeleton className="mb-4 aspect-square w-full rounded-xl" />
-                            <Skeleton className="h-5 w-3/4" />
-                            <Skeleton className="mt-3 h-4 w-1/2" />
-                          </div>
-                        </CarouselItem>
-                      ))
-                    : featuredNFTs?.map((nft) => (
-                        <CarouselItem key={nft.id} className="pl-5 md:basis-1/2 lg:basis-1/3">
-                          <NFTCard {...nft} />
-                        </CarouselItem>
-                      ))}
-                </CarouselContent>
-                <div className="mt-8 flex justify-end gap-3">
-                  <CarouselPrevious className="static translate-y-0 h-11 w-11 border-border bg-card hover:border-primary/50 hover:bg-card hover:text-primary" />
-                  <CarouselNext className="static translate-y-0 h-11 w-11 border-border bg-card hover:border-primary/50 hover:bg-card hover:text-primary" />
-                </div>
-              </Carousel>
-            </Suspense>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 -- The current definition of public.accept_bid lives in
--- supabase/migrations/20261126120000_real_bids.sql
+-- supabase/migrations/20261126140000_demo_bids.sql
 --
--- The version that used to be in this file credited the seller without charging a buyer.
--- It was replaced: a bid is now placed with place_bid, which reserves the amount from the
--- bidder's balance, and accept_bid turns that reserve into the payment.
+-- Bids are sample rows added in the database while the site runs as a demo.
+-- Accepting one credits the seller's hold balance with demo funds and works
+-- only while public.is_demo_mode() is true.

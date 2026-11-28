@@ -1,6 +1,12 @@
 // Display order for the marketplace: a fresh shuffle on every visit, with NFTs
 // shown during recent visits pushed to the end so each visit opens on different ones.
 
+/**
+ * Which NFTs the marketplace offers, as a PostgREST `or` filter: the ones nobody owns
+ * yet, and the ones their owner has put up for sale.
+ */
+export const MARKETPLACE_FILTER = "owner_id.is.null,for_sale.eq.true";
+
 const STORAGE_KEY = "marketplace:shown-history";
 const MAX_VISITS = 20;
 const MAX_TRACKED_IDS = 600;

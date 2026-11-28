@@ -262,7 +262,7 @@ const BlogPost = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-background/90">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 pt-24 pb-16">
         <motion.article 
           initial={{ opacity: 0 }}
@@ -276,7 +276,7 @@ const BlogPost = () => {
               alt={post.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+            <div className="absolute inset-0 bg-background/40" />
           </div>
 
           <div className="space-y-6">

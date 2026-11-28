@@ -1,4 +1,4 @@
 -- The current definition of public.decline_bid lives in
--- supabase/migrations/20261126120000_real_bids.sql
+-- supabase/migrations/20261126140000_demo_bids.sql
 --
--- Declining a bid now returns the reserved amount to the bidder's balance.
+-- Declining removes the sample bid.

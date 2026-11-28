@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
+import { notifyFailure } from "@/utils/notifications";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
 import { NFT } from "@/types/nft";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -104,11 +105,7 @@ const SellNFTPrice = () => {
     } catch (error) {
       setIsSubmitting(false);
       console.error("Error listing NFT:", error);
-      toast({
-        title: "Error listing NFT",
-        description: "There was an error listing your NFT for sale. Please try again.",
-        variant: "destructive",
-      });
+      notifyFailure("NFT not listed", "The listing wasn't saved, so the NFT is not for sale. Please try again.", error);
     }
   };
 

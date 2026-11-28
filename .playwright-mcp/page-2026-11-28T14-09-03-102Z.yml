@@ -1,0 +1,370 @@
+- generic [ref=f83e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=f83e4]:
+    - generic [ref=f83e6]:
+      - link "PureNFT home" [ref=f83e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f83e8]:
+          - img "PureNFT" [ref=f83e9]
+          - generic [ref=f83e12]: PureNFT
+      - navigation [ref=f83e13]:
+        - link "Home" [ref=f83e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=f83e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=f83e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=f83e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=f83e18]
+  - main [ref=f83e19]:
+    - generic [ref=f83e20]:
+      - region "Featured collections" [ref=f83e21]:
+        - generic [ref=f83e22]:
+          - generic [ref=f83e142]:
+            - paragraph [ref=f83e143]: Top by 24h volume
+            - heading "Bored Ape Yacht Club Verified on OpenSea" [level=2] [ref=f83e144]:
+              - generic [ref=f83e145]: Bored Ape Yacht Club
+              - img "Verified on OpenSea" [ref=f83e146]
+            - paragraph [ref=f83e149]: The Bored Ape Yacht Club is a collection of 10,000 unique Bored Ape NFTs— unique digital collectibles living on the Ethereum blockchain. Your Bored Ape doubles as your Yacht Club membership card, and grants access to members-only benefits, the first of which is access to THE BATHROOM, a collaborative graffiti board. Future areas and perks can be unlocked by the community through roadmap activation. Visit www.BoredApeYachtClub.com for more details.
+            - link "Explore Bored Ape Yacht Club" [ref=f83e150] [cursor=pointer]:
+              - /url: /collections/boredapeyachtclub
+          - generic [ref=f83e154]:
+            - list [ref=f83e155]:
+              - listitem [ref=f83e156]:
+                - button "RENGA Floor price 0.0584 ETH Up 23% 24h" [ref=f83e157] [cursor=pointer]:
+                  - generic [ref=f83e159]: RENGA
+                  - generic [ref=f83e160]:
+                    - generic [ref=f83e161]:
+                      - generic [ref=f83e162]: Floor price
+                      - text: 0.0584 ETH
+                    - generic [ref=f83e163]:
+                      - generic [ref=f83e164]:
+                        - generic [aria-hidden] [ref=f83e165]: ▲
+                        - generic [ref=f83e166]: Up
+                        - text: 23%
+                      - generic [ref=f83e167]: 24h
+              - listitem [ref=f83e168]:
+                - button "CryptoPunks Floor price 27.77 ETH Up 0.4% 24h" [ref=f83e169] [cursor=pointer]:
+                  - generic [ref=f83e171]: CryptoPunks
+                  - generic [ref=f83e172]:
+                    - generic [ref=f83e173]:
+                      - generic [ref=f83e174]: Floor price
+                      - text: 27.77 ETH
+                    - generic [ref=f83e175]:
+                      - generic [ref=f83e176]:
+                        - generic [aria-hidden] [ref=f83e177]: ▲
+                        - generic [ref=f83e178]: Up
+                        - text: 0.4%
+                      - generic [ref=f83e179]: 24h
+              - listitem [ref=f83e180]:
+                - button "Bored Ape Yacht Club Floor price 6 ETH Up 0.4% 24h" [active] [pressed] [ref=f83e181] [cursor=pointer]:
+                  - generic [ref=f83e183]: Bored Ape Yacht Club
+                  - generic [ref=f83e184]:
+                    - generic [ref=f83e185]:
+                      - generic [ref=f83e186]: Floor price
+                      - text: 6 ETH
+                    - generic [ref=f83e187]:
+                      - generic [ref=f83e188]:
+                        - generic [aria-hidden] [ref=f83e189]: ▲
+                        - generic [ref=f83e190]: Up
+                        - text: 0.4%
+                      - generic [ref=f83e191]: 24h
+              - listitem [ref=f83e192]:
+                - button "Mutant Ape Yacht Club Floor price 0.87 ETH Up 3.6% 24h" [ref=f83e193] [cursor=pointer]:
+                  - generic [ref=f83e195]: Mutant Ape Yacht Club
+                  - generic [ref=f83e196]:
+                    - generic [ref=f83e197]:
+                      - generic [ref=f83e198]: Floor price
+                      - text: 0.87 ETH
+                    - generic [ref=f83e199]:
+                      - generic [ref=f83e200]:
+                        - generic [aria-hidden] [ref=f83e201]: ▲
+                        - generic [ref=f83e202]: Up
+                        - text: 3.6%
+                      - generic [ref=f83e203]: 24h
+              - listitem [ref=f83e204]:
+                - button "Pudgy Penguins Floor price 2.089 ETH Down 1.6% 24h" [ref=f83e205] [cursor=pointer]:
+                  - generic [ref=f83e207]: Pudgy Penguins
+                  - generic [ref=f83e208]:
+                    - generic [ref=f83e209]:
+                      - generic [ref=f83e210]: Floor price
+                      - text: 2.089 ETH
+                    - generic [ref=f83e211]:
+                      - generic [ref=f83e212]:
+                        - generic [aria-hidden] [ref=f83e213]: ▼
+                        - generic [ref=f83e214]: Down
+                        - text: 1.6%
+                      - generic [ref=f83e215]: 24h
+              - listitem [ref=f83e216]:
+                - button "Argonauts Floor price 0.303 ETH Down 6.5% 24h" [ref=f83e217] [cursor=pointer]:
+                  - generic [ref=f83e219]: Argonauts
+                  - generic [ref=f83e220]:
+                    - generic [ref=f83e221]:
+                      - generic [ref=f83e222]: Floor price
+                      - text: 0.303 ETH
+                    - generic [ref=f83e223]:
+                      - generic [ref=f83e224]:
+                        - generic [aria-hidden] [ref=f83e225]: ▼
+                        - generic [ref=f83e226]: Down
+                        - text: 6.5%
+                      - generic [ref=f83e227]: 24h
+              - listitem [ref=f83e228]:
+                - button "JPEG Frens Floor price 0.0343 ETH Down 9.3% 24h" [ref=f83e229] [cursor=pointer]:
+                  - generic [ref=f83e231]: JPEG Frens
+                  - generic [ref=f83e232]:
+                    - generic [ref=f83e233]:
+                      - generic [ref=f83e234]: Floor price
+                      - text: 0.0343 ETH
+                    - generic [ref=f83e235]:
+                      - generic [ref=f83e236]:
+                        - generic [aria-hidden] [ref=f83e237]: ▼
+                        - generic [ref=f83e238]: Down
+                        - text: 9.3%
+                      - generic [ref=f83e239]: 24h
+              - listitem [ref=f83e240]:
+                - button "Lil Pudgys Floor price 0.211 ETH Down 1% 24h" [ref=f83e241] [cursor=pointer]:
+                  - generic [ref=f83e243]: Lil Pudgys
+                  - generic [ref=f83e244]:
+                    - generic [ref=f83e245]:
+                      - generic [ref=f83e246]: Floor price
+                      - text: 0.211 ETH
+                    - generic [ref=f83e247]:
+                      - generic [ref=f83e248]:
+                        - generic [aria-hidden] [ref=f83e249]: ▼
+                        - generic [ref=f83e250]: Down
+                        - text: 1%
+                      - generic [ref=f83e251]: 24h
+            - button "More collections" [ref=f83e252] [cursor=pointer]
+          - paragraph [ref=f83e32]: Floor prices and 24h changes are live market data from the OpenSea API.
+      - region "Hero" [ref=f83e33]:
+        - generic [ref=f83e35]:
+          - generic [ref=f83e36]:
+            - heading "Buy & Sell Digital NFTs" [level=1] [ref=f83e37]:
+              - generic [ref=f83e38]: Buy & Sell
+              - generic [ref=f83e39]: Digital NFTs
+            - paragraph [ref=f83e40]: The most trusted NFT marketplace with verified creators, low fees, and secure transactions.
+            - list [ref=f83e41]:
+              - listitem [ref=f83e42]:
+                - generic [ref=f83e45]: Escrow Protection
+              - listitem [ref=f83e46]:
+                - generic [ref=f83e50]: Verified Creators
+              - listitem [ref=f83e51]:
+                - generic [ref=f83e54]: Trusted Platform
+            - link "Explore Marketplace" [ref=f83e56] [cursor=pointer]:
+              - /url: /marketplace
+          - generic [ref=f83e59]:
+            - generic [ref=f83e60]:
+              - term [ref=f83e61]: Active Users
+              - definition [ref=f83e62]: 50K+
+            - generic [ref=f83e63]:
+              - term [ref=f83e64]: Trading Volume
+              - definition [ref=f83e65]: $100M+
+            - generic [ref=f83e66]:
+              - term [ref=f83e67]: NFTs Created
+              - definition [ref=f83e68]: 1M+
+      - region "How it works" [ref=f83e255]:
+        - generic [ref=f83e256]:
+          - generic [ref=f83e257]:
+            - generic [ref=f83e258]:
+              - heading "Simple Process" [level=2] [ref=f83e259]
+              - paragraph [ref=f83e260]: Get started with NFTs in just a few simple steps
+            - link "Get Started Today" [ref=f83e261] [cursor=pointer]:
+              - /url: /register
+          - list [ref=f83e264]:
+            - listitem [ref=f83e265]:
+              - generic [ref=f83e266]: Step 1
+              - heading "Create Your Account" [level=3] [ref=f83e267]
+              - paragraph [ref=f83e268]: Sign up and set up your profile to begin your NFT journey with PureNFT.
+            - listitem [ref=f83e269]:
+              - generic [ref=f83e270]: Step 2
+              - heading "Create Wallet" [level=3] [ref=f83e271]
+              - paragraph [ref=f83e272]: Create your crypto wallet to securely buy, sell and manage your digital assets.
+            - listitem [ref=f83e273]:
+              - generic [ref=f83e274]: Step 3
+              - heading "Discover NFTs" [level=3] [ref=f83e275]
+              - paragraph [ref=f83e276]: Browse through our curated collection of unique digital assets from top creators.
+            - listitem [ref=f83e277]:
+              - generic [ref=f83e278]: Step 4
+              - heading "Make Transactions" [level=3] [ref=f83e279]
+              - paragraph [ref=f83e280]: Buy, sell, or trade NFTs with confidence using our secure blockchain technology.
+            - listitem [ref=f83e281]:
+              - generic [ref=f83e282]: Step 5
+              - heading "Manage Portfolio" [level=3] [ref=f83e283]
+              - paragraph [ref=f83e284]: Track your digital asset performance and manage your growing NFT collection.
+            - listitem [ref=f83e285]:
+              - generic [ref=f83e286]: Step 6
+              - heading "Connect & Earn" [level=3] [ref=f83e287]
+              - paragraph [ref=f83e288]: Join our community, connect with other collectors, and earn rewards.
+      - region "Trust indicators" [ref=f83e289]:
+        - generic [ref=f83e291]:
+          - generic [ref=f83e292]:
+            - heading "Secure & Trusted" [level=2] [ref=f83e293]
+            - paragraph [ref=f83e294]: Your security and trust are our highest priorities
+          - list [ref=f83e295]:
+            - listitem [ref=f83e296]:
+              - generic [ref=f83e300]:
+                - heading "Secure Trading" [level=3] [ref=f83e301]
+                - paragraph [ref=f83e302]: Advanced blockchain security and escrow system protects every transaction
+            - listitem [ref=f83e303]:
+              - generic [ref=f83e308]:
+                - heading "Verified Artists" [level=3] [ref=f83e309]
+                - paragraph [ref=f83e310]: All creators are thoroughly vetted to ensure authentic, high-quality NFTs
+            - listitem [ref=f83e311]:
+              - generic [ref=f83e316]:
+                - heading "100% Ownership" [level=3] [ref=f83e317]
+                - paragraph [ref=f83e318]: Full digital rights and provable ownership of all purchased collectibles
+            - listitem [ref=f83e319]:
+              - generic [ref=f83e324]:
+                - heading "Authenticity Guaranteed" [level=3] [ref=f83e325]
+                - paragraph [ref=f83e326]: Every NFT is verified with blockchain certification of authenticity
+            - listitem [ref=f83e327]:
+              - generic [ref=f83e332]:
+                - heading "Privacy Protected" [level=3] [ref=f83e333]
+                - paragraph [ref=f83e334]: Your personal information is always secure and never shared
+      - region "Platform statistics" [ref=f83e335]:
+        - generic [ref=f83e336]:
+          - generic [ref=f83e337]:
+            - heading "Growing Community" [level=2] [ref=f83e338]
+            - paragraph [ref=f83e339]: Join thousands of creators and collectors in our thriving marketplace
+          - generic [ref=f83e340]:
+            - generic [ref=f83e341]:
+              - term [ref=f83e342]: Active Users
+              - definition [ref=f83e343]: 50K+
+            - generic [ref=f83e344]:
+              - term [ref=f83e345]: Total Volume
+              - definition [ref=f83e346]: $100M+
+            - generic [ref=f83e347]:
+              - term [ref=f83e348]: NFTs Created
+              - definition [ref=f83e349]: 1M+
+            - generic [ref=f83e350]:
+              - term [ref=f83e351]: Platform Uptime
+              - definition [ref=f83e352]: 99.9%
+            - generic [ref=f83e353]:
+              - term [ref=f83e354]: Secure Transactions
+              - definition [ref=f83e355]: 100%
+            - generic [ref=f83e356]:
+              - term [ref=f83e357]: Global Reach
+              - definition [ref=f83e358]: 190+
+      - region "Discover Unique Digital Art" [ref=f83e70]:
+        - generic [ref=f83e71]:
+          - generic [ref=f83e72]:
+            - generic [ref=f83e73]:
+              - heading "Discover Unique Digital Art" [level=2] [ref=f83e74]
+              - paragraph [ref=f83e75]: Explore extraordinary NFTs from talented creators around the world
+            - link "Explore All Collections" [ref=f83e76] [cursor=pointer]:
+              - /url: /marketplace
+          - region [ref=f83e359]:
+            - generic [ref=f83e361]:
+              - group [ref=f83e362]:
+                - 'link "PureNFT For Sale mfer #3368 mfer #3368 by mfers ETH 1" [ref=f83e363] [cursor=pointer]':
+                  - /url: /nft/55f530f1-d5d7-4396-af20-81ad442bb26b
+                  - generic [ref=f83e365]:
+                    - generic [ref=f83e367]: PureNFT
+                    - generic [ref=f83e375]: For Sale
+                    - 'img "mfer #3368" [ref=f83e379]'
+                    - generic [ref=f83e380]:
+                      - generic [ref=f83e381]:
+                        - 'heading "mfer #3368" [level=3] [ref=f83e382]'
+                        - paragraph [ref=f83e383]: by mfers
+                      - generic [ref=f83e385]:
+                        - img "ETH" [ref=f83e386]
+                        - generic [ref=f83e387]: "1"
+              - group [ref=f83e388]:
+                - 'link "OpenSea For Sale BoredApeYachtClub #8830 BoredApeYachtClub #8830 by 0x10a2d...9d7221 ETH 5.77" [ref=f83e389] [cursor=pointer]':
+                  - /url: /nft/f946521f-4fe6-4c64-9a9b-16a66f99db2e
+                  - generic [ref=f83e391]:
+                    - generic [ref=f83e393]: OpenSea
+                    - generic [ref=f83e401]: For Sale
+                    - 'img "BoredApeYachtClub #8830" [ref=f83e405]'
+                    - generic [ref=f83e406]:
+                      - generic [ref=f83e407]:
+                        - 'heading "BoredApeYachtClub #8830" [level=3] [ref=f83e408]'
+                        - paragraph [ref=f83e409]: by 0x10a2d...9d7221
+                      - generic [ref=f83e411]:
+                        - img "ETH" [ref=f83e412]
+                        - generic [ref=f83e413]: "5.77"
+              - group [ref=f83e414]:
+                - 'link "Hedgie #3195 Hedgie #3195 by 0xc8a6bf958...2db3 ETH 1" [ref=f83e415] [cursor=pointer]':
+                  - /url: /nft/09d73188-457a-46a8-8f5d-d021fc275d6f
+                  - generic [ref=f83e417]:
+                    - 'img "Hedgie #3195" [ref=f83e420]'
+                    - generic [ref=f83e421]:
+                      - generic [ref=f83e422]:
+                        - 'heading "Hedgie #3195" [level=3] [ref=f83e423]'
+                        - paragraph [ref=f83e424]: by 0xc8a6bf958...2db3
+                      - generic [ref=f83e426]:
+                        - img "ETH" [ref=f83e427]
+                        - generic [ref=f83e428]: "1"
+              - group [ref=f83e429]:
+                - 'link "Azuki #8742 Azuki #8742 by 0x4f2c8b526...5a8c ETH 2.775" [ref=f83e430] [cursor=pointer]':
+                  - /url: /nft/eb10ee30-e94a-48c0-8b63-1fdbfc86c13c
+                  - generic [ref=f83e432]:
+                    - 'img "Azuki #8742" [ref=f83e435]'
+                    - generic [ref=f83e436]:
+                      - generic [ref=f83e437]:
+                        - 'heading "Azuki #8742" [level=3] [ref=f83e438]'
+                        - paragraph [ref=f83e439]: by 0x4f2c8b526...5a8c
+                      - generic [ref=f83e441]:
+                        - img "ETH" [ref=f83e442]
+                        - generic [ref=f83e443]: "2.775"
+              - group [ref=f83e444]:
+                - 'link "Creepz #3102 Creepz #3102 by 0x23692d965...8d34 ETH 1.994" [ref=f83e445] [cursor=pointer]':
+                  - /url: /nft/14655cd9-bff9-4dd4-9f13-4b7d26d7f4b3
+                  - generic [ref=f83e447]:
+                    - 'img "Creepz #3102" [ref=f83e450]'
+                    - generic [ref=f83e451]:
+                      - generic [ref=f83e452]:
+                        - 'heading "Creepz #3102" [level=3] [ref=f83e453]'
+                        - paragraph [ref=f83e454]: by 0x23692d965...8d34
+                      - generic [ref=f83e456]:
+                        - img "ETH" [ref=f83e457]
+                        - generic [ref=f83e458]: "1.994"
+            - generic [ref=f83e459]:
+              - button "Previous slide" [disabled]
+              - button "Next slide" [ref=f83e460] [cursor=pointer]
+  - contentinfo [ref=f83e93]:
+    - generic [ref=f83e94]:
+      - generic [ref=f83e95]:
+        - generic [ref=f83e96]:
+          - generic [ref=f83e97]:
+            - img "PureNFT" [ref=f83e98]
+            - generic [ref=f83e101]: PureNFT
+          - paragraph [ref=f83e102]: Discover, collect, and sell extraordinary NFTs on the world's premier digital marketplace
+          - generic [ref=f83e103]:
+            - heading "Stay Updated" [level=4] [ref=f83e104]
+            - generic [ref=f83e105]:
+              - textbox "Enter your email" [ref=f83e106]
+              - button "Subscribe" [ref=f83e107] [cursor=pointer]
+        - generic [ref=f83e108]:
+          - heading "Marketplace" [level=3] [ref=f83e109]
+          - list [ref=f83e110]:
+            - listitem [ref=f83e111]:
+              - link "All NFTs" [ref=f83e112] [cursor=pointer]:
+                - /url: /marketplace
+        - generic [ref=f83e113]:
+          - heading "Resources" [level=3] [ref=f83e114]
+          - list [ref=f83e115]:
+            - listitem [ref=f83e116]:
+              - link "Help Center" [ref=f83e117] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=f83e118]:
+              - link "Partners" [ref=f83e119] [cursor=pointer]:
+                - /url: /partners
+            - listitem [ref=f83e120]:
+              - link "Blog" [ref=f83e121] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=f83e122]:
+              - link "Telegram Support" [ref=f83e123] [cursor=pointer]:
+                - /url: https://t.me/purenftsupport
+      - generic [ref=f83e125]:
+        - paragraph [ref=f83e126]: © 2026 PureNFT. All rights reserved.
+        - generic [ref=f83e127]:
+          - link "Privacy Policy" [ref=f83e128] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=f83e129] [cursor=pointer]:
+            - /url: /terms
+  - note [ref=f83e131]:
+    - paragraph [ref=f83e132]:
+      - generic [ref=f83e135]: Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents.

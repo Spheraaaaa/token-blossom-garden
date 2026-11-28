@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowUpRight, ArrowDownLeft, RotateCw, ShoppingCart, Tag } from "lucide-react";
 import type { Transaction } from "@/types/user";
 import { Spinner } from "@/components/ui/spinner";
+import { TokenIcon } from "@/components/icons/TokenIcon";
 import { formatEth } from "@/lib/bids";
 import { formatDateTime, formatSlashDate } from "@/lib/walletFormat";
 
@@ -190,6 +191,9 @@ export const TransactionHistory = ({
                 ? parseFloat(transaction.amount).toFixed(2)
                 : formatEth(transaction.amount);
 
+              // A deposit is submitted with its hash only; the amount is filled in at confirmation
+              const amountToBeConfirmed = transaction.type === 'deposit' && parseFloat(transaction.amount) === 0;
+
               const title = isExchange
                 ? `${typeDetails.label} ${unit.toUpperCase()} to ${named.toUpperCase()}`
                 : typeDetails.label;
@@ -220,15 +224,24 @@ export const TransactionHistory = ({
                   </TableCell>
 
                   <TableCell className="py-3.5 pr-5 text-right align-middle sm:pr-4">
-                    <p
-                      className={`whitespace-nowrap text-sm font-semibold tabular-nums ${
-                        isCredit ? 'text-accent' : isDebit ? 'text-red-400' : 'text-foreground'
-                      }`}
-                    >
-                      {isCredit ? '+' : isDebit ? '-' : ''}
-                      {amount}
-                      <span className="ml-1 font-medium text-muted-foreground">{unit.toUpperCase()}</span>
-                    </p>
+                    {amountToBeConfirmed ? (
+                      <p className="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm font-medium text-muted-foreground">
+                        <TokenIcon token={unit} title={unit.toUpperCase()} className="h-4 w-4" />
+                        Amount to be confirmed
+                      </p>
+                    ) : (
+                      <p
+                        className={`flex items-center justify-end gap-1.5 whitespace-nowrap text-sm font-semibold tabular-nums ${
+                          isCredit ? 'text-accent' : isDebit ? 'text-red-400' : 'text-foreground'
+                        }`}
+                      >
+                        <span>
+                          {isCredit ? '+' : isDebit ? '-' : ''}
+                          {amount}
+                        </span>
+                        <TokenIcon token={unit} title={unit.toUpperCase()} className="h-4 w-4" />
+                      </p>
+                    )}
                     {/* On narrow screens the status sits under the amount instead of in its own column */}
                     <div className="mt-1.5 sm:hidden">{status}</div>
                   </TableCell>

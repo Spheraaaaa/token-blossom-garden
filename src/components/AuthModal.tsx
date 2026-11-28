@@ -85,7 +85,7 @@ export const AuthModal = ({ trigger }: AuthModalProps) => {
         // Additional validation for registration
         const passwordValidation = validatePassword(password);
         if (!passwordValidation.isValid) {
-          notifications.error.weakPassword();
+          notifications.error.weakPassword(passwordValidation.errors[0]);
           setIsLoading(false);
           return;
         }
@@ -136,9 +136,9 @@ export const AuthModal = ({ trigger }: AuthModalProps) => {
       }
     } catch (error) {
       if (isLogin) {
-        notifications.error.loginFailed(error.message);
+        notifications.error.loginFailed(error);
       } else {
-        notifications.error.registrationFailed(error.message);
+        notifications.error.registrationFailed(error);
       }
     } finally {
       setIsLoading(false);

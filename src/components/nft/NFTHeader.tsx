@@ -17,7 +17,7 @@ export const NFTHeader = ({ name, creator }: NFTHeaderProps) => {
       </h1>
       
       <div className="flex items-center gap-3 bg-card/60 backdrop-blur-xl px-6 py-3 rounded-xl border border-border/30 shadow-lg hover:bg-card/80 hover:border-primary/20 transition-all duration-300 inline-flex">
-        <div className="w-10 h-10 bg-gradient-to-br from-primary/20 to-accent/20 rounded-xl flex items-center justify-center">
+        <div className="w-10 h-10 bg-primary/15 rounded-xl flex items-center justify-center">
           <User className="h-5 w-5 text-primary" />
         </div>
         <div>

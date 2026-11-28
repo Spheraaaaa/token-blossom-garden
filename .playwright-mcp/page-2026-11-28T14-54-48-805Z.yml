@@ -1,0 +1,179 @@
+- generic [ref=e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "PureNFT home" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]:
+          - img "PureNFT" [ref=e9]
+          - generic [ref=e12]: PureNFT
+      - navigation [ref=e13]:
+        - link "Home" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=e18]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - region "Featured collections" [ref=e21]
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - heading "Collections" [level=1] [ref=e35]
+            - paragraph [ref=e36]: Top Ethereum NFT collections, ranked by live market data from OpenSea.
+          - group "Time period" [ref=e37]:
+            - button "24h" [pressed] [ref=e38] [cursor=pointer]
+            - button "7d" [ref=e39] [cursor=pointer]
+            - button "30d" [ref=e40] [cursor=pointer]
+        - generic [ref=e41]:
+          - table [ref=e43]:
+            - rowgroup [ref=e44]:
+              - row [ref=e45]:
+                - columnheader "Collection" [ref=e46]
+                - columnheader "Floor" [ref=e47]
+                - columnheader "Fl. ch 24h" [ref=e48]:
+                  - text: Fl. ch
+                  - generic [ref=e49]: 24h
+                - columnheader "Sales 24h" [ref=e50]:
+                  - button "Sales 24h" [ref=e51] [cursor=pointer]:
+                    - text: Sales
+                    - generic [ref=e52]: 24h
+                - columnheader "Owners" [ref=e53]
+                - columnheader "Volume 24h" [ref=e54]:
+                  - button "Volume 24h" [ref=e55] [cursor=pointer]:
+                    - text: Volume
+                    - generic [ref=e58]: 24h
+                - columnheader "Floor 24h" [ref=e59]:
+                  - text: Floor
+                  - generic [ref=e60]: 24h
+            - rowgroup [ref=e61]:
+              - row [ref=e62]:
+                - cell [ref=e63]
+                - cell [ref=e67]
+                - cell [ref=e69]
+                - cell [ref=e71]
+                - cell [ref=e73]
+                - cell [ref=e75]
+                - cell [ref=e77]
+              - row [ref=e79]:
+                - cell [ref=e80]
+                - cell [ref=e84]
+                - cell [ref=e86]
+                - cell [ref=e88]
+                - cell [ref=e90]
+                - cell [ref=e92]
+                - cell [ref=e94]
+              - row [ref=e96]:
+                - cell [ref=e97]
+                - cell [ref=e101]
+                - cell [ref=e103]
+                - cell [ref=e105]
+                - cell [ref=e107]
+                - cell [ref=e109]
+                - cell [ref=e111]
+              - row [ref=e113]:
+                - cell [ref=e114]
+                - cell [ref=e118]
+                - cell [ref=e120]
+                - cell [ref=e122]
+                - cell [ref=e124]
+                - cell [ref=e126]
+                - cell [ref=e128]
+              - row [ref=e130]:
+                - cell [ref=e131]
+                - cell [ref=e135]
+                - cell [ref=e137]
+                - cell [ref=e139]
+                - cell [ref=e141]
+                - cell [ref=e143]
+                - cell [ref=e145]
+              - row [ref=e147]:
+                - cell [ref=e148]
+                - cell [ref=e152]
+                - cell [ref=e154]
+                - cell [ref=e156]
+                - cell [ref=e158]
+                - cell [ref=e160]
+                - cell [ref=e162]
+              - row [ref=e164]:
+                - cell [ref=e165]
+                - cell [ref=e169]
+                - cell [ref=e171]
+                - cell [ref=e173]
+                - cell [ref=e175]
+                - cell [ref=e177]
+                - cell [ref=e179]
+              - row [ref=e181]:
+                - cell [ref=e182]
+                - cell [ref=e186]
+                - cell [ref=e188]
+                - cell [ref=e190]
+                - cell [ref=e192]
+                - cell [ref=e194]
+                - cell [ref=e196]
+              - row [ref=e198]:
+                - cell [ref=e199]
+                - cell [ref=e203]
+                - cell [ref=e205]
+                - cell [ref=e207]
+                - cell [ref=e209]
+                - cell [ref=e211]
+                - cell [ref=e213]
+              - row [ref=e215]:
+                - cell [ref=e216]
+                - cell [ref=e220]
+                - cell [ref=e222]
+                - cell [ref=e224]
+                - cell [ref=e226]
+                - cell [ref=e228]
+                - cell [ref=e230]
+          - paragraph [ref=e232]: Market data provided by the OpenSea API. Floors and volumes are shown in the currency OpenSea reports them in.
+  - contentinfo [ref=e233]:
+    - generic [ref=e234]:
+      - generic [ref=e235]:
+        - generic [ref=e236]:
+          - generic [ref=e237]:
+            - img "PureNFT" [ref=e238]
+            - generic [ref=e241]: PureNFT
+          - paragraph [ref=e242]: Discover, collect, and sell extraordinary NFTs on the world's premier digital marketplace
+          - generic [ref=e243]:
+            - heading "Stay Updated" [level=4] [ref=e244]
+            - generic [ref=e245]:
+              - textbox "Enter your email" [ref=e246]
+              - button "Subscribe" [ref=e247] [cursor=pointer]
+        - generic [ref=e248]:
+          - heading "Marketplace" [level=3] [ref=e249]
+          - list [ref=e250]:
+            - listitem [ref=e251]:
+              - link "All NFTs" [ref=e252] [cursor=pointer]:
+                - /url: /marketplace
+        - generic [ref=e253]:
+          - heading "Resources" [level=3] [ref=e254]
+          - list [ref=e255]:
+            - listitem [ref=e256]:
+              - link "Help Center" [ref=e257] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e258]:
+              - link "Partners" [ref=e259] [cursor=pointer]:
+                - /url: /partners
+            - listitem [ref=e260]:
+              - link "Blog" [ref=e261] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e262]:
+              - link "Telegram Support" [ref=e263] [cursor=pointer]:
+                - /url: https://t.me/purenftsupport
+      - generic [ref=e265]:
+        - paragraph [ref=e266]: © 2026 PureNFT. All rights reserved.
+        - generic [ref=e267]:
+          - link "Privacy Policy" [ref=e268] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e269] [cursor=pointer]:
+            - /url: /terms
+  - note [ref=e271]:
+    - paragraph [ref=e272]:
+      - generic [ref=e275]: Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents.

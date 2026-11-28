@@ -85,7 +85,7 @@ const Login = () => {
       // Navigate to the stored path or fallback to profile page
       navigate(redirectPath || "/profile");
     } catch (error) {
-      notifications.error.loginFailed(error.message);
+      notifications.error.loginFailed(error);
     } finally {
       setIsLoading(false);
     }
@@ -95,9 +95,7 @@ const Login = () => {
   if (user) return null;
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center px-4 py-12 bg-gradient-to-br from-background via-background/98 to-background/95">
-      {/* Clean background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/2 to-accent/1" />
+    <div className="min-h-screen relative flex items-center justify-center px-4 py-12 bg-background">
       
       {/* Elegant floating elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
@@ -145,7 +143,7 @@ const Login = () => {
               />
             </div>
 
-            <Button type="submit" disabled={isLoading} variant="gradient" className="h-11 w-full">
+            <Button type="submit" disabled={isLoading} variant="brand" className="h-11 w-full">
               {isLoading ? "Signing in..." : "Sign In"}
             </Button>
 

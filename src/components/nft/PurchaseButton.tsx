@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { notifyFailure } from "@/utils/notifications";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, ShoppingCart, ShieldCheck, Lock, Info, ShieldX } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -58,8 +59,9 @@ export const PurchaseButton = ({ isLoggedIn, onPurchase, nftId, price, name, ima
       // Handle the response safely with type checking
       if (data && typeof data === 'object' && 'success' in data) {
         if (!data.success && 'message' in data) {
+          // The purchase function words its refusals for the buyer ("Insufficient balance")
           toast({
-            title: "Purchase Failed",
+            title: "Purchase not completed",
             description: String(data.message),
             variant: "destructive",
           });
@@ -77,11 +79,11 @@ export const PurchaseButton = ({ isLoggedIn, onPurchase, nftId, price, name, ima
       onPurchase();
     } catch (error: any) {
       console.error("Purchase error:", error);
-      toast({
-        title: "Purchase Error",
-        description: error.message || "An error occurred during purchase",
-        variant: "destructive",
-      });
+      notifyFailure(
+        "Purchase not confirmed",
+        "We couldn't confirm the purchase. Check your NFTs and balance before trying again.",
+        error,
+      );
     } finally {
       setIsPurchasing(false);
     }

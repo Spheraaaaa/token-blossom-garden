@@ -1,19 +1,14 @@
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
-import { MessageSquare, Mail, FileCheck, ShieldCheck, Wallet, DollarSign, HelpCircle } from "lucide-react";
+import { MessageSquare, Mail, FileCheck, Wallet, DollarSign, HelpCircle } from "lucide-react";
 
 const HelpCenter = () => {
   const faqs = [
     {
       icon: <Wallet className="w-5 h-5" />,
       question: "Where do I send my deposit?",
-      answer: "Your profile shows the PureNFT deposit addresses for ETH (ERC-20) and USDT (TRC-20). These are shared platform addresses, not personal wallets. After sending funds, submit the transaction hash on the Deposit page and your balance will be credited after verification."
-    },
-    {
-      icon: <ShieldCheck className="w-5 h-5" />,
-      question: "How does the verification process work?",
-      answer: "Our verification process consists of two steps: identity verification and address verification. You'll need to provide valid government-issued ID and proof of address (utility bill or bank statement). This helps ensure platform security and compliance with regulations."
+      answer: "The Deposit page shows the PureNFT deposit address for each network it accepts. These are shared platform addresses, not personal wallets. After sending funds, submit the transaction hash on the same page and your balance will be credited once the transfer is reviewed."
     },
     {
       icon: <DollarSign className="w-5 h-5" />,
@@ -33,7 +28,7 @@ const HelpCenter = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-background/90">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-4">

@@ -31,7 +31,7 @@ const Partners = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-background/90">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 pt-24 pb-16">
         <div className="text-center mb-16 relative">
           <div className="absolute inset-0 -z-10">
@@ -67,7 +67,7 @@ const Partners = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group relative"
             >
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/20 to-primary/20 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200" />
+              <div className="absolute -inset-0.5 bg-primary/20 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-1000 group-hover:duration-200" />
               <div className="relative rounded-2xl p-8 bg-card/60 backdrop-blur-sm border border-primary/10 hover:border-primary/20 transition-all duration-700">
                 <div className="flex items-start gap-6">
                   <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-700">

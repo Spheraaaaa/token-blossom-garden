@@ -1,0 +1,72 @@
+- generic [ref=e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "PureNFT home" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]:
+          - img "PureNFT" [ref=e9]
+          - generic [ref=e12]: PureNFT
+      - navigation [ref=e13]:
+        - link "Home" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=e18]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - region "Hero" [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e25]:
+            - heading "NFT art, live market." [level=1] [ref=e26]:
+              - generic [ref=e27]: NFT art,
+              - generic [ref=e28]: live market.
+            - paragraph [ref=e29]: Browse the PureNFT catalogue and follow the top Ethereum collections at live market prices.
+            - generic [ref=e30]:
+              - link "Explore Marketplace" [ref=e31] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Browse Collections" [ref=e34] [cursor=pointer]:
+                - /url: /collections
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - generic [ref=e39]: Live market prices
+              - listitem [ref=e40]:
+                - generic [ref=e45]: Top Ethereum collections
+              - listitem [ref=e46]:
+                - generic [ref=e51]: Catalogue of NFT art
+          - generic [ref=e61]:
+            - generic [ref=e62]:
+              - term [ref=e63]: Active Users
+              - definition [ref=e64]: 50K+
+            - generic [ref=e65]:
+              - term [ref=e66]: Trading Volume
+              - definition [ref=e67]: $100M+
+            - generic [ref=e68]:
+              - term [ref=e69]: NFTs Created
+              - definition [ref=e70]: 1M+
+      - region "Floor prices of today's top collections" [ref=e71]:
+        - paragraph [ref=e73]: Floor · 24h
+  - contentinfo [ref=e85]:
+    - generic [ref=e86]:
+      - generic "Market data feed" [ref=e87]: Connecting
+      - note "Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents." [ref=e89]:
+        - generic [ref=e92]: Demo project. Do not send real funds or documents.
+      - navigation "Footer" [ref=e93]:
+        - link "Help Center" [ref=e94] [cursor=pointer]:
+          - /url: /help
+        - link "Blog" [ref=e95] [cursor=pointer]:
+          - /url: /blog
+        - link "Partners" [ref=e96] [cursor=pointer]:
+          - /url: /partners
+        - link "Terms" [ref=e97] [cursor=pointer]:
+          - /url: /terms
+        - link "Privacy" [ref=e98] [cursor=pointer]:
+          - /url: /privacy
+        - link "Telegram Support" [ref=e99] [cursor=pointer]:
+          - /url: https://t.me/purenftsupport
+      - generic [ref=e100]: © 2026 PureNFT

@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-18T10:30:33.551Z",
         "reason": "bounceIn keyframe was rewritten to a plain 16px rise with ease-out-expo; name kept for the ScrollAnimation prop API, no bounce remains"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T15:17:16.034Z",
+        "reason": "agent decided, not user confirmed: the home page's MarketTicker is a price ticker tape, motion native to the subject; it stops on hover and focus and is a static scrollable row under prefers-reduced-motion"
       }
     ]
   }

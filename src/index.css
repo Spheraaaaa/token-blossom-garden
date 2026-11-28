@@ -5,46 +5,47 @@
 
 @layer base {
   :root {
-    /* Palette is unchanged: deep navy, violet primary, green accent.
-       Only the surface steps are separated so cards read against the page. */
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 223 52% 7.5%;
-    --card-foreground: 210 40% 98%;
-    --popover: 223 52% 8.5%;
-    --popover-foreground: 210 40% 98%;
+    /* The ground is near-black with a faint violet cast, so artwork and the violet
+       accent are the only colour on the page. Surfaces step up from it in lightness
+       alone: page, card, popover, muted. The same ground is written as #08080b in
+       index.html, which paints before this file loads. */
+    --background: 250 14% 3.6%;
+    --foreground: 240 20% 98%;
+    --card: 250 12% 6.5%;
+    --card-foreground: 240 20% 98%;
+    --popover: 250 12% 8%;
+    --popover-foreground: 240 20% 98%;
     --primary: 263 84% 74%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 36% 12%;
-    --muted-foreground: 216 22% 70%;
+    --primary-foreground: 250 14% 3.6%;
+    --secondary: 248 10% 15%;
+    --secondary-foreground: 240 20% 98%;
+    --muted: 248 10% 10.5%;
+    --muted-foreground: 245 9% 68%;
     --accent: 142 76% 36%;
-    --accent-foreground: 210 40% 98%;
+    --accent-foreground: 240 20% 98%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 222 32% 15%;
-    --input: 222 32% 17%;
+    --destructive-foreground: 240 20% 98%;
+    --border: 248 9% 13.5%;
+    --input: 248 9% 16.5%;
     --ring: 263 84% 74%;
     --radius: 0.75rem;
 
-    /* Brand gradient: violet → green, never fading into the navy */
-    --brand-gradient: linear-gradient(100deg, hsl(263 84% 74%) 0%, hsl(200 70% 62%) 50%, hsl(142 70% 45%) 100%);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
 @layer base {
   html {
-    font-family: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* The interface is set in a monospace; headings and large figures in a grotesk */
+    font-family: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color-scheme: dark;
     scrollbar-color: hsl(var(--secondary)) hsl(var(--background));
     -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, .font-display {
-    font-family: "Sora Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -90,19 +91,14 @@
 }
 
 @layer components {
-  /* Primary call to action: one gradient, real depth, no glow halo */
+  /* Primary call to action: one flat colour, the brand violet, with dark text on it */
   .btn-brand {
-    background-image: var(--brand-gradient);
-    color: hsl(222.2 84% 4.9%);
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.25), 0 8px 20px -8px hsl(222 84% 2% / 0.8), 0 2px 4px -1px hsl(222 84% 2% / 0.6);
-    transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), filter 0.3s ease;
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    transition: background-color 0.2s ease, transform 0.2s ease;
   }
-  .btn-brand:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.3), 0 14px 28px -10px hsl(222 84% 2% / 0.9), 0 3px 6px -1px hsl(222 84% 2% / 0.6);
-  }
-  .btn-brand:active { transform: translateY(0); }
+  .btn-brand:hover { background-color: hsl(263 90% 80%); }
+  .btn-brand:active { transform: translateY(1px); }
 
   /* Hero entrance: the one authored motion moment on the site */
   .hero-rise {
@@ -110,9 +106,59 @@
   }
 }
 
+/* The timer line of a toast (see components/ui/toast.tsx) */
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* The buying panel of a collection (components/collections/CollectionBuyBar.tsx):
+   a "+2.1 ETH" chip rising from the button, and the cart counter taking a new item */
+@keyframes cart-add {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  20% { opacity: 1; transform: translateY(-10px) scale(1); }
+  70% { opacity: 1; transform: translateY(-26px); }
+  100% { opacity: 0; transform: translateY(-38px); }
+}
+
+@keyframes cart-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
 @keyframes heroRise {
   from { opacity: 0.001; transform: translateY(14px); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
+}
+
+/* The home page's ticker tape (components/home/MarketTicker.tsx): the list is laid out
+   twice, and sliding by half its width lands the second copy where the first began */
+@keyframes ticker-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker-slide var(--ticker-duration, 60s) linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+/* The lot slider's timer (components/home/LotSlider.tsx): a line that fills while the
+   current lot is on show */
+@keyframes lot-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A tape that cannot slide is scrolled by hand instead */
+  .ticker { overflow-x: auto; }
+  .ticker-track { animation: none; }
+  .ticker-copy { display: none; }
 }
 
 @layer base {
@@ -139,12 +185,7 @@
 
 .nft-card {
   @apply relative overflow-hidden rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-xl;
-  background: linear-gradient(225deg, #2a2a2a 0%, #1a1f2c 100%);
-}
-
-
-.bg-usdt {
-  background-color: #26A17B;
+  background: hsl(var(--card));
 }
 
 @keyframes fadeIn {
@@ -287,27 +328,6 @@
 .animate-stagger-5 { animation-delay: 0.5s; }
 .animate-stagger-6 { animation-delay: 0.6s; }
 
-/* Hover animations */
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
-}
-
 /* Magnetic hover effect */
 .magnetic-hover {
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -368,52 +388,6 @@
   animation: morphBackground 8s ease-in-out infinite;
 }
 
-/* Enhanced button effects */
-.button-magnetic {
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
-}
-
-.button-magnetic::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: linear-gradient(45deg, 
-    hsl(var(--primary)), 
-    hsl(var(--primary) / 0.8), 
-    transparent, 
-    hsl(var(--primary) / 0.8), 
-    hsl(var(--primary))
-  );
-  border-radius: inherit;
-  opacity: 0;
-  z-index: -1;
-  transition: opacity 0.3s ease;
-}
-
-.button-magnetic:hover::before {
-  opacity: 0.7;
-}
-
-/* Advanced scroll indicators */
-.scroll-indicator {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    hsl(var(--primary)),
-    hsl(var(--primary) / 0.8),
-    transparent
-  );
-  transform: scaleX(0);
-  transform-origin: left;
-  z-index: 1000;
-  transition: transform 0.1s ease-out;
-}
-
 /* Improved glass morphism */
 .glass-card {
   background: rgba(255, 255, 255, 0.02);
@@ -422,23 +396,6 @@
   box-shadow: 
     0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 15s ease infinite;
-  background-size: 200% 200%;
 }
 
 @keyframes float {
@@ -511,8 +468,8 @@
 /* Updated bid card styling to match screenshot */
 .bid-card {
   @apply relative rounded-lg p-4 border;
-  background: #131B31;
-  border-color: #2A3047;
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
 }
 
 .bid-badge {
@@ -553,26 +510,6 @@
   overflow: hidden;
   will-change: transform;
   transform: translateZ(0); /* Hardware acceleration */
-}
-
-.marketplace-hero-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.03),
-    transparent
-  );
-  transition: left 0.4s ease-out;
-}
-
-.marketplace-hero-card:hover::before {
-  left: 100%;
 }
 
 /* Optimized search input styles */
@@ -702,7 +639,7 @@
   perspective: 1000px;
 }
 
-/* Optimized gradient background */
+/* A flat tinted surface (the name is from an older design) */
 .optimized-gradient {
   background: hsl(var(--background) / 0.75);
   border-color: hsl(var(--primary) / 0.35);
@@ -955,28 +892,6 @@
 
 .transaction-type-icon-only span {
   display: none;
-}
-
-/* Glass effect for the circular button */
-.circular-button-glow {
-  position: relative;
-  z-index: 10;
-}
-
-.circular-button-glow::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: linear-gradient(45deg, #9b87f5, #7e69ab, #d946ef);
-  border-radius: 50%;
-  filter: blur(8px);
-  opacity: 0.7;
-  z-index: -1;
-  transition: opacity 0.3s ease;
-}
-
-.circular-button-glow:hover::before {
-  opacity: 1;
 }
 
 /* Additional mobile optimizations */

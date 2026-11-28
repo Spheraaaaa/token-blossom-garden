@@ -18,6 +18,10 @@ export interface NFT {
   marketplace?: string | null;
   marketplace_status?: string;
   created_at?: string;
+  /** Set on items that come from an OpenSea collection (see lib/trading.ts) */
+  collection_slug?: string | null;
+  contract_address?: string | null;
+  token_id?: string | null;
 }
 
 export interface NFTBid {

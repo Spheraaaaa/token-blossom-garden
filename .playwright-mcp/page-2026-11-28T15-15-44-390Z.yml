@@ -1,0 +1,185 @@
+- generic [ref=e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "PureNFT home" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]:
+          - img "PureNFT" [ref=e9]
+          - generic [ref=e12]: PureNFT
+      - navigation [ref=e13]:
+        - link "Home" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=e18]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - region "Hero" [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e25]:
+            - heading "NFT art, live market." [level=1] [ref=e26]:
+              - generic [ref=e27]: NFT art,
+              - generic [ref=e28]: live market.
+            - paragraph [ref=e29]: Browse the PureNFT catalogue, follow the top Ethereum collections at live OpenSea prices, and try trading on a demo balance.
+            - generic [ref=e30]:
+              - link "Explore Marketplace" [ref=e31] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Browse Collections" [ref=e34] [cursor=pointer]:
+                - /url: /collections
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - generic [ref=e39]: Live OpenSea prices
+              - listitem [ref=e40]:
+                - generic [ref=e44]: Demo balance
+              - listitem [ref=e45]:
+                - generic [ref=e48]: Test networks only
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - term [ref=e60]: Active Users
+              - definition [ref=e61]: 50K+
+            - generic [ref=e62]:
+              - term [ref=e63]: Trading Volume
+              - definition [ref=e64]: $100M+
+            - generic [ref=e65]:
+              - term [ref=e66]: NFTs Created
+              - definition [ref=e67]: 1M+
+      - region "Floor prices of today's top collections" [ref=e68]:
+        - generic [ref=e69]:
+          - paragraph [ref=e70]: Floor · 24h
+          - generic [ref=e72]:
+            - list "Floor prices of today's top collections by volume" [ref=e73]:
+              - listitem [ref=e74]:
+                - link "CryptoPunks" [ref=e75] [cursor=pointer]:
+                  - /url: /collections/cryptopunks
+              - listitem [ref=e81]:
+                - link "Mutant Ape Yacht Club" [ref=e82] [cursor=pointer]:
+                  - /url: /collections/mutant-ape-yacht-club
+              - listitem [ref=e88]:
+                - link "Pudgy Penguins" [ref=e89] [cursor=pointer]:
+                  - /url: /collections/pudgypenguins
+              - listitem [ref=e95]:
+                - link "Bored Ape Yacht Club" [ref=e96] [cursor=pointer]:
+                  - /url: /collections/boredapeyachtclub
+              - listitem [ref=e102]:
+                - link "Argonauts" [ref=e103] [cursor=pointer]:
+                  - /url: /collections/argonauts
+              - listitem [ref=e109]:
+                - link "JPEG Frens" [ref=e110] [cursor=pointer]:
+                  - /url: /collections/jpeg-frens
+              - listitem [ref=e116]:
+                - link "Anticyclone by William Mapan" [ref=e117] [cursor=pointer]:
+                  - /url: /collections/anticyclone-by-william-mapan
+              - listitem [ref=e123]:
+                - link "Good Vibes Club" [ref=e124] [cursor=pointer]:
+                  - /url: /collections/good-vibes-club
+              - listitem [ref=e130]:
+                - link "Lil Pudgys" [ref=e131] [cursor=pointer]:
+                  - /url: /collections/lilpudgys
+              - listitem [ref=e137]:
+                - link "Otherdeed Expanded" [ref=e138] [cursor=pointer]:
+                  - /url: /collections/otherdeed-expanded
+              - listitem [ref=e144]:
+                - 'link "ENS: Ethereum Name Service" [ref=e145] [cursor=pointer]':
+                  - /url: /collections/ens
+              - listitem [ref=e151]:
+                - link "Azuki" [ref=e152] [cursor=pointer]:
+                  - /url: /collections/azuki
+            - list [aria-hidden] [ref=e158]:
+              - listitem [ref=e159]:
+                - link [ref=e160] [cursor=pointer]:
+                  - /url: /collections/cryptopunks
+                  - generic [ref=e161]: CryptoPunks
+              - listitem [ref=e166]:
+                - link [ref=e167] [cursor=pointer]:
+                  - /url: /collections/mutant-ape-yacht-club
+                  - generic [ref=e168]: Mutant Ape Yacht Club
+              - listitem [ref=e173]:
+                - link [ref=e174] [cursor=pointer]:
+                  - /url: /collections/pudgypenguins
+                  - generic [ref=e175]: Pudgy Penguins
+              - listitem [ref=e180]:
+                - link [ref=e181] [cursor=pointer]:
+                  - /url: /collections/boredapeyachtclub
+                  - generic [ref=e182]: Bored Ape Yacht Club
+              - listitem [ref=e187]:
+                - link [ref=e188] [cursor=pointer]:
+                  - /url: /collections/argonauts
+                  - generic [ref=e189]: Argonauts
+              - listitem [ref=e194]:
+                - link [ref=e195] [cursor=pointer]:
+                  - /url: /collections/jpeg-frens
+                  - generic [ref=e196]: JPEG Frens
+              - listitem [ref=e201]:
+                - link [ref=e202] [cursor=pointer]:
+                  - /url: /collections/anticyclone-by-william-mapan
+                  - generic [ref=e203]: Anticyclone by William Mapan
+              - listitem [ref=e208]:
+                - link [ref=e209] [cursor=pointer]:
+                  - /url: /collections/good-vibes-club
+                  - generic [ref=e210]: Good Vibes Club
+              - listitem [ref=e215]:
+                - link [ref=e216] [cursor=pointer]:
+                  - /url: /collections/lilpudgys
+                  - generic [ref=e217]: Lil Pudgys
+              - listitem [ref=e222]:
+                - link [ref=e223] [cursor=pointer]:
+                  - /url: /collections/otherdeed-expanded
+                  - generic [ref=e224]: Otherdeed Expanded
+              - listitem [ref=e229]:
+                - link [ref=e230] [cursor=pointer]:
+                  - /url: /collections/ens
+                  - generic [ref=e231]: "ENS: Ethereum Name Service"
+              - listitem [ref=e236]:
+                - link [ref=e237] [cursor=pointer]:
+                  - /url: /collections/azuki
+                  - generic [ref=e238]: Azuki
+  - contentinfo [ref=e244]:
+    - generic [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - generic [ref=e248]:
+            - img "PureNFT" [ref=e249]
+            - generic [ref=e252]: PureNFT
+          - paragraph [ref=e253]: Discover, collect, and sell extraordinary NFTs on the world's premier digital marketplace
+          - generic [ref=e254]:
+            - heading "Stay Updated" [level=4] [ref=e255]
+            - generic [ref=e256]:
+              - textbox "Enter your email" [ref=e257]
+              - button "Subscribe" [ref=e258] [cursor=pointer]
+        - generic [ref=e259]:
+          - heading "Marketplace" [level=3] [ref=e260]
+          - list [ref=e261]:
+            - listitem [ref=e262]:
+              - link "All NFTs" [ref=e263] [cursor=pointer]:
+                - /url: /marketplace
+        - generic [ref=e264]:
+          - heading "Resources" [level=3] [ref=e265]
+          - list [ref=e266]:
+            - listitem [ref=e267]:
+              - link "Help Center" [ref=e268] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e269]:
+              - link "Partners" [ref=e270] [cursor=pointer]:
+                - /url: /partners
+            - listitem [ref=e271]:
+              - link "Blog" [ref=e272] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e273]:
+              - link "Telegram Support" [ref=e274] [cursor=pointer]:
+                - /url: https://t.me/purenftsupport
+      - generic [ref=e276]:
+        - paragraph [ref=e277]: © 2026 PureNFT. All rights reserved.
+        - generic [ref=e278]:
+          - link "Privacy Policy" [ref=e279] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e280] [cursor=pointer]:
+            - /url: /terms
+  - note [ref=e282]:
+    - paragraph [ref=e283]:
+      - generic [ref=e286]: Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents.

@@ -72,7 +72,7 @@ const CreateNFT = () => {
 
   useEffect(() => {
     if (!isChecking && !canCreate) {
-      notifications.error.verificationRequired();
+      notifications.error.createNotAllowed();
       navigate('/profile');
     }
   }, [canCreate, isChecking, navigate]);
@@ -120,7 +120,7 @@ const CreateNFT = () => {
       // Input validation
       const price = parseFloat(formData.price);
       if (!validateNFTPrice(price)) {
-        notifications.error.transactionFailed();
+        notifications.error.invalidNftPrice();
         setIsLoading(false);
         return;
       }
@@ -131,7 +131,7 @@ const CreateNFT = () => {
       const sanitizedDescription = sanitizeText(formData.description);
 
       if (!sanitizedName || !sanitizedCreator) {
-        notifications.error.networkError();
+        notifications.error.nftDetailsMissing();
         setIsLoading(false);
         return;
       }
@@ -156,7 +156,7 @@ const CreateNFT = () => {
       navigate("/marketplace");
     } catch (error) {
       console.error('Error creating NFT:', error);
-      notifications.error.networkError();
+      notifications.error.nftCreateFailed(error);
     } finally {
       setIsLoading(false);
     }
@@ -168,7 +168,7 @@ const CreateNFT = () => {
       // Validate image file
       const validation = validateImageFile(file);
       if (!validation.isValid) {
-        notifications.error.fileUploadFailed();
+        notifications.error.imageRejected(validation.error);
         return;
       }
 

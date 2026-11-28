@@ -1,27 +1,34 @@
 
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, User, Search } from "lucide-react";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useUserBalances } from "@/hooks/useBalances";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { fetchExchangeRate } from "@/utils/exchangeRate";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ProfileMenu } from "@/components/ProfileMenu";
+import { notifications } from "@/utils/notifications";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const { user } = useSecureAuth();
+  const navigate = useNavigate();
+  const { user, signOut } = useSecureAuth();
   const isMobile = useIsMobile();
-  const { data: balances, isLoading: balancesLoading } = useUserBalances();
-  const [rate, setRate] = useState<number | null>(null);
-  const fmt = (v?: number, d: number = 2) => Number(v ?? 0).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
 
   const isActive = (path: string) => {
     return location.pathname === path;
+  };
+
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      notifications.success.logout();
+      navigate("/");
+    } catch (error) {
+      notifications.error.signOutFailed(error);
+    }
   };
 
   // Add scroll detection for header styling - optimized to prevent reflows
@@ -45,24 +52,10 @@ export const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrolled]);
 
-  // Fetch ETH→USD rate periodically for tooltip estimates
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      try {
-        const r = await fetchExchangeRate();
-        if (active) setRate(r);
-      } catch {}
-    };
-    load();
-    const id = setInterval(load, 5 * 60 * 1000);
-    return () => { active = false; clearInterval(id); };
-  }, []);
-
-
   const navLinks = [
     { path: "/", label: "Home" },
     { path: "/marketplace", label: "Marketplace" },
+    { path: "/collections", label: "Collections" },
   ];
 
   return (
@@ -94,44 +87,9 @@ export const Header = () => {
               </Link>
             ))}
 
-            {/* Balance Display */}
-            {user && (
-              <div className="ml-6">
-                {balancesLoading ? (
-                  <div className="h-9 w-20 rounded-xl bg-muted/30 animate-pulse" />
-                ) : (
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <div className="px-3 py-2 rounded-xl bg-card border border-border/30 text-sm flex items-center gap-2 shadow-sm hover:shadow-md transition-shadow duration-200">
-                          <img src="/lovable-uploads/7dcd0dff-e904-44df-813e-caf5a6160621.png" alt="ETH" className="h-4 w-4" />
-                          <span className="font-semibold text-foreground tabular-nums">
-                            {fmt(balances?.eth, 3)}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            ETH
-                          </span>
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent className="bg-card border border-border/30 shadow-lg">
-                        <p className="text-sm">
-                          {rate ? `≈ $${(Number(balances?.eth ?? 0) * rate).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'ETH balance'}
-                        </p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                )}
-              </div>
-            )}
-
-            {/* Profile/Login Button */}
+            {/* Profile menu / Login button */}
             {user ? (
-              <Link to="/profile">
-                <Button className="btn-brand font-medium px-4 py-2 rounded-xl transition-all duration-200">
-                  <User className="w-4 h-4 mr-2" />
-                  {user.user_metadata.login || 'ADMIN'}
-                </Button>
-              </Link>
+              <ProfileMenu login={user.user_metadata.login || 'ADMIN'} onLogout={handleLogout} />
             ) : (
               <Link to="/login">
                 <Button variant="outline" className="font-medium px-4 py-2 rounded-xl border-border/30 hover:bg-primary/10 hover:border-primary/30 transition-all duration-200">
@@ -165,36 +123,6 @@ export const Header = () => {
           : 'max-h-0 opacity-0 pointer-events-none -translate-y-2'
       }`}>
         <div className="container mx-auto px-4 py-4">
-          {/* Mobile Balance Display */}
-          {user && (
-            <div className="flex items-center justify-center mb-4">
-              {balancesLoading ? (
-                <div className="h-10 w-24 rounded-xl bg-muted/30 animate-pulse" />
-              ) : (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="px-4 py-2.5 rounded-xl bg-card border border-border/30 text-sm flex items-center gap-2.5 shadow-sm">
-                        <img src="/lovable-uploads/7dcd0dff-e904-44df-813e-caf5a6160621.png" alt="ETH" className="h-5 w-5" />
-                        <span className="font-semibold text-foreground tabular-nums text-base">
-                          {fmt(balances?.eth, 3)}
-                        </span>
-                        <span className="text-sm text-muted-foreground">
-                          ETH
-                        </span>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="bg-card border border-border/30 shadow-lg">
-                      <p className="text-sm">
-                        {rate ? `≈ $${(Number(balances?.eth ?? 0) * rate).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'ETH balance'}
-                      </p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              )}
-            </div>
-          )}
-
           {/* Mobile Navigation */}
           <nav className="flex flex-col space-y-2">
             {navLinks.map((link) => (

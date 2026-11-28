@@ -1,0 +1,97 @@
+- generic [ref=e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "PureNFT home" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]:
+          - img "PureNFT" [ref=e9]
+          - generic [ref=e12]: PureNFT
+      - navigation [ref=e13]:
+        - link "Home" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=e18]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - region "Hero" [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e25]:
+            - heading "NFT art, live market." [level=1] [ref=e26]:
+              - generic [ref=e27]: NFT art,
+              - generic [ref=e28]: live market.
+            - paragraph [ref=e29]: Browse the PureNFT catalogue, follow the top Ethereum collections at live OpenSea prices, and try trading on a demo balance.
+            - generic [ref=e30]:
+              - link "Explore Marketplace" [ref=e31] [cursor=pointer]:
+                - /url: /marketplace
+              - link "Browse Collections" [ref=e34] [cursor=pointer]:
+                - /url: /collections
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - generic [ref=e39]: Live OpenSea prices
+              - listitem [ref=e40]:
+                - generic [ref=e44]: Demo balance
+              - listitem [ref=e45]:
+                - generic [ref=e48]: Test networks only
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - term [ref=e60]: Active Users
+              - definition [ref=e61]: 50K+
+            - generic [ref=e62]:
+              - term [ref=e63]: Trading Volume
+              - definition [ref=e64]: $100M+
+            - generic [ref=e65]:
+              - term [ref=e66]: NFTs Created
+              - definition [ref=e67]: 1M+
+      - region "Floor prices of today's top collections" [ref=e68]:
+        - paragraph [ref=e70]: Floor · 24h
+  - contentinfo [ref=e81]:
+    - generic [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - img "PureNFT" [ref=e86]
+            - generic [ref=e89]: PureNFT
+          - paragraph [ref=e90]: Discover, collect, and sell extraordinary NFTs on the world's premier digital marketplace
+          - generic [ref=e91]:
+            - heading "Stay Updated" [level=4] [ref=e92]
+            - generic [ref=e93]:
+              - textbox "Enter your email" [ref=e94]
+              - button "Subscribe" [ref=e95] [cursor=pointer]
+        - generic [ref=e96]:
+          - heading "Marketplace" [level=3] [ref=e97]
+          - list [ref=e98]:
+            - listitem [ref=e99]:
+              - link "All NFTs" [ref=e100] [cursor=pointer]:
+                - /url: /marketplace
+        - generic [ref=e101]:
+          - heading "Resources" [level=3] [ref=e102]
+          - list [ref=e103]:
+            - listitem [ref=e104]:
+              - link "Help Center" [ref=e105] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e106]:
+              - link "Partners" [ref=e107] [cursor=pointer]:
+                - /url: /partners
+            - listitem [ref=e108]:
+              - link "Blog" [ref=e109] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e110]:
+              - link "Telegram Support" [ref=e111] [cursor=pointer]:
+                - /url: https://t.me/purenftsupport
+      - generic [ref=e113]:
+        - paragraph [ref=e114]: © 2026 PureNFT. All rights reserved.
+        - generic [ref=e115]:
+          - link "Privacy Policy" [ref=e116] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e117] [cursor=pointer]:
+            - /url: /terms
+  - note [ref=e119]:
+    - paragraph [ref=e120]:
+      - generic [ref=e123]: Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents.

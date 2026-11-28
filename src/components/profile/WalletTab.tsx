@@ -1,7 +1,6 @@
 import { TransactionHistory } from "./TransactionHistory";
 import { WalletBalance } from "./WalletBalance";
 import { TransactionButtons } from "./TransactionButtons";
-import { MyBids } from "./MyBids";
 import { Panel } from "./Panel";
 import { useWalletSummary } from "@/hooks/useWallet";
 import { formatUsd } from "@/lib/walletFormat";
@@ -18,8 +17,6 @@ interface WalletTabProps {
   onLoadMore?: () => void;
   isFetchingNext?: boolean;
   hasMore?: boolean;
-  /** Called when a cancelled bid returned its reserve, so the balances need a reload. */
-  onBalanceChanged?: () => void;
 }
 
 export const WalletTab = ({
@@ -32,8 +29,7 @@ export const WalletTab = ({
   setExchangeType,
   onLoadMore,
   isFetchingNext,
-  hasMore,
-  onBalanceChanged
+  hasMore
 }: WalletTabProps) => {
   const summary = useWalletSummary(userData);
 
@@ -58,8 +54,6 @@ export const WalletTab = ({
           transactions={transactions}
         />
       </Panel>
-
-      <MyBids userId={userData?.id} onBalanceChanged={onBalanceChanged} />
 
       <TransactionHistory
         transactions={transactions}

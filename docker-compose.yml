@@ -1,12 +1,15 @@
 # Run on the server with:
 #   docker compose --env-file deploy.env up -d --build
-# deploy.env holds DOMAIN=your-domain (see deploy.env.example).
+# deploy.env holds DOMAIN=your-domain and OPENSEA_API_KEY (see deploy.env.example).
 services:
   # The site itself: static build served by nginx (only reachable through Caddy)
   web:
     build: .
     image: purenft-web
     restart: unless-stopped
+    environment:
+      # Used by nginx to call the OpenSea API for the Collections page
+      OPENSEA_API_KEY: ${OPENSEA_API_KEY:-}
 
   # Front door: listens on 80/443 and obtains HTTPS certificates automatically.
   # Without DOMAIN the site is served over plain HTTP on port 80.

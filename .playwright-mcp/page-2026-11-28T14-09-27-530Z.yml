@@ -1,0 +1,104 @@
+- generic [ref=f84e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=f84e4]:
+    - generic [ref=f84e6]:
+      - link "PureNFT home" [ref=f84e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f84e8]:
+          - img "PureNFT" [ref=f84e9]
+          - generic [ref=f84e12]: PureNFT
+      - button "Toggle mobile menu" [ref=f84e13] [cursor=pointer]
+    - generic:
+      - generic:
+        - navigation:
+          - link "Home":
+            - /url: /
+          - link "Marketplace":
+            - /url: /marketplace
+          - link "Collections":
+            - /url: /collections
+          - link "Login":
+            - /url: /login
+            - button "Login"
+  - main [ref=f84e18]:
+    - generic [ref=f84e19]:
+      - region "Featured collections" [ref=f84e20]:
+        - paragraph [ref=f84e31]: Floor prices and 24h changes are live market data from the OpenSea API.
+      - region "Hero" [ref=f84e32]:
+        - generic [ref=f84e34]:
+          - generic [ref=f84e35]:
+            - heading "Buy & Sell Digital NFTs" [level=1] [ref=f84e36]:
+              - generic [ref=f84e37]: Buy & Sell
+              - generic [ref=f84e38]: Digital NFTs
+            - paragraph [ref=f84e39]: The most trusted NFT marketplace with verified creators, low fees, and secure transactions.
+            - list [ref=f84e40]:
+              - listitem [ref=f84e41]:
+                - generic [ref=f84e44]: Escrow Protection
+              - listitem [ref=f84e45]:
+                - generic [ref=f84e49]: Verified Creators
+              - listitem [ref=f84e50]:
+                - generic [ref=f84e53]: Trusted Platform
+            - link "Explore Marketplace" [ref=f84e55] [cursor=pointer]:
+              - /url: /marketplace
+          - generic [ref=f84e58]:
+            - generic [ref=f84e59]:
+              - term [ref=f84e60]: Active Users
+              - definition [ref=f84e61]: 50K+
+            - generic [ref=f84e62]:
+              - term [ref=f84e63]: Trading Volume
+              - definition [ref=f84e64]: $100M+
+            - generic [ref=f84e65]:
+              - term [ref=f84e66]: NFTs Created
+              - definition [ref=f84e67]: 1M+
+      - region "Discover Unique Digital Art" [ref=f84e69]:
+        - generic [ref=f84e71]:
+          - generic [ref=f84e72]:
+            - heading "Discover Unique Digital Art" [level=2] [ref=f84e73]
+            - paragraph [ref=f84e74]: Explore extraordinary NFTs from talented creators around the world
+          - link "Explore All Collections" [ref=f84e75] [cursor=pointer]:
+            - /url: /marketplace
+  - contentinfo [ref=f84e92]:
+    - generic [ref=f84e93]:
+      - generic [ref=f84e94]:
+        - generic [ref=f84e95]:
+          - generic [ref=f84e96]:
+            - img "PureNFT" [ref=f84e97]
+            - generic [ref=f84e100]: PureNFT
+          - paragraph [ref=f84e101]: Discover, collect, and sell extraordinary NFTs on the world's premier digital marketplace
+          - generic [ref=f84e102]:
+            - heading "Stay Updated" [level=4] [ref=f84e103]
+            - generic [ref=f84e104]:
+              - textbox "Enter your email" [ref=f84e105]
+              - button "Subscribe" [ref=f84e106] [cursor=pointer]
+        - generic [ref=f84e107]:
+          - heading "Marketplace" [level=3] [ref=f84e108]
+          - list [ref=f84e109]:
+            - listitem [ref=f84e110]:
+              - link "All NFTs" [ref=f84e111] [cursor=pointer]:
+                - /url: /marketplace
+        - generic [ref=f84e112]:
+          - heading "Resources" [level=3] [ref=f84e113]
+          - list [ref=f84e114]:
+            - listitem [ref=f84e115]:
+              - link "Help Center" [ref=f84e116] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=f84e117]:
+              - link "Partners" [ref=f84e118] [cursor=pointer]:
+                - /url: /partners
+            - listitem [ref=f84e119]:
+              - link "Blog" [ref=f84e120] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=f84e121]:
+              - link "Telegram Support" [ref=f84e122] [cursor=pointer]:
+                - /url: https://t.me/purenftsupport
+      - generic [ref=f84e124]:
+        - paragraph [ref=f84e125]: © 2026 PureNFT. All rights reserved.
+        - generic [ref=f84e126]:
+          - link "Privacy Policy" [ref=f84e127] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=f84e128] [cursor=pointer]:
+            - /url: /terms
+  - note [ref=f84e130]:
+    - paragraph [ref=f84e131]:
+      - generic [ref=f84e134]: Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents.

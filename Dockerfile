@@ -12,7 +12,13 @@ RUN npm run build
 # ---------- 2. Serve it with nginx ----------
 FROM nginx:1.27-alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# nginx.conf is a template: the entrypoint writes it to conf.d/default.conf with
+# ${OPENSEA_API_KEY} filled in from the environment. Only OPENSEA_* variables are
+# substituted, so nginx's own $variables stay untouched; the empty default keeps the
+# config valid (and the site up) when no key is provided.
+ENV OPENSEA_API_KEY="" \
+    NGINX_ENVSUBST_FILTER="^OPENSEA_"
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80

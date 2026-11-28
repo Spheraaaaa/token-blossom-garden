@@ -156,7 +156,7 @@ const SellNFTMarketplace = () => {
                   <Button 
                     onClick={handleContinue} 
                     disabled={!selectedMarketplace}
-                    className="relative overflow-hidden group bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--primary))]/80 text-primary-foreground shadow-sm"
+                    className="relative overflow-hidden group bg-primary text-primary-foreground"
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       Continue to Confirmation

@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { notifyFailure } from "@/utils/notifications";
 import { supabase } from "@/integrations/supabase/client";
 import { Upload, Shield, FileCheck } from "lucide-react";
 
@@ -54,18 +55,15 @@ const KYCIdentityDialog = ({ isOpen, onClose, onSuccess, userId }: KYCIdentityDi
       if (updateError) throw updateError;
 
       toast({
-        title: "Success",
-        description: "Identity document uploaded successfully",
+        title: "Document uploaded",
+        description: "Your identity document is saved.",
+        variant: "success",
       });
 
       onSuccess();
     } catch (error) {
       console.error("Error uploading identity document:", error);
-      toast({
-        title: "Error",
-        description: "Failed to upload identity document. Please try again.",
-        variant: "destructive",
-      });
+      notifyFailure("Document not uploaded", "Your identity document wasn't saved. Please try again.", error);
     } finally {
       setIsUploading(false);
     }
@@ -73,7 +71,7 @@ const KYCIdentityDialog = ({ isOpen, onClose, onSuccess, userId }: KYCIdentityDi
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px] bg-gradient-to-b from-background via-background/95 to-background/90 backdrop-blur-xl border-primary/20">
+      <DialogContent className="sm:max-w-[425px] bg-card border-primary/20">
         <DialogHeader>
           <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit">
             <Shield className="w-8 h-8 text-primary" />
@@ -84,7 +82,7 @@ const KYCIdentityDialog = ({ isOpen, onClose, onSuccess, userId }: KYCIdentityDi
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-6 py-6">
-          <div className="flex flex-col items-center justify-center gap-6 p-8 border-2 border-dashed border-primary/20 rounded-xl bg-gradient-to-b from-primary/5 via-primary/[0.02] to-primary/5 hover:from-primary/10 hover:via-primary/[0.05] hover:to-primary/10 transition-all duration-300">
+          <div className="flex flex-col items-center justify-center gap-6 p-8 border-2 border-dashed border-primary/20 rounded-xl bg-primary/5 hover:bg-primary/10 transition-colors duration-300">
             <div className="text-center space-y-4">
               <div className="flex items-center gap-2 justify-center text-sm font-medium bg-primary/20 text-primary px-4 py-2 rounded-full">
                 <FileCheck className="w-4 h-4" />
@@ -114,7 +112,7 @@ const KYCIdentityDialog = ({ isOpen, onClose, onSuccess, userId }: KYCIdentityDi
               disabled={isUploading}
               onClick={handleUploadClick}
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-md" />
+              <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-md" />
               <Upload className="w-4 h-4 mr-2 relative z-10" />
               <span className="relative z-10">{isUploading ? "Uploading..." : "Upload Document"}</span>
             </Button>

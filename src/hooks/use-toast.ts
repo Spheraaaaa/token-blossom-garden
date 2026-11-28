@@ -5,8 +5,14 @@ import type {
   ToastProps,
 } from "@/components/ui/toast"
 
-const TOAST_LIMIT = 1
-const TOAST_REMOVE_DELAY = 1000000
+// A second message must not wipe out the first before it has been read
+const TOAST_LIMIT = 3
+// Long enough for the closing animation, then the toast leaves the list
+const TOAST_REMOVE_DELAY = 300
+
+export const DEFAULT_TOAST_DURATION = 5000
+// An error usually has more to read and something to act on
+const ERROR_TOAST_DURATION = 7000
 
 type ToasterToast = ToastProps & {
   id: string
@@ -153,6 +159,7 @@ function toast({ ...props }: Toast) {
     type: "ADD_TOAST",
     toast: {
       ...props,
+      duration: props.duration ?? (props.variant === "destructive" ? ERROR_TOAST_DURATION : DEFAULT_TOAST_DURATION),
       id,
       open: true,
       onOpenChange: (open) => {

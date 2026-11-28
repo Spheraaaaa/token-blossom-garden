@@ -1,33 +1,23 @@
 
 import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
+import { toast } from "@/hooks/use-toast";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export const Footer = () => {
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const email = formData.get('email');
-    
-    toast.success("Thanks for subscribing!", {
-      description: "You've been added to our newsletter list.",
+    // The form is not connected to a mailing list. It says so instead of thanking the
+    // visitor for a subscription that did not happen, and keeps what they typed.
+    toast({
+      title: "The newsletter isn't available yet",
+      description: "Your email was not saved or added to any list.",
+      variant: "info",
     });
-    
-    e.currentTarget.reset();
   };
 
   return (
-    <footer className="relative bg-gradient-to-br from-background via-background/98 to-background/95 border-t border-border/30">
-      {/* Clean background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/1 via-accent/0.5 to-secondary/0.5" />
-      
-      {/* Elegant floating elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/4 w-[200px] h-[200px] bg-gradient-to-br from-primary/3 via-accent/2 to-transparent rounded-full blur-3xl animate-simple-float opacity-30" />
-        <div className="absolute bottom-1/4 right-1/4 w-[150px] h-[150px] bg-gradient-to-br from-accent/2 via-secondary/1 to-transparent rounded-full blur-2xl animate-simple-float opacity-20" style={{ animationDelay: '3s' }} />
-      </div>
-      
+    <footer className="relative bg-background border-t border-border/30">
       <div className="container mx-auto px-6 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand Section */}

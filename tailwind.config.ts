@@ -28,8 +28,11 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['"Manrope Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				display: ['"Sora Variable"', '"Manrope Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				// The interface is set in a monospace, the way trading terminals are; headings
+				// and the large figures use a grotesk
+				sans: ['"Geist Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+				mono: ['"Geist Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+				display: ['"Space Grotesk Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 			},
 			fontSize: {
 				'2xs': '0.625rem', // 10px

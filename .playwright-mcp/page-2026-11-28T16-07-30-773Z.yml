@@ -1,0 +1,94 @@
+- generic [ref=f3e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=f3e4]:
+    - generic [ref=f3e6]:
+      - link "PureNFT home" [ref=f3e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e8]:
+          - img "PureNFT" [ref=f3e9]
+          - generic [ref=f3e12]: PureNFT
+      - navigation [ref=f3e13]:
+        - link "Home" [ref=f3e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=f3e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=f3e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=f3e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=f3e18]
+  - main [ref=f3e19]:
+    - generic [ref=f3e20]:
+      - generic [ref=f3e21]:
+        - generic [ref=f3e22]:
+          - generic [ref=f3e23]:
+            - heading "Just listed" [level=1] [ref=f3e24]
+            - paragraph [ref=f3e25]: Single NFTs pulled from the newest Ethereum collections, the ones just minted, each at the price it was last listed for.
+          - generic [ref=f3e26]:
+            - group "Where the collections come from" [ref=f3e27]:
+              - button "Trending" [ref=f3e28] [cursor=pointer]
+              - button "New drops" [pressed] [ref=f3e29] [cursor=pointer]
+              - button "Top volume" [ref=f3e30] [cursor=pointer]
+            - button "Refresh the listings. Loading" [disabled] [ref=f3e31]:
+              - generic [ref=f3e37]: Refresh the listings.
+              - text: Loading
+        - region "Newest listings" [ref=f3e38]
+      - region "Latest sales"
+      - generic [ref=f3e52]:
+        - region "Collections in the feed" [ref=f3e53]:
+          - region [ref=f3e54]:
+            - generic [ref=f3e55]:
+              - generic [ref=f3e56]:
+                - heading "Where these come from" [level=2] [ref=f3e57]
+                - paragraph [ref=f3e58]: Pick a collection to see only its listings on the wall below.
+              - generic [ref=f3e59]:
+                - button "Previous slide" [disabled]
+                - button "Next slide" [disabled]
+            - generic [ref=f3e61]:
+              - group [ref=f3e62]
+              - group [ref=f3e64]
+              - group [ref=f3e66]
+              - group [ref=f3e68]
+              - group [ref=f3e70]
+              - group [ref=f3e72]
+        - region "All listings" [ref=f3e74]:
+          - generic [ref=f3e75]:
+            - generic [ref=f3e77]:
+              - heading "Everything just listed" [level=2] [ref=f3e78]
+              - paragraph [ref=f3e79]: Reading the latest listings…
+            - generic [ref=f3e80]:
+              - searchbox "Search the listings" [ref=f3e82]
+              - generic [ref=f3e83]:
+                - combobox "Order of the listings" [ref=f3e84] [cursor=pointer]:
+                  - generic: Fresh mix
+                - button "Shortlist 2 saved" [ref=f3e87] [cursor=pointer]:
+                  - text: Shortlist
+                  - generic [ref=f3e90]:
+                    - text: "2"
+                    - generic [ref=f3e91]: saved
+                - group "Card size" [ref=f3e92]:
+                  - button "Large cards" [pressed] [ref=f3e93] [cursor=pointer]
+                  - button "Small cards" [ref=f3e99] [cursor=pointer]
+            - generic [ref=f3e103]:
+              - generic [ref=f3e104]: Price, ETH
+              - group "Price, ETH" [ref=f3e105]:
+                - button "Any" [pressed] [ref=f3e106] [cursor=pointer]
+                - button "Under 0.01" [ref=f3e107] [cursor=pointer]
+                - button "0.01 – 0.1" [ref=f3e108] [cursor=pointer]
+                - button "0.1 – 1" [ref=f3e109] [cursor=pointer]
+                - button "1 and up" [ref=f3e110] [cursor=pointer]
+        - paragraph [ref=f3e173]: "Listings and sales are read from the OpenSea API. A listing may have been filled or cancelled since it appeared here: the item's own page shows its current price."
+  - contentinfo [ref=f3e175]:
+    - generic [ref=f3e176]:
+      - generic "Market data feed" [ref=f3e177]: Connecting
+      - note "Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents." [ref=f3e179]:
+        - generic [ref=f3e182]: Demo project. Do not send real funds.
+      - navigation "Footer" [ref=f3e183]:
+        - link "Help Center" [ref=f3e184] [cursor=pointer]:
+          - /url: /help
+        - link "Terms" [ref=f3e185] [cursor=pointer]:
+          - /url: /terms
+        - link "Privacy" [ref=f3e186] [cursor=pointer]:
+          - /url: /privacy
+      - generic [ref=f3e187]: © 2026 PureNFT

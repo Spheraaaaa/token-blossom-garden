@@ -11,7 +11,7 @@ interface FraudWarningDialogProps {
 const FraudWarningDialog = ({ isOpen, onClose }: FraudWarningDialogProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md pt-10 bg-gradient-to-b from-card to-background border-primary/40 shadow-xl shadow-background/20">
+      <DialogContent className="sm:max-w-md pt-10 bg-card border-primary/40 shadow-xl shadow-background/20">
         <DialogHeader>
           <div className="flex flex-col items-center space-y-4">
             <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center">
@@ -26,7 +26,7 @@ const FraudWarningDialog = ({ isOpen, onClose }: FraudWarningDialogProps) => {
             
             <div className="flex flex-col space-y-2">
               <Button 
-                className="w-full bg-gradient-to-r from-primary to-primary hover:from-primary/90 hover:to-primary/90 text-white shadow-lg"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                 onClick={() => window.open('https://t.me/purenftsupport', '_blank')}
               >
                 <ExternalLink className="h-4 w-4 mr-2" />

@@ -1,0 +1,791 @@
+- generic [ref=e3]:
+  - region "Notifications (F8)":
+    - list
+  - banner [ref=e4]:
+    - generic [ref=e6]:
+      - link "PureNFT home" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]:
+          - img "PureNFT" [ref=e9]
+          - generic [ref=e12]: PureNFT
+      - navigation [ref=e13]:
+        - link "Home" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - link "Marketplace" [ref=e15] [cursor=pointer]:
+          - /url: /marketplace
+        - link "Collections" [ref=e16] [cursor=pointer]:
+          - /url: /collections
+        - link [ref=e17] [cursor=pointer]:
+          - /url: /login
+          - button "Login" [ref=e18]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - heading "Just listed" [level=1] [ref=e24]
+            - paragraph [ref=e25]: Single NFTs pulled from the Ethereum collections trending today, each at the price it was last listed for.
+          - generic [ref=e26]:
+            - group "Where the collections come from" [ref=e27]:
+              - button "Trending" [pressed] [ref=e28] [cursor=pointer]
+              - button "New drops" [ref=e29] [cursor=pointer]
+              - button "Top volume" [ref=e30] [cursor=pointer]
+            - button "Refresh the listings. Updated just now" [ref=e186] [cursor=pointer]:
+              - generic [ref=e37]: Refresh the listings.
+              - text: Updated just now
+        - region "Newest listings" [ref=e38]:
+          - generic [ref=e187]:
+            - 'link "JPEGZ #8095, 0.0075 ETH" [ref=e188] [cursor=pointer]':
+              - /url: /collections/jpegz/8095
+            - generic [ref=e193]:
+              - generic [ref=e194]:
+                - link "JPEGZ" [ref=e195] [cursor=pointer]:
+                  - /url: /collections/jpegz
+                - 'heading "JPEGZ #8095" [level=2] [ref=e197]'
+                - paragraph [ref=e198]:
+                  - generic [ref=e199]: 0.0075 ETH
+                  - generic [ref=e200]: ≈ $12.37
+                - paragraph [ref=e201]: Listed 1 min. ago
+                - generic [ref=e202]:
+                  - link "View item" [ref=e203] [cursor=pointer]:
+                    - /url: /collections/jpegz/8095
+                  - link "Open collection" [ref=e206] [cursor=pointer]:
+                    - /url: /collections/jpegz
+              - list "Newest listing of each collection" [ref=e207]:
+                - listitem [ref=e208]:
+                  - 'button "Show JPEGZ #8095" [pressed] [ref=e209] [cursor=pointer]':
+                    - generic [ref=e211]:
+                      - generic [ref=e212]: "JPEGZ #8095"
+                      - generic [ref=e213]: JPEGZ
+                    - generic [ref=e214]:
+                      - generic [ref=e215]: 0.0075 ETH
+                      - generic [ref=e216]: 1 min. ago
+                - listitem [ref=e218]:
+                  - 'button "Show RebelKin #2248" [ref=e219] [cursor=pointer]':
+                    - generic [ref=e221]:
+                      - generic [ref=e222]: "RebelKin #2248"
+                      - generic [ref=e223]: RebelKin
+                    - generic [ref=e224]:
+                      - generic [ref=e225]: 0.0033 ETH
+                      - generic [ref=e226]: 3 min. ago
+                - listitem [ref=e227]:
+                  - 'button "Show Credit #90275" [ref=e228] [cursor=pointer]':
+                    - generic [ref=e230]:
+                      - generic [ref=e231]: "Credit #90275"
+                      - generic [ref=e232]: Credits
+                    - generic [ref=e233]:
+                      - generic [ref=e234]: 0.0036 ETH
+                      - generic [ref=e235]: 2 min. ago
+                - listitem [ref=e236]:
+                  - 'button "Show JPEG Fren #5649" [ref=e237] [cursor=pointer]':
+                    - generic [ref=e239]:
+                      - generic [ref=e240]: "JPEG Fren #5649"
+                      - generic [ref=e241]: JPEG Frens
+                    - generic [ref=e242]:
+                      - generic [ref=e243]: 0.0406 ETH
+                      - generic [ref=e244]: 1 min. ago
+      - region "Latest sales" [ref=e245]:
+        - generic [ref=e246]:
+          - paragraph [ref=e247]: Just sold
+          - generic [ref=e249]:
+            - list "Latest sales in these collections" [ref=e250]:
+              - listitem [ref=e251]:
+                - 'link "JPEGZ #4807 0.006 ETH 2 min. ago" [ref=e252] [cursor=pointer]':
+                  - /url: /collections/jpegz/4807
+                  - generic [ref=e253]: "JPEGZ #4807"
+                  - generic [ref=e254]: 0.006 ETH
+                  - generic [ref=e255]: 2 min. ago
+              - listitem [ref=e256]:
+                - 'link "JPEGZ #403 0.0049 ETH 2 min. ago" [ref=e257] [cursor=pointer]':
+                  - /url: /collections/jpegz/403
+                  - generic [ref=e258]: "JPEGZ #403"
+                  - generic [ref=e259]: 0.0049 ETH
+                  - generic [ref=e260]: 2 min. ago
+              - listitem [ref=e261]:
+                - 'link "JPEGZ #979 0.0054 ETH 6 min. ago" [ref=e262] [cursor=pointer]':
+                  - /url: /collections/jpegz/979
+                  - generic [ref=e263]: "JPEGZ #979"
+                  - generic [ref=e264]: 0.0054 ETH
+                  - generic [ref=e265]: 6 min. ago
+              - listitem [ref=e266]:
+                - 'link "Credit #15369 0.003 WETH 9 min. ago" [ref=e267] [cursor=pointer]':
+                  - /url: /collections/credits/15369
+                  - generic [ref=e268]: "Credit #15369"
+                  - generic [ref=e269]: 0.003 WETH
+                  - generic [ref=e270]: 9 min. ago
+              - listitem [ref=e271]:
+                - 'link "Credit #53892 0.003 WETH 9 min. ago" [ref=e272] [cursor=pointer]':
+                  - /url: /collections/credits/53892
+                  - generic [ref=e273]: "Credit #53892"
+                  - generic [ref=e274]: 0.003 WETH
+                  - generic [ref=e275]: 9 min. ago
+              - listitem [ref=e276]:
+                - 'link "Credit #117634 0.0029 WETH 9 min. ago" [ref=e277] [cursor=pointer]':
+                  - /url: /collections/credits/117634
+                  - generic [ref=e278]: "Credit #117634"
+                  - generic [ref=e279]: 0.0029 WETH
+                  - generic [ref=e280]: 9 min. ago
+              - listitem [ref=e281]:
+                - 'link "Credit #51130 0.0029 WETH 9 min. ago" [ref=e282] [cursor=pointer]':
+                  - /url: /collections/credits/51130
+                  - generic [ref=e283]: "Credit #51130"
+                  - generic [ref=e284]: 0.0029 WETH
+                  - generic [ref=e285]: 9 min. ago
+              - listitem [ref=e286]:
+                - 'link "Credit #121357 0.003 WETH 9 min. ago" [ref=e287] [cursor=pointer]':
+                  - /url: /collections/credits/121357
+                  - generic [ref=e288]: "Credit #121357"
+                  - generic [ref=e289]: 0.003 WETH
+                  - generic [ref=e290]: 9 min. ago
+              - listitem [ref=e291]:
+                - 'link "Credit #101825 0.0029 WETH 9 min. ago" [ref=e292] [cursor=pointer]':
+                  - /url: /collections/credits/101825
+                  - generic [ref=e293]: "Credit #101825"
+                  - generic [ref=e294]: 0.0029 WETH
+                  - generic [ref=e295]: 9 min. ago
+              - listitem [ref=e296]:
+                - 'link "Credit #114943 0.003 WETH 9 min. ago" [ref=e297] [cursor=pointer]':
+                  - /url: /collections/credits/114943
+                  - generic [ref=e298]: "Credit #114943"
+                  - generic [ref=e299]: 0.003 WETH
+                  - generic [ref=e300]: 9 min. ago
+              - listitem [ref=e301]:
+                - 'link "Credit #115015 0.003 WETH 9 min. ago" [ref=e302] [cursor=pointer]':
+                  - /url: /collections/credits/115015
+                  - generic [ref=e303]: "Credit #115015"
+                  - generic [ref=e304]: 0.003 WETH
+                  - generic [ref=e305]: 9 min. ago
+              - listitem [ref=e306]:
+                - 'link "Credit #121807 0.0029 WETH 9 min. ago" [ref=e307] [cursor=pointer]':
+                  - /url: /collections/credits/121807
+                  - generic [ref=e308]: "Credit #121807"
+                  - generic [ref=e309]: 0.0029 WETH
+                  - generic [ref=e310]: 9 min. ago
+              - listitem [ref=e311]:
+                - 'link "Credit #74774 0.003 WETH 9 min. ago" [ref=e312] [cursor=pointer]':
+                  - /url: /collections/credits/74774
+                  - generic [ref=e313]: "Credit #74774"
+                  - generic [ref=e314]: 0.003 WETH
+                  - generic [ref=e315]: 9 min. ago
+              - listitem [ref=e316]:
+                - 'link "Credit #33946 0.003 WETH 9 min. ago" [ref=e317] [cursor=pointer]':
+                  - /url: /collections/credits/33946
+                  - generic [ref=e318]: "Credit #33946"
+                  - generic [ref=e319]: 0.003 WETH
+                  - generic [ref=e320]: 9 min. ago
+              - listitem [ref=e321]:
+                - 'link "Credit #43973 0.003 WETH 9 min. ago" [ref=e322] [cursor=pointer]':
+                  - /url: /collections/credits/43973
+                  - generic [ref=e323]: "Credit #43973"
+                  - generic [ref=e324]: 0.003 WETH
+                  - generic [ref=e325]: 9 min. ago
+              - listitem [ref=e326]:
+                - 'link "Credit #45241 0.003 WETH 9 min. ago" [ref=e327] [cursor=pointer]':
+                  - /url: /collections/credits/45241
+                  - generic [ref=e328]: "Credit #45241"
+                  - generic [ref=e329]: 0.003 WETH
+                  - generic [ref=e330]: 9 min. ago
+              - listitem [ref=e331]:
+                - 'link "Credit #45616 0.003 WETH 9 min. ago" [ref=e332] [cursor=pointer]':
+                  - /url: /collections/credits/45616
+                  - generic [ref=e333]: "Credit #45616"
+                  - generic [ref=e334]: 0.003 WETH
+                  - generic [ref=e335]: 9 min. ago
+              - listitem [ref=e336]:
+                - 'link "Credit #79793 0.003 WETH 9 min. ago" [ref=e337] [cursor=pointer]':
+                  - /url: /collections/credits/79793
+                  - generic [ref=e338]: "Credit #79793"
+                  - generic [ref=e339]: 0.003 WETH
+                  - generic [ref=e340]: 9 min. ago
+              - listitem [ref=e341]:
+                - 'link "Credit #3167 0.0029 WETH 9 min. ago" [ref=e342] [cursor=pointer]':
+                  - /url: /collections/credits/3167
+                  - generic [ref=e343]: "Credit #3167"
+                  - generic [ref=e344]: 0.0029 WETH
+                  - generic [ref=e345]: 9 min. ago
+              - listitem [ref=e346]:
+                - 'link "Credit #48682 0.003 WETH 9 min. ago" [ref=e347] [cursor=pointer]':
+                  - /url: /collections/credits/48682
+                  - generic [ref=e348]: "Credit #48682"
+                  - generic [ref=e349]: 0.003 WETH
+                  - generic [ref=e350]: 9 min. ago
+              - listitem [ref=e351]:
+                - 'link "Credit #72484 0.003 WETH 9 min. ago" [ref=e352] [cursor=pointer]':
+                  - /url: /collections/credits/72484
+                  - generic [ref=e353]: "Credit #72484"
+                  - generic [ref=e354]: 0.003 WETH
+                  - generic [ref=e355]: 9 min. ago
+              - listitem [ref=e356]:
+                - 'link "Credit #93688 0.003 WETH 9 min. ago" [ref=e357] [cursor=pointer]':
+                  - /url: /collections/credits/93688
+                  - generic [ref=e358]: "Credit #93688"
+                  - generic [ref=e359]: 0.003 WETH
+                  - generic [ref=e360]: 9 min. ago
+              - listitem [ref=e361]:
+                - 'link "Credit #49135 0.003 WETH 9 min. ago" [ref=e362] [cursor=pointer]':
+                  - /url: /collections/credits/49135
+                  - generic [ref=e363]: "Credit #49135"
+                  - generic [ref=e364]: 0.003 WETH
+                  - generic [ref=e365]: 9 min. ago
+              - listitem [ref=e366]:
+                - 'link "ai agent coming soon #683 0.0008 WETH 11 min. ago" [ref=e367] [cursor=pointer]':
+                  - /url: /collections/facetsart/683
+                  - generic [ref=e368]: "ai agent coming soon #683"
+                  - generic [ref=e369]: 0.0008 WETH
+                  - generic [ref=e370]: 11 min. ago
+            - list [aria-hidden] [ref=e371]:
+              - listitem [ref=e372]:
+                - link [ref=e373] [cursor=pointer]:
+                  - /url: /collections/jpegz/4807
+                  - generic [ref=e374]: "JPEGZ #4807"
+                  - generic [ref=e375]: 0.006 ETH
+                  - generic [ref=e376]: 2 min. ago
+              - listitem [ref=e377]:
+                - link [ref=e378] [cursor=pointer]:
+                  - /url: /collections/jpegz/403
+                  - generic [ref=e379]: "JPEGZ #403"
+                  - generic [ref=e380]: 0.0049 ETH
+                  - generic [ref=e381]: 2 min. ago
+              - listitem [ref=e382]:
+                - link [ref=e383] [cursor=pointer]:
+                  - /url: /collections/jpegz/979
+                  - generic [ref=e384]: "JPEGZ #979"
+                  - generic [ref=e385]: 0.0054 ETH
+                  - generic [ref=e386]: 6 min. ago
+              - listitem [ref=e387]:
+                - link [ref=e388] [cursor=pointer]:
+                  - /url: /collections/credits/15369
+                  - generic [ref=e389]: "Credit #15369"
+                  - generic [ref=e390]: 0.003 WETH
+                  - generic [ref=e391]: 9 min. ago
+              - listitem [ref=e392]:
+                - link [ref=e393] [cursor=pointer]:
+                  - /url: /collections/credits/53892
+                  - generic [ref=e394]: "Credit #53892"
+                  - generic [ref=e395]: 0.003 WETH
+                  - generic [ref=e396]: 9 min. ago
+              - listitem [ref=e397]:
+                - link [ref=e398] [cursor=pointer]:
+                  - /url: /collections/credits/117634
+                  - generic [ref=e399]: "Credit #117634"
+                  - generic [ref=e400]: 0.0029 WETH
+                  - generic [ref=e401]: 9 min. ago
+              - listitem [ref=e402]:
+                - link [ref=e403] [cursor=pointer]:
+                  - /url: /collections/credits/51130
+                  - generic [ref=e404]: "Credit #51130"
+                  - generic [ref=e405]: 0.0029 WETH
+                  - generic [ref=e406]: 9 min. ago
+              - listitem [ref=e407]:
+                - link [ref=e408] [cursor=pointer]:
+                  - /url: /collections/credits/121357
+                  - generic [ref=e409]: "Credit #121357"
+                  - generic [ref=e410]: 0.003 WETH
+                  - generic [ref=e411]: 9 min. ago
+              - listitem [ref=e412]:
+                - link [ref=e413] [cursor=pointer]:
+                  - /url: /collections/credits/101825
+                  - generic [ref=e414]: "Credit #101825"
+                  - generic [ref=e415]: 0.0029 WETH
+                  - generic [ref=e416]: 9 min. ago
+              - listitem [ref=e417]:
+                - link [ref=e418] [cursor=pointer]:
+                  - /url: /collections/credits/114943
+                  - generic [ref=e419]: "Credit #114943"
+                  - generic [ref=e420]: 0.003 WETH
+                  - generic [ref=e421]: 9 min. ago
+              - listitem [ref=e422]:
+                - link [ref=e423] [cursor=pointer]:
+                  - /url: /collections/credits/115015
+                  - generic [ref=e424]: "Credit #115015"
+                  - generic [ref=e425]: 0.003 WETH
+                  - generic [ref=e426]: 9 min. ago
+              - listitem [ref=e427]:
+                - link [ref=e428] [cursor=pointer]:
+                  - /url: /collections/credits/121807
+                  - generic [ref=e429]: "Credit #121807"
+                  - generic [ref=e430]: 0.0029 WETH
+                  - generic [ref=e431]: 9 min. ago
+              - listitem [ref=e432]:
+                - link [ref=e433] [cursor=pointer]:
+                  - /url: /collections/credits/74774
+                  - generic [ref=e434]: "Credit #74774"
+                  - generic [ref=e435]: 0.003 WETH
+                  - generic [ref=e436]: 9 min. ago
+              - listitem [ref=e437]:
+                - link [ref=e438] [cursor=pointer]:
+                  - /url: /collections/credits/33946
+                  - generic [ref=e439]: "Credit #33946"
+                  - generic [ref=e440]: 0.003 WETH
+                  - generic [ref=e441]: 9 min. ago
+              - listitem [ref=e442]:
+                - link [ref=e443] [cursor=pointer]:
+                  - /url: /collections/credits/43973
+                  - generic [ref=e444]: "Credit #43973"
+                  - generic [ref=e445]: 0.003 WETH
+                  - generic [ref=e446]: 9 min. ago
+              - listitem [ref=e447]:
+                - link [ref=e448] [cursor=pointer]:
+                  - /url: /collections/credits/45241
+                  - generic [ref=e449]: "Credit #45241"
+                  - generic [ref=e450]: 0.003 WETH
+                  - generic [ref=e451]: 9 min. ago
+              - listitem [ref=e452]:
+                - link [ref=e453] [cursor=pointer]:
+                  - /url: /collections/credits/45616
+                  - generic [ref=e454]: "Credit #45616"
+                  - generic [ref=e455]: 0.003 WETH
+                  - generic [ref=e456]: 9 min. ago
+              - listitem [ref=e457]:
+                - link [ref=e458] [cursor=pointer]:
+                  - /url: /collections/credits/79793
+                  - generic [ref=e459]: "Credit #79793"
+                  - generic [ref=e460]: 0.003 WETH
+                  - generic [ref=e461]: 9 min. ago
+              - listitem [ref=e462]:
+                - link [ref=e463] [cursor=pointer]:
+                  - /url: /collections/credits/3167
+                  - generic [ref=e464]: "Credit #3167"
+                  - generic [ref=e465]: 0.0029 WETH
+                  - generic [ref=e466]: 9 min. ago
+              - listitem [ref=e467]:
+                - link [ref=e468] [cursor=pointer]:
+                  - /url: /collections/credits/48682
+                  - generic [ref=e469]: "Credit #48682"
+                  - generic [ref=e470]: 0.003 WETH
+                  - generic [ref=e471]: 9 min. ago
+              - listitem [ref=e472]:
+                - link [ref=e473] [cursor=pointer]:
+                  - /url: /collections/credits/72484
+                  - generic [ref=e474]: "Credit #72484"
+                  - generic [ref=e475]: 0.003 WETH
+                  - generic [ref=e476]: 9 min. ago
+              - listitem [ref=e477]:
+                - link [ref=e478] [cursor=pointer]:
+                  - /url: /collections/credits/93688
+                  - generic [ref=e479]: "Credit #93688"
+                  - generic [ref=e480]: 0.003 WETH
+                  - generic [ref=e481]: 9 min. ago
+              - listitem [ref=e482]:
+                - link [ref=e483] [cursor=pointer]:
+                  - /url: /collections/credits/49135
+                  - generic [ref=e484]: "Credit #49135"
+                  - generic [ref=e485]: 0.003 WETH
+                  - generic [ref=e486]: 9 min. ago
+              - listitem [ref=e487]:
+                - link [ref=e488] [cursor=pointer]:
+                  - /url: /collections/facetsart/683
+                  - generic [ref=e489]: "ai agent coming soon #683"
+                  - generic [ref=e490]: 0.0008 WETH
+                  - generic [ref=e491]: 11 min. ago
+      - generic [ref=e52]:
+        - region "Collections in the feed" [ref=e53]:
+          - region [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]:
+                - heading "Where these come from" [level=2] [ref=e57]
+                - paragraph [ref=e58]: Pick a collection to see only its listings on the wall below.
+              - generic [ref=e59]:
+                - button "Previous slide" [disabled]
+                - button "Next slide" [ref=e492] [cursor=pointer]
+            - generic [ref=e61]:
+              - group [ref=e494]:
+                - button "JPEGZ 32 just listed from 0.0049 ETH" [ref=e495] [cursor=pointer]:
+                  - generic [ref=e497]: JPEGZ
+                  - generic [ref=e499]:
+                    - generic [ref=e500]: 32 just listed
+                    - generic [ref=e501]: from 0.0049 ETH
+              - group [ref=e502]:
+                - button "RebelKin 24 just listed from 0.0031 ETH" [ref=e503] [cursor=pointer]:
+                  - generic [ref=e505]: RebelKin
+                  - generic [ref=e507]:
+                    - generic [ref=e508]: 24 just listed
+                    - generic [ref=e509]: from 0.0031 ETH
+              - group [ref=e510]:
+                - button "Credits 30 just listed from 0.0034 ETH" [ref=e511] [cursor=pointer]:
+                  - generic [ref=e513]: Credits
+                  - generic [ref=e515]:
+                    - generic [ref=e516]: 30 just listed
+                    - generic [ref=e517]: from 0.0034 ETH
+              - group [ref=e518]:
+                - button "JPEG Frens 13 just listed from 0.0353 ETH" [ref=e519] [cursor=pointer]:
+                  - generic [ref=e521]: JPEG Frens
+                  - generic [ref=e523]:
+                    - generic [ref=e524]: 13 just listed
+                    - generic [ref=e525]: from 0.0353 ETH
+              - group [ref=e526]:
+                - button "Glyphoras 22 just listed from 0.0225 ETH" [ref=e527] [cursor=pointer]:
+                  - generic [ref=e529]: Glyphoras
+                  - generic [ref=e531]:
+                    - generic [ref=e532]: 22 just listed
+                    - generic [ref=e533]: from 0.0225 ETH
+              - group [ref=e534]:
+                - button "Gargoyle 11 just listed from 0.0049 ETH" [ref=e535] [cursor=pointer]:
+                  - generic [ref=e537]: Gargoyle
+                  - generic [ref=e539]:
+                    - generic [ref=e540]: 11 just listed
+                    - generic [ref=e541]: from 0.0049 ETH
+              - group [ref=e542]:
+                - button "Moments of the Unknown - Polaroids Nothing listed lately" [disabled] [ref=e543]:
+                  - generic [ref=e545]: Moments of the Unknown - Polaroids
+                  - generic [ref=e547]: Nothing listed lately
+              - group [ref=e549]:
+                - button "Facets 14 just listed from 0.0019 ETH" [ref=e550] [cursor=pointer]:
+                  - generic [ref=e552]: Facets
+                  - generic [ref=e554]:
+                    - generic [ref=e555]: 14 just listed
+                    - generic [ref=e556]: from 0.0019 ETH
+        - region "All listings" [ref=e74]:
+          - generic [ref=e75]:
+            - generic [ref=e77]:
+              - heading "Everything just listed" [level=2] [ref=e78]
+              - paragraph [ref=e79]: 146 items from 7 collections
+            - generic [ref=e80]:
+              - searchbox "Search the listings" [ref=e82]
+              - generic [ref=e83]:
+                - combobox "Order of the listings" [ref=e84] [cursor=pointer]:
+                  - generic: Fresh mix
+                - button "Shortlist" [ref=e87] [cursor=pointer]
+                - group "Card size" [ref=e90]:
+                  - button "Large cards" [pressed] [ref=e91] [cursor=pointer]
+                  - button "Small cards" [ref=e97] [cursor=pointer]
+            - generic [ref=e101]:
+              - generic [ref=e102]: Price, ETH
+              - group "Price, ETH" [ref=e103]:
+                - button "Any" [pressed] [ref=e104] [cursor=pointer]
+                - button "Under 0.01" [ref=e105] [cursor=pointer]
+                - button "0.01 – 0.1" [ref=e106] [cursor=pointer]
+                - button "0.1 – 1" [ref=e107] [cursor=pointer]
+                - button "1 and up" [ref=e108] [cursor=pointer]
+            - generic [ref=e109]:
+              - generic [ref=e110]:
+                - generic [ref=e557]:
+                  - 'link "Listed 1 min. ago JPEGZ #8095 0.0075 ETH ≈ $12.37" [ref=e558] [cursor=pointer]':
+                    - /url: /collections/jpegz/8095
+                    - generic [ref=e560]:
+                      - generic [ref=e561]: Listed
+                      - text: 1 min. ago
+                    - generic [ref=e562]:
+                      - paragraph [ref=e563]: JPEGZ
+                      - paragraph [ref=e564]: "#8095"
+                      - paragraph [ref=e565]:
+                        - generic [ref=e566]: 0.0075 ETH
+                        - generic [ref=e567]: ≈ $12.37
+                  - 'button "Add JPEGZ #8095 to the shortlist" [ref=e568] [cursor=pointer]'
+                - generic [ref=e571]:
+                  - 'link "Listed 3 min. ago RebelKin #2248 0.0033 ETH ≈ $5.444" [ref=e572] [cursor=pointer]':
+                    - /url: /collections/official-rebelkin/2248
+                    - generic [ref=e574]:
+                      - generic [ref=e575]: Listed
+                      - text: 3 min. ago
+                    - generic [ref=e576]:
+                      - paragraph [ref=e577]: RebelKin
+                      - paragraph [ref=e578]: "#2248"
+                      - paragraph [ref=e579]:
+                        - generic [ref=e580]: 0.0033 ETH
+                        - generic [ref=e581]: ≈ $5.444
+                  - 'button "Add RebelKin #2248 to the shortlist" [ref=e582] [cursor=pointer]'
+                - generic [ref=e585]:
+                  - 'link "Listed 2 min. ago Credits #90275 0.0036 ETH ≈ $5.938" [ref=e586] [cursor=pointer]':
+                    - /url: /collections/credits/90275
+                    - generic [ref=e588]:
+                      - generic [ref=e589]: Listed
+                      - text: 2 min. ago
+                    - generic [ref=e590]:
+                      - paragraph [ref=e591]: Credits
+                      - paragraph [ref=e592]: "#90275"
+                      - paragraph [ref=e593]:
+                        - generic [ref=e594]: 0.0036 ETH
+                        - generic [ref=e595]: ≈ $5.938
+                  - 'button "Add Credit #90275 to the shortlist" [ref=e596] [cursor=pointer]'
+                - generic [ref=e599]:
+                  - 'link "Listed 1 min. ago JPEG Frens #5649 0.0406 ETH ≈ $66.97" [ref=e600] [cursor=pointer]':
+                    - /url: /collections/jpeg-frens/5649
+                    - generic [ref=e602]:
+                      - generic [ref=e603]: Listed
+                      - text: 1 min. ago
+                    - generic [ref=e604]:
+                      - paragraph [ref=e605]: JPEG Frens
+                      - paragraph [ref=e606]: "#5649"
+                      - paragraph [ref=e607]:
+                        - generic [ref=e608]: 0.0406 ETH
+                        - generic [ref=e609]: ≈ $66.97
+                  - 'button "Add JPEG Fren #5649 to the shortlist" [ref=e610] [cursor=pointer]'
+                - generic [ref=e613]:
+                  - 'link "Listed 5 min. ago Glyphoras #423 0.0345 ETH ≈ $56.91" [ref=e614] [cursor=pointer]':
+                    - /url: /collections/glyphoras-/423
+                    - generic [ref=e616]:
+                      - generic [ref=e617]: Listed
+                      - text: 5 min. ago
+                    - generic [ref=e618]:
+                      - paragraph [ref=e619]: Glyphoras
+                      - paragraph [ref=e620]: "#423"
+                      - paragraph [ref=e621]:
+                        - generic [ref=e622]: 0.0345 ETH
+                        - generic [ref=e623]: ≈ $56.91
+                  - 'button "Add Glyphora #423 to the shortlist" [ref=e624] [cursor=pointer]'
+                - generic [ref=e627]:
+                  - link "Listed 5 min. ago Gargoyle gargoyle 368 0.0049 ETH ≈ $8.083" [ref=e628] [cursor=pointer]:
+                    - /url: /collections/gargoyle/368
+                    - generic [ref=e630]:
+                      - generic [ref=e631]: Listed
+                      - text: 5 min. ago
+                    - generic [ref=e632]:
+                      - paragraph [ref=e633]: Gargoyle
+                      - paragraph [ref=e634]: gargoyle 368
+                      - paragraph [ref=e635]:
+                        - generic [ref=e636]: 0.0049 ETH
+                        - generic [ref=e637]: ≈ $8.083
+                  - button "Add gargoyle 368 to the shortlist" [ref=e638] [cursor=pointer]
+                - generic [ref=e641]:
+                  - 'link "Listed 7 min. ago Facets #683 0.0019 ETH ≈ $3.131" [ref=e642] [cursor=pointer]':
+                    - /url: /collections/facetsart/683
+                    - generic [ref=e644]:
+                      - generic [ref=e645]: Listed
+                      - text: 7 min. ago
+                    - generic [ref=e646]:
+                      - paragraph [ref=e647]: Facets
+                      - paragraph [ref=e648]: "#683"
+                      - paragraph [ref=e649]:
+                        - generic [ref=e650]: 0.0019 ETH
+                        - generic [ref=e651]: ≈ $3.131
+                  - 'button "Add ai agent coming soon #683 to the shortlist" [ref=e652] [cursor=pointer]'
+                - generic [ref=e655]:
+                  - 'link "Listed 2 min. ago JPEGZ #9084 0.0533 ETH ≈ $87.84" [ref=e656] [cursor=pointer]':
+                    - /url: /collections/jpegz/9084
+                    - generic [ref=e658]:
+                      - generic [ref=e659]: Listed
+                      - text: 2 min. ago
+                    - generic [ref=e660]:
+                      - paragraph [ref=e661]: JPEGZ
+                      - paragraph [ref=e662]: "#9084"
+                      - paragraph [ref=e663]:
+                        - generic [ref=e664]: 0.0533 ETH
+                        - generic [ref=e665]: ≈ $87.84
+                  - 'button "Add JPEGZ #9084 to the shortlist" [ref=e666] [cursor=pointer]'
+                - generic [ref=e669]:
+                  - 'link "Listed 7 min. ago RebelKin #678 0.0036 ETH ≈ $5.938" [ref=e670] [cursor=pointer]':
+                    - /url: /collections/official-rebelkin/678
+                    - generic [ref=e672]:
+                      - generic [ref=e673]: Listed
+                      - text: 7 min. ago
+                    - generic [ref=e674]:
+                      - paragraph [ref=e675]: RebelKin
+                      - paragraph [ref=e676]: "#678"
+                      - paragraph [ref=e677]:
+                        - generic [ref=e678]: 0.0036 ETH
+                        - generic [ref=e679]: ≈ $5.938
+                  - 'button "Add RebelKin #678 to the shortlist" [ref=e680] [cursor=pointer]'
+                - generic [ref=e683]:
+                  - 'link "Listed 4 min. ago Credits #26709 0.0034 ETH ≈ $5.609" [ref=e684] [cursor=pointer]':
+                    - /url: /collections/credits/26709
+                    - generic [ref=e686]:
+                      - generic [ref=e687]: Listed
+                      - text: 4 min. ago
+                    - generic [ref=e688]:
+                      - paragraph [ref=e689]: Credits
+                      - paragraph [ref=e690]: "#26709"
+                      - paragraph [ref=e691]:
+                        - generic [ref=e692]: 0.0034 ETH
+                        - generic [ref=e693]: ≈ $5.609
+                  - 'button "Add Credit #26709 to the shortlist" [ref=e694] [cursor=pointer]'
+                - generic [ref=e697]:
+                  - 'link "Listed 1 min. ago JPEG Frens #6291 0.0398 ETH ≈ $65.65" [ref=e698] [cursor=pointer]':
+                    - /url: /collections/jpeg-frens/6291
+                    - generic [ref=e700]:
+                      - generic [ref=e701]: Listed
+                      - text: 1 min. ago
+                    - generic [ref=e702]:
+                      - paragraph [ref=e703]: JPEG Frens
+                      - paragraph [ref=e704]: "#6291"
+                      - paragraph [ref=e705]:
+                        - generic [ref=e706]: 0.0398 ETH
+                        - generic [ref=e707]: ≈ $65.65
+                  - 'button "Add JPEG Fren #6291 to the shortlist" [ref=e708] [cursor=pointer]'
+                - generic [ref=e711]:
+                  - 'link "Listed 13 min. ago Glyphoras #94 0.0225 ETH ≈ $37.18" [ref=e712] [cursor=pointer]':
+                    - /url: /collections/glyphoras-/94
+                    - generic [ref=e714]:
+                      - generic [ref=e715]: Listed
+                      - text: 13 min. ago
+                    - generic [ref=e716]:
+                      - paragraph [ref=e717]: Glyphoras
+                      - paragraph [ref=e718]: "#94"
+                      - paragraph [ref=e719]:
+                        - generic [ref=e720]: 0.0225 ETH
+                        - generic [ref=e721]: ≈ $37.18
+                  - 'button "Add Glyphora #94 to the shortlist" [ref=e722] [cursor=pointer]'
+                - generic [ref=e725]:
+                  - link "Listed 5 min. ago Gargoyle gargoyle 84 0.0051 ETH ≈ $8.413" [ref=e726] [cursor=pointer]:
+                    - /url: /collections/gargoyle/84
+                    - generic [ref=e728]:
+                      - generic [ref=e729]: Listed
+                      - text: 5 min. ago
+                    - generic [ref=e730]:
+                      - paragraph [ref=e731]: Gargoyle
+                      - paragraph [ref=e732]: gargoyle 84
+                      - paragraph [ref=e733]:
+                        - generic [ref=e734]: 0.0051 ETH
+                        - generic [ref=e735]: ≈ $8.413
+                  - button "Add gargoyle 84 to the shortlist" [ref=e736] [cursor=pointer]
+                - generic [ref=e739]:
+                  - 'link "Listed 30 min. ago Facets #914 0.0019 ETH ≈ $3.129" [ref=e740] [cursor=pointer]':
+                    - /url: /collections/facetsart/914
+                    - generic [ref=e742]:
+                      - generic [ref=e743]: Listed
+                      - text: 30 min. ago
+                    - generic [ref=e744]:
+                      - paragraph [ref=e745]: Facets
+                      - paragraph [ref=e746]: "#914"
+                      - paragraph [ref=e747]:
+                        - generic [ref=e748]: 0.0019 ETH
+                        - generic [ref=e749]: ≈ $3.129
+                  - 'button "Add i buy the story #914 to the shortlist" [ref=e750] [cursor=pointer]'
+                - generic [ref=e753]:
+                  - 'link "Listed 14 min. ago JPEGZ #10982 0.0049 ETH ≈ $8.083" [ref=e754] [cursor=pointer]':
+                    - /url: /collections/jpegz/10982
+                    - generic [ref=e756]:
+                      - generic [ref=e757]: Listed
+                      - text: 14 min. ago
+                    - generic [ref=e758]:
+                      - paragraph [ref=e759]: JPEGZ
+                      - paragraph [ref=e760]: "#10982"
+                      - paragraph [ref=e761]:
+                        - generic [ref=e762]: 0.0049 ETH
+                        - generic [ref=e763]: ≈ $8.083
+                  - 'button "Add JPEGZ #10982 to the shortlist" [ref=e764] [cursor=pointer]'
+                - generic [ref=e767]:
+                  - 'link "Listed 12 min. ago RebelKin #2330 0.0031 ETH ≈ $5.107" [ref=e768] [cursor=pointer]':
+                    - /url: /collections/official-rebelkin/2330
+                    - generic [ref=e770]:
+                      - generic [ref=e771]: Listed
+                      - text: 12 min. ago
+                    - generic [ref=e772]:
+                      - paragraph [ref=e773]: RebelKin
+                      - paragraph [ref=e774]: "#2330"
+                      - paragraph [ref=e775]:
+                        - generic [ref=e776]: 0.0031 ETH
+                        - generic [ref=e777]: ≈ $5.107
+                  - 'button "Add RebelKin #2330 to the shortlist" [ref=e778] [cursor=pointer]'
+                - generic [ref=e781]:
+                  - 'link "Listed 6 min. ago Credits #114943 0.00344 ETH ≈ $5.675" [ref=e782] [cursor=pointer]':
+                    - /url: /collections/credits/114943
+                    - generic [ref=e784]:
+                      - generic [ref=e785]: Listed
+                      - text: 6 min. ago
+                    - generic [ref=e786]:
+                      - paragraph [ref=e787]: Credits
+                      - paragraph [ref=e788]: "#114943"
+                      - paragraph [ref=e789]:
+                        - generic [ref=e790]: 0.00344 ETH
+                        - generic [ref=e791]: ≈ $5.675
+                  - 'button "Add Credit #114943 to the shortlist" [ref=e792] [cursor=pointer]'
+                - generic [ref=e795]:
+                  - 'link "Listed 1 min. ago JPEG Frens #8077 0.0353 ETH ≈ $58.21" [ref=e796] [cursor=pointer]':
+                    - /url: /collections/jpeg-frens/8077
+                    - generic [ref=e798]:
+                      - generic [ref=e799]: Listed
+                      - text: 1 min. ago
+                    - generic [ref=e800]:
+                      - paragraph [ref=e801]: JPEG Frens
+                      - paragraph [ref=e802]: "#8077"
+                      - paragraph [ref=e803]:
+                        - generic [ref=e804]: 0.0353 ETH
+                        - generic [ref=e805]: ≈ $58.21
+                  - 'button "Add JPEG Fren #8077 to the shortlist" [ref=e806] [cursor=pointer]'
+                - generic [ref=e809]:
+                  - 'link "Listed 43 min. ago Glyphoras #1048 0.0226 ETH ≈ $37.2" [ref=e810] [cursor=pointer]':
+                    - /url: /collections/glyphoras-/1048
+                    - generic [ref=e812]:
+                      - generic [ref=e813]: Listed
+                      - text: 43 min. ago
+                    - generic [ref=e814]:
+                      - paragraph [ref=e815]: Glyphoras
+                      - paragraph [ref=e816]: "#1048"
+                      - paragraph [ref=e817]:
+                        - generic [ref=e818]: 0.0226 ETH
+                        - generic [ref=e819]: ≈ $37.2
+                  - 'button "Add Glyphora #1048 to the shortlist" [ref=e820] [cursor=pointer]'
+                - generic [ref=e823]:
+                  - link "Listed 5 min. ago Gargoyle gargoyle 3394 0.0056 ETH ≈ $9.238" [ref=e824] [cursor=pointer]:
+                    - /url: /collections/gargoyle/3394
+                    - generic [ref=e826]:
+                      - generic [ref=e827]: Listed
+                      - text: 5 min. ago
+                    - generic [ref=e828]:
+                      - paragraph [ref=e829]: Gargoyle
+                      - paragraph [ref=e830]: gargoyle 3394
+                      - paragraph [ref=e831]:
+                        - generic [ref=e832]: 0.0056 ETH
+                        - generic [ref=e833]: ≈ $9.238
+                  - button "Add gargoyle 3394 to the shortlist" [ref=e834] [cursor=pointer]
+                - generic [ref=e837]:
+                  - 'link "Listed 30 min. ago Facets #913 0.0019 ETH ≈ $3.129" [ref=e838] [cursor=pointer]':
+                    - /url: /collections/facetsart/913
+                    - generic [ref=e840]:
+                      - generic [ref=e841]: Listed
+                      - text: 30 min. ago
+                    - generic [ref=e842]:
+                      - paragraph [ref=e843]: Facets
+                      - paragraph [ref=e844]: "#913"
+                      - paragraph [ref=e845]:
+                        - generic [ref=e846]: 0.0019 ETH
+                        - generic [ref=e847]: ≈ $3.129
+                  - 'button "Add the missing piece #913 to the shortlist" [ref=e848] [cursor=pointer]'
+                - generic [ref=e851]:
+                  - 'link "Listed 24 min. ago JPEGZ #4938 0.0109 ETH ≈ $17.98" [ref=e852] [cursor=pointer]':
+                    - /url: /collections/jpegz/4938
+                    - generic [ref=e854]:
+                      - generic [ref=e855]: Listed
+                      - text: 24 min. ago
+                    - generic [ref=e856]:
+                      - paragraph [ref=e857]: JPEGZ
+                      - paragraph [ref=e858]: "#4938"
+                      - paragraph [ref=e859]:
+                        - generic [ref=e860]: 0.0109 ETH
+                        - generic [ref=e861]: ≈ $17.98
+                  - 'button "Add JPEGZ #4938 to the shortlist" [ref=e862] [cursor=pointer]'
+                - generic [ref=e865]:
+                  - 'link "Listed 13 min. ago RebelKin #5763 0.0031 ETH ≈ $5.109" [ref=e866] [cursor=pointer]':
+                    - /url: /collections/official-rebelkin/5763
+                    - generic [ref=e868]:
+                      - generic [ref=e869]: Listed
+                      - text: 13 min. ago
+                    - generic [ref=e870]:
+                      - paragraph [ref=e871]: RebelKin
+                      - paragraph [ref=e872]: "#5763"
+                      - paragraph [ref=e873]:
+                        - generic [ref=e874]: 0.0031 ETH
+                        - generic [ref=e875]: ≈ $5.109
+                  - 'button "Add RebelKin #5763 to the shortlist" [ref=e876] [cursor=pointer]'
+                - generic [ref=e879]:
+                  - 'link "Listed 6 min. ago Credits #72484 0.00344 ETH ≈ $5.675" [ref=e880] [cursor=pointer]':
+                    - /url: /collections/credits/72484
+                    - generic [ref=e882]:
+                      - generic [ref=e883]: Listed
+                      - text: 6 min. ago
+                    - generic [ref=e884]:
+                      - paragraph [ref=e885]: Credits
+                      - paragraph [ref=e886]: "#72484"
+                      - paragraph [ref=e887]:
+                        - generic [ref=e888]: 0.00344 ETH
+                        - generic [ref=e889]: ≈ $5.675
+                  - 'button "Add Credit #72484 to the shortlist" [ref=e890] [cursor=pointer]'
+              - button "Show more" [ref=e894] [cursor=pointer]
+        - paragraph [ref=e171]: "Listings and sales are read from the OpenSea API. A listing may have been filled or cancelled since it appeared here: the item's own page shows its current price."
+  - contentinfo [ref=e173]:
+    - generic [ref=e174]:
+      - generic "Market data feed" [ref=e175]: Live
+      - note "Demo project. Balances, bids, NFTs and statistics here are not real. Do not send real funds or upload real documents." [ref=e177]:
+        - generic [ref=e180]: Demo project. Do not send real funds.
+      - navigation "Footer" [ref=e181]:
+        - link "Help Center" [ref=e182] [cursor=pointer]:
+          - /url: /help
+        - link "Terms" [ref=e183] [cursor=pointer]:
+          - /url: /terms
+        - link "Privacy" [ref=e184] [cursor=pointer]:
+          - /url: /privacy
+      - generic [ref=e895]:
+        - img "ETH price" [ref=e896]
+        - text: $1,649.58
+      - generic [ref=e185]: © 2026 PureNFT

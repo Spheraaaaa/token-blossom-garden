@@ -2,6 +2,8 @@
 import { Share2, Heart, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
+import { copyText } from "@/lib/clipboard";
+import { notifications } from "@/utils/notifications";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -14,11 +16,16 @@ export const NFTImage = ({ image, name }: NFTImageProps) => {
   const { toast } = useToast();
   const [liked, setLiked] = useState(false);
 
-  const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
+  const handleShare = async () => {
+    const link = window.location.href;
+    if (!(await copyText(link))) {
+      notifications.error.copyFailed(link);
+      return;
+    }
     toast({
       title: "Link copied",
-      description: "NFT link has been copied to clipboard",
+      description: "The link to this NFT is in your clipboard.",
+      variant: "success",
     });
   };
 
@@ -66,8 +73,8 @@ export const NFTImage = ({ image, name }: NFTImageProps) => {
           </motion.div>
         </div>
         
-        {/* Subtle gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        {/* Slight darkening on hover */}
+        <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
       </div>
     </div>
   );

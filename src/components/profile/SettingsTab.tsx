@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Mail, Key, LogOut, AlertTriangle, Eye, EyeOff, CheckCircle2, Check, Circle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { authErrorText } from "@/utils/notifications";
 import { supabase } from "@/lib/supabase";
 
 interface SettingsTabProps {
@@ -22,7 +23,7 @@ const PASSWORD_RULES: { label: string; test: (value: string) => boolean }[] = [
 const inputClass =
   "h-11 rounded-xl border-border bg-background/60 pl-10 transition-colors hover:border-primary/30 focus-visible:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
 
-/** Brand gradient when actionable; a calm neutral pill while the form is incomplete. */
+/** Brand colour when actionable; a calm neutral pill while the form is incomplete. */
 const submitClass =
   "btn-brand h-10 shrink-0 rounded-full px-5 font-semibold disabled:bg-none disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none";
 
@@ -89,8 +90,8 @@ export const SettingsTab = ({ handleLogout, currentEmail }: SettingsTabProps) =>
       }, 5000);
     } catch (error: any) {
       toast({
-        title: "Error",
-        description: error.message || "Failed to update email",
+        title: "Email not changed",
+        description: authErrorText(error, "We couldn't start the email change. Please try again."),
         variant: "destructive"
       });
     } finally {
@@ -105,7 +106,7 @@ export const SettingsTab = ({ handleLogout, currentEmail }: SettingsTabProps) =>
     if (newPassword !== confirmNewPassword) {
       toast({
         title: "Passwords don't match",
-        description: "Please make sure your passwords match",
+        description: "Type the same new password in both fields.",
         variant: "destructive"
       });
       return;
@@ -132,8 +133,8 @@ export const SettingsTab = ({ handleLogout, currentEmail }: SettingsTabProps) =>
       }, 5000);
     } catch (error: any) {
       toast({
-        title: "Error",
-        description: error.message || "Failed to update password",
+        title: "Password not changed",
+        description: authErrorText(error, "Your password stays the same. Please try again."),
         variant: "destructive"
       });
     } finally {

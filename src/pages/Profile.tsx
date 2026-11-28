@@ -1,27 +1,40 @@
 import React, { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { notifications } from "@/utils/notifications";
-import { User, Settings, Wallet, Shield, ShoppingBag } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { DEFAULT_PROFILE_TAB, PROFILE_TABS, profileTabFromSearch } from "@/config/profileTabs";
 import { supabase } from "@/lib/supabase";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
 import FraudWarningDialog from "@/components/FraudWarningDialog";
-import KYCIdentityDialog from "@/components/KYCIdentityDialog";
-import KYCAddressDialog from "@/components/KYCAddressDialog";
 import { UserNFTCollection } from "@/components/nft/UserNFTCollection";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
-import { ProfileInfo } from "@/components/profile/ProfileInfo";
 import { SettingsTab } from "@/components/profile/SettingsTab";
 import { WalletTab } from "@/components/profile/WalletTab";
-import { VerificationTab } from "@/components/profile/VerificationTab";
 import { ExchangeDialog } from "@/components/profile/ExchangeDialog";
 import { useBlockedStatus } from "@/hooks/useBlockedStatus";
+import { useOwnerBids } from "@/hooks/useOwnerBids";
+import { BidsTab } from "@/components/profile/BidsTab";
 import BlockedPage from "@/pages/BlockedPage";
 import type { UserData, Transaction, TransactionTotals, FrozenBalanceInfo } from "@/types/user";
 
 const Profile = () => {
   const { user, signOut } = useSecureAuth();
   const { isBlocked, blockedReason, isLoading: isBlockedLoading } = useBlockedStatus();
+  // The open tab lives in the address (?tab=wallet), so the header menu and plain links can point at one
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = profileTabFromSearch(searchParams);
+  const setActiveTab = (tab: string) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (tab === DEFAULT_PROFILE_TAB) next.delete("tab");
+      else next.set("tab", tab);
+      return next;
+    }, { replace: true });
+  };
+  const [focusedBidNft, setFocusedBidNft] = useState<string | null>(null);
+  const { data: ownerBids } = useOwnerBids(user?.id);
+  const bidCount = ownerBids?.bids.length ?? 0;
   const navigate = useNavigate();
   const [userData, setUserData] = useState<UserData | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -31,8 +44,6 @@ const Profile = () => {
     total_deposits: 0,
     total_withdrawals: 0
   });
-  const [isIdentityDialogOpen, setIsIdentityDialogOpen] = useState(false);
-  const [isAddressDialogOpen, setIsAddressDialogOpen] = useState(false);
   const [frozenBalanceDetails, setFrozenBalanceDetails] = useState<FrozenBalanceInfo[]>([]);
   const [showFrozenDetails, setShowFrozenDetails] = useState(false);
   const [isExchangeDialogOpen, setIsExchangeDialogOpen] = useState(false);
@@ -53,72 +64,8 @@ const Profile = () => {
       notifications.success.logout();
       navigate("/");
     } catch (error) {
-      notifications.error.networkError();
+      notifications.error.signOutFailed(error);
     }
-  };
-
-  const startKYCVerification = () => {
-    try {
-      if (!user?.id) {
-        notifications.error.authRequired();
-        return;
-      }
-      setIsIdentityDialogOpen(true);
-    } catch (error) {
-      console.error("Error starting verification:", error);
-      notifications.error.networkError();
-    }
-  };
-
-  const handleIdentitySuccess = async () => {
-    try {
-      const { data: profileData, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('user_id', user?.id)
-        .single();
-      
-      if (error) throw error;
-      
-      setUserData(prev => prev ? { ...prev, kyc_status: profileData.kyc_status } : null);
-      setIsIdentityDialogOpen(false);
-      setIsAddressDialogOpen(true);
-    } catch (error) {
-      console.error("Error updating profile data:", error);
-      notifications.error.networkError();
-    }
-  };
-
-  const handleAddressSuccess = async () => {
-    try {
-      const { data: profileData, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('user_id', user?.id)
-        .single();
-      
-      if (error) throw error;
-      
-      setUserData(prev => prev ? { ...prev, kyc_status: profileData.kyc_status } : null);
-      setIsAddressDialogOpen(false);
-      
-      notifications.success.verificationSubmitted();
-    } catch (error) {
-      console.error("Error updating profile data:", error);
-      notifications.error.networkError();
-    }
-  };
-
-  const handleAddressClose = () => {
-    setIsAddressDialogOpen(false);
-  };
-
-  const continueKYCVerification = () => {
-    if (!user?.id) {
-      notifications.error.authRequired();
-      return;
-    }
-    setIsAddressDialogOpen(true);
   };
 
   const handleAvatarUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -151,7 +98,7 @@ const Profile = () => {
       notifications.success.avatarUploaded();
     } catch (error) {
       console.error("Error uploading avatar:", error);
-      notifications.error.avatarUploadFailed();
+      notifications.error.avatarUploadFailed(error);
     }
   };
 
@@ -164,12 +111,17 @@ const Profile = () => {
         
         const { data: { user: currentUser }, error: authError } = await supabase.auth.getUser();
         
-        if (authError) {
+        // Having no session is not a failure to load the profile: it is handled just below
+        if (authError && authError.name !== "AuthSessionMissingError") {
           throw authError;
         }
         
         if (!currentUser) {
-          console.log("No user found");
+          // Nobody is signed in: there is no profile to show, so send them to sign in
+          if (isMounted) {
+            notifications.error.authRequired();
+            navigate("/login");
+          }
           return;
         }
         
@@ -283,7 +235,7 @@ const Profile = () => {
         console.error("Error fetching user data:", error);
         
         if (isMounted) {
-          notifications.error.networkError();
+          notifications.error.profileLoadFailed(error);
         }
       } finally {
         if (isMounted) {
@@ -298,28 +250,6 @@ const Profile = () => {
       isMounted = false;
     };
   }, []);
-
-  // Reloads the four balances after an operation that moved money (e.g. a cancelled bid)
-  const refreshBalances = async () => {
-    if (!user?.id) return;
-
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('balance, usdt_balance, frozen_balance, frozen_usdt_balance')
-      .eq('user_id', user.id)
-      .single();
-
-    // On failure the balances already on screen stay as they are
-    if (error || !data) return;
-
-    setUserData(prev => prev ? {
-      ...prev,
-      balance: data.balance?.toString() || "0.0",
-      usdt_balance: data.usdt_balance?.toString() || "0.0",
-      frozen_balance: data.frozen_balance?.toString() || "0.0",
-      frozen_usdt_balance: data.frozen_usdt_balance?.toString() || "0.0"
-    } : prev);
-  };
 
   const fetchMoreTransactions = async () => {
     if (isFetchingNext || !hasMore) return;
@@ -395,27 +325,21 @@ const Profile = () => {
     return <BlockedPage reason={blockedReason} />;
   }
 
-  const tabs = [
-    { value: "profile", label: "Profile", icon: User },
-    { value: "settings", label: "Settings", icon: Settings },
-    { value: "wallet", label: "Wallet", icon: Wallet },
-    { value: "verification", label: "Verification", icon: Shield },
-    { value: "nft", label: "NFTs", icon: ShoppingBag },
-  ];
+  const tabs = PROFILE_TABS.map((tab) => ({ ...tab, count: tab.value === "bids" ? bidCount : 0 }));
+
+  // From an NFT card straight to the bids on that NFT
+  const showBidsFor = (nftId: string) => {
+    setFocusedBidNft(nftId);
+    setActiveTab("bids");
+  };
 
   const tabContentClass =
     "mt-0 focus-visible:outline-none data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-1 data-[state=active]:duration-300";
 
   return (
     <div className="relative min-h-screen">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[360px]"
-        style={{ background: "radial-gradient(50% 100% at 20% 0%, hsl(263 84% 74% / 0.10), transparent 70%)" }}
-      />
-
       <div className="container relative mx-auto px-4 sm:px-6 pt-8 pb-16 md:pt-12">
-        <Tabs defaultValue="profile" className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
           {/* min-w-0 lets the tab strip scroll inside the column instead of widening the page on phones */}
           <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <ProfileHeader userData={userData} handleAvatarUpload={handleAvatarUpload} />
@@ -424,24 +348,38 @@ const Profile = () => {
               aria-label="Account sections"
               className="mt-6 flex h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto rounded-xl border border-border bg-card p-1 lg:flex-col lg:items-stretch lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0"
             >
-              {tabs.map(({ value, label, icon: Icon }) => (
+              {tabs.map(({ value, label, icon: Icon, count }) => (
                 <TabsTrigger
                   key={value}
                   value={value}
-                  className="shrink-0 justify-start gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:shadow-none lg:w-full"
+                  className="relative shrink-0 justify-start gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:shadow-none lg:w-full"
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {label}
+                  {!!count && (
+                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-primary lg:ml-auto">
+                      {count}
+                      <span className="sr-only"> waiting for your answer</span>
+                    </span>
+                  )}
                 </TabsTrigger>
               ))}
             </TabsList>
+
+            {/* Desktop only: on phones the tabs are a sideways strip, and signing out stays in Settings */}
+            <div className="mt-3 hidden border-t border-border pt-3 lg:block">
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300"
+              >
+                <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Log out
+              </button>
+            </div>
           </aside>
 
           <div className="min-w-0">
-            <TabsContent value="profile" className={tabContentClass}>
-              <ProfileInfo userData={userData} />
-            </TabsContent>
-
             <TabsContent value="settings" className={tabContentClass}>
               <SettingsTab handleLogout={handleLogout} currentEmail={userData?.email} />
             </TabsContent>
@@ -458,20 +396,20 @@ const Profile = () => {
                 onLoadMore={fetchMoreTransactions}
                 isFetchingNext={isFetchingNext}
                 hasMore={hasMore}
-                onBalanceChanged={refreshBalances}
-              />
-            </TabsContent>
-
-            <TabsContent value="verification" className={tabContentClass}>
-              <VerificationTab
-                userData={userData}
-                startKYCVerification={startKYCVerification}
-                continueKYCVerification={continueKYCVerification}
               />
             </TabsContent>
 
             <TabsContent value="nft" className={tabContentClass}>
-              <UserNFTCollection />
+              <UserNFTCollection onShowBids={showBidsFor} />
+            </TabsContent>
+
+            <TabsContent value="bids" className={tabContentClass}>
+              <BidsTab
+                userId={user?.id}
+                focusedNftId={focusedBidNft}
+                onFocusChange={setFocusedBidNft}
+                onGoToNfts={() => setActiveTab("nft")}
+              />
             </TabsContent>
           </div>
         </Tabs>
@@ -480,20 +418,6 @@ const Profile = () => {
       <FraudWarningDialog
         isOpen={isFraudWarningOpen}
         onClose={() => setIsFraudWarningOpen(false)}
-      />
-
-      <KYCIdentityDialog
-        isOpen={isIdentityDialogOpen}
-        onClose={() => setIsIdentityDialogOpen(false)}
-        onSuccess={handleIdentitySuccess}
-        userId={user?.id || ''}
-      />
-
-      <KYCAddressDialog
-        isOpen={isAddressDialogOpen}
-        onClose={handleAddressClose}
-        onSuccess={handleAddressSuccess}
-        userId={user?.id || ''}
       />
 
       <ExchangeDialog

@@ -2,6 +2,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Wallet, LockIcon, ArrowRightLeft, CalendarClock, ChevronDown } from "lucide-react";
+import { TokenIcon } from "@/components/icons/TokenIcon";
 import type { UserData, FrozenBalanceInfo, Transaction } from "@/types/user";
 import type { WalletSummary } from "@/hooks/useWallet";
 import { formatEth, HOLD_DAYS } from "@/lib/bids";
@@ -37,7 +38,7 @@ const AssetRow = ({
 }) => (
   <div className="flex items-center justify-between gap-4 py-4">
     <div className="flex items-center gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted">{icon}</span>
+      {icon}
       <div>
         <p className="font-medium text-foreground">{symbol}</p>
         <p className="text-sm text-muted-foreground">{name}</p>
@@ -61,7 +62,6 @@ const Composition = ({ usd }: { usd: NonNullable<WalletSummary["usd"]> }) => {
   const parts = [
     { label: "Available", value: usd.available, color: "bg-primary" },
     { label: "On hold", value: usd.hold, color: "bg-orange-400" },
-    { label: "In bids", value: usd.bids, color: "bg-sky-400" },
   ].filter((part) => part.value > 0);
 
   if (parts.length < 2) return null;
@@ -138,9 +138,8 @@ export const WalletBalance = ({
 
   const nextRelease = frozenBalanceDetails[0];
 
-  const usdtIcon = (
-    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-usdt text-xs font-bold text-white">$</span>
-  );
+  const ethIcon = <TokenIcon token="eth" className="h-10 w-10" />;
+  const usdtIcon = <TokenIcon token="usdt" className="h-10 w-10" />;
 
   return (
     <>
@@ -160,17 +159,17 @@ export const WalletBalance = ({
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 shrink-0 gap-1.5 rounded-full px-3 text-primary hover:bg-primary/10 hover:text-primary"
+              className="group h-9 shrink-0 gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 font-semibold text-primary hover:border-primary/50 hover:bg-primary/15 hover:text-primary"
               onClick={handleRegularExchange}
               aria-label="Exchange currencies"
             >
-              <ArrowRightLeft className="h-3.5 w-3.5" />
+              <ArrowRightLeft className="transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
               Exchange
             </Button>
           </div>
           <div className="mt-2 divide-y divide-border">
             <AssetRow
-              icon={<img src="/lovable-uploads/7dcd0dff-e904-44df-813e-caf5a6160621.png" alt="" className="h-6 w-6" />}
+              icon={ethIcon}
               name="Ethereum"
               symbol="ETH"
               amount={trimDecimals(userData?.balance)}
@@ -201,11 +200,11 @@ export const WalletBalance = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-8 shrink-0 gap-1.5 rounded-full px-3 text-orange-400 hover:bg-orange-500/10 hover:text-orange-300"
+                className="group h-9 shrink-0 gap-2 rounded-full border border-orange-500/25 bg-orange-500/10 px-4 font-semibold text-orange-400 hover:border-orange-500/50 hover:bg-orange-500/15 hover:text-orange-300"
                 onClick={handleFrozenExchange}
                 aria-label="Exchange funds on hold"
               >
-                <ArrowRightLeft className="h-3.5 w-3.5" />
+                <ArrowRightLeft className="transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
                 Exchange
               </Button>
             )}
@@ -215,7 +214,7 @@ export const WalletBalance = ({
             <>
               <div className="mt-2 divide-y divide-border">
                 <AssetRow
-                  icon={<img alt="" className="h-6 w-6" src="/lovable-uploads/7d7924fa-23c2-468e-b4e6-439e242022e9.png" />}
+                  icon={ethIcon}
                   name="Ethereum"
                   symbol="ETH"
                   amount={trimDecimals(userData?.frozen_balance)}

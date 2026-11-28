@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, Shield, CheckCircle2 } from "lucide-react";
+import { Activity, ArrowRight, Image, Layers } from "lucide-react";
+import { LotSlider, type Lot } from "./LotSlider";
 
-const trustBadges = [
-  { icon: Shield, text: "Escrow Protection" },
-  { icon: CheckCircle2, text: "Verified Creators" },
-  { icon: Star, text: "Trusted Platform" },
+// What the site shows, in three words each: said plainly next to the two ways in
+const facts = [
+  { icon: Activity, text: "Live market prices" },
+  { icon: Layers, text: "Top Ethereum collections" },
+  { icon: Image, text: "Freshly listed NFTs" },
 ];
 
 const stats = [
@@ -16,62 +18,80 @@ const stats = [
 /** Staggered entrance delay for the hero's single motion moment. */
 const rise = (step: number) => ({ animationDelay: `${80 + step * 90}ms` });
 
-export const HeroSection = () => {
+interface HeroSectionProps {
+  /** Freshly listed pieces for the slider beside the headline */
+  lots: Lot[];
+  isLoadingLots: boolean;
+}
+
+export const HeroSection = ({ lots, isLoadingLots }: HeroSectionProps) => {
+  const hasSlider = isLoadingLots || lots.length > 0;
+
   return (
     <div className="relative overflow-hidden">
-      {/* Ambient light: violet from above, green from the lower right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 50% 0%, hsl(263 84% 74% / 0.16), transparent 70%), radial-gradient(70% 45% at 50% 115%, hsl(142 76% 36% / 0.12), transparent 70%)",
-        }}
-      />
-
-      <div className="container relative mx-auto px-4 sm:px-6 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1
-            className="hero-rise font-display text-[2.75rem] leading-[1.02] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-[-0.035em]"
-            style={rise(0)}
-          >
-            <span className="block text-foreground">Buy &amp; Sell</span>
-            <span className="block text-primary">Digital NFTs</span>
-          </h1>
-
-          <p
-            className="hero-rise mx-auto mt-7 max-w-2xl text-lg md:text-xl leading-relaxed text-muted-foreground"
-            style={rise(1)}
-          >
-            The most trusted NFT marketplace with verified creators,
-            <span className="font-semibold text-foreground"> low fees</span>, and
-            <span className="font-semibold text-foreground"> secure transactions</span>.
-          </p>
-
-          <ul
-            className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground"
-            style={rise(2)}
-          >
-            {trustBadges.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hero-rise mt-10 flex justify-center" style={rise(3)}>
-            <Link
-              to="/marketplace"
-              className="btn-brand group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold"
+      <div className="container relative mx-auto px-4 pb-20 pt-10 sm:px-6 md:pb-28 md:pt-16">
+        <div
+          className={
+            hasSlider
+              ? "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:gap-16 xl:gap-24"
+              : "max-w-4xl"
+          }
+        >
+          <div>
+            <h1
+              className="hero-rise font-display text-[2.75rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl md:text-7xl xl:text-[5.5rem]"
+              style={rise(0)}
             >
-              Explore Marketplace
-              <ArrowRight
-                className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+              <span className="block text-foreground">NFT art,</span>
+              <span className="block text-primary">live market.</span>
+            </h1>
+
+            <p
+              className="hero-rise mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl"
+              style={rise(1)}
+            >
+              Browse <span className="font-semibold text-foreground">freshly listed NFTs</span> and follow the
+              top Ethereum collections at
+              <span className="font-semibold text-foreground"> live market prices</span>.
+            </p>
+
+            <div className="hero-rise mt-9 flex flex-wrap items-center gap-3" style={rise(2)}>
+              <Link
+                to="/marketplace"
+                className="btn-brand group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold"
+              >
+                Explore Marketplace
+                <ArrowRight
+                  className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                to="/collections"
+                className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-base font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                Browse Collections
+              </Link>
+            </div>
+
+            <ul
+              className="hero-rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground"
+              style={rise(3)}
+            >
+              {facts.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-center gap-2">
+                  <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {hasSlider && (
+            <div className="hero-rise mx-auto w-full max-w-[31rem] lg:mx-0" style={rise(2)}>
+              <LotSlider lots={lots} isLoading={isLoadingLots} />
+            </div>
+          )}
         </div>
 
         <dl

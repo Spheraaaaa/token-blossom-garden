@@ -1,13 +1,14 @@
 
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Header } from "./components/Header";
-import { Footer } from "./components/Footer";
 import Index from "./pages/Index";
 import Marketplace from "./pages/Marketplace";
+import Collections from "./pages/Collections";
+import CollectionDetail from "./pages/CollectionDetail";
+import CollectionItem from "./pages/CollectionItem";
 import NFTDetail from "./pages/NFTDetail";
 import HelpCenter from "./pages/HelpCenter";
 import Profile from "./pages/Profile";
@@ -22,6 +23,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Deposit from "./pages/Deposit";
 import Withdraw from "./pages/Withdraw";
+import { StatusBar } from "./components/StatusBar";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 
@@ -33,12 +35,14 @@ const App = () => (
       <TooltipProvider>
         <div className="min-h-screen flex flex-col">
           <Toaster />
-          <Sonner />
           <Header />
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/marketplace" element={<Marketplace />} />
+              <Route path="/collections" element={<Collections />} />
+              <Route path="/collections/:slug" element={<CollectionDetail />} />
+              <Route path="/collections/:slug/:identifier" element={<CollectionItem />} />
               <Route path="/nft/:id" element={<NFTDetail />} />
               <Route path="/help" element={<HelpCenter />} />
               <Route path="/profile" element={<Profile />} />
@@ -57,7 +61,7 @@ const App = () => (
               <Route path="/privacy" element={<PrivacyPolicy />} />
             </Routes>
           </main>
-          <Footer />
+          <StatusBar />
         </div>
       </TooltipProvider>
     </QueryClientProvider>

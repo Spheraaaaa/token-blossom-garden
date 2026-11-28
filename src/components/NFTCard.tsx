@@ -266,7 +266,7 @@ export const NFTCard = ({
                           onClick={handleSellNFT} 
                           size="sm"
                           variant="default"
-                          className="h-6 md:h-8 px-2 md:px-3 text-xs rounded-md md:rounded-lg optimized-gradient hover:from-accent/80 hover:to-primary/80 transition-all duration-200 hover:scale-105 hw-accelerated"
+                          className="h-6 md:h-8 px-2 md:px-3 text-xs rounded-md md:rounded-lg optimized-gradient transition-all duration-200 hover:scale-105 hw-accelerated"
                           title="Sell NFT"
                         >
                           <Tag className="h-3 w-3 md:h-3.5 md:w-3.5 mr-1" />

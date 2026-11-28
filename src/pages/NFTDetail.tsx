@@ -12,7 +12,6 @@ import { PurchaseButton } from "@/components/nft/PurchaseButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ActiveBids from "@/components/nft/ActiveBids";
-import { BidPanel } from "@/components/nft/BidPanel";
 import type { NFT } from "@/types/nft";
 import { useState, useEffect } from "react"; 
 import { motion } from "framer-motion";
@@ -148,16 +147,7 @@ const NFTDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background/98 to-background/95 relative">
-      {/* Clean background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/2 to-accent/1" />
-      
-      {/* Elegant floating elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/4 w-[300px] h-[300px] bg-gradient-to-br from-primary/6 via-accent/4 to-transparent rounded-full blur-3xl animate-simple-float opacity-40" />
-        <div className="absolute bottom-1/4 right-1/4 w-[200px] h-[200px] bg-gradient-to-br from-accent/4 via-secondary/3 to-transparent rounded-full blur-2xl animate-simple-float opacity-30" style={{ animationDelay: '2s' }} />
-      </div>
-
+    <div className="min-h-screen bg-background relative">
       <div className="container mx-auto px-6 pt-24 pb-16 relative z-10">
         <motion.div 
           initial={{ x: -20, opacity: 0 }} 
@@ -223,7 +213,7 @@ const NFTDetail = () => {
                     </div>
                   )}
                   {isOwned && (
-                    <div className="bg-gradient-to-r from-primary/20 to-accent/20 px-4 py-2 rounded-xl border border-primary/30 text-sm">
+                    <div className="bg-primary/15 px-4 py-2 rounded-xl border border-primary/30 text-sm">
                       <p className="text-primary font-medium">You own this</p>
                     </div>
                   )}
@@ -241,7 +231,7 @@ const NFTDetail = () => {
 
             <motion.div variants={itemVariants} className="flex gap-4">
               {isOwned ? (
-                <div className="w-full py-5 px-8 text-center bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/30 rounded-2xl backdrop-blur-xl shadow-lg">
+                <div className="w-full py-5 px-8 text-center bg-primary/15 border border-primary/30 rounded-2xl">
                   <p className="text-xl font-bold text-primary">
                     You own this NFT
                   </p>
@@ -274,17 +264,6 @@ const NFTDetail = () => {
                 </>
               )}
             </motion.div>
-
-            {/* Offers go to a seller, so only NFTs listed by another user can be bid on */}
-            {user && nft.owner_id && isForSale && !isOwned && (
-              <motion.div variants={itemVariants}>
-                <BidPanel
-                  nftId={nft.id}
-                  userId={user.id}
-                  balance={userData ? Number(userData.balance ?? 0) : null}
-                />
-              </motion.div>
-            )}
 
             <motion.div variants={itemVariants}>
               <NFTDetails

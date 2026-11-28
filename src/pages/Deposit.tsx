@@ -1,337 +1,318 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
+import { QRCodeSVG } from "qrcode.react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2, HelpCircle, ExternalLink, ArrowLeft, ArrowDownCircle, Copy, CheckCircle, AlertCircle, Shield } from "lucide-react";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { ArrowLeft, Loader2, AlertCircle, CheckCircle2, Copy, Check, FlaskConical } from "lucide-react";
+import { Panel } from "@/components/profile/Panel";
+import { TokenIcon } from "@/components/icons/TokenIcon";
 import { useToast } from "@/hooks/use-toast";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { copyText } from "@/lib/clipboard";
+import { notifications, notifyFailure } from "@/utils/notifications";
 import { supabase } from "@/lib/supabase";
 import { useSecureAuth } from "@/hooks/useSecureAuth";
-import { DEPOSIT_ADDRESSES } from "@/config/wallets";
+import { DEPOSIT_NETWORKS, type DepositNetworkKey } from "@/config/wallets";
+import { useDepositAddresses } from "@/hooks/useDepositAddresses";
+
+const submitClass =
+  "btn-brand h-11 shrink-0 rounded-full px-6 font-semibold disabled:bg-none disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none";
 
 const Deposit = () => {
   const navigate = useNavigate();
   const { user } = useSecureAuth();
-  const [step, setStep] = useState<'amount' | 'hash'>('amount');
-  const [depositAmount, setDepositAmount] = useState("");
+  const { toast } = useToast();
+  const [selectedNetwork, setSelectedNetwork] = useState<DepositNetworkKey>("eth");
   const [transactionHash, setTransactionHash] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const { toast } = useToast();
-  const walletAddress = DEPOSIT_ADDRESSES.eth;
+
+  const network = DEPOSIT_NETWORKS[selectedNetwork];
+  // null until the database has said which address this account deposits to
+  const { addresses } = useDepositAddresses(user?.id);
+  const address = addresses ? addresses[selectedNetwork] : null;
+
+  useEffect(() => {
+    const prev = document.title;
+    document.title = "Deposit — PureNFT";
+    return () => { document.title = prev; };
+  }, []);
+
+  const handleSelectNetwork = (key: DepositNetworkKey) => {
+    setSelectedNetwork(key);
+    setTransactionHash("");
+    setCopied(false);
+  };
 
   const validateHash = (hash: string) => {
     if (hash.length < 10) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Invalid hash, please check your input"
+        title: "Check the transaction hash",
+        description: "This is too short to be a transaction hash. Paste the full hash from your wallet."
       });
       return false;
     }
     return true;
   };
 
-  const handleSubmit = async () => {
-    if (!validateHash(transactionHash)) {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!address || !validateHash(transactionHash)) {
       return;
     }
 
     setIsSubmitting(true);
-    
+
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
+      // The addresses are shared by all users, so the hash is what ties a transfer to
+      // this account. The page does not know how much was sent: the amount is filled
+      // in from the transaction itself when the deposit is confirmed.
       const { error } = await supabase
         .from('transactions')
         .insert([{
           user_id: user?.id,
           type: 'deposit',
-          amount: parseFloat(depositAmount),
+          amount: 0,
           status: 'pending',
-          wallet_address: walletAddress,
-          hash: transactionHash
+          wallet_address: address,
+          hash: transactionHash,
+          currency_type: network.currency
         }]);
-      
+
       if (error) throw error;
-      
+
       toast({
-        title: "Deposit Requested",
-        description: `Your deposit request for ${depositAmount} ETH has been submitted`,
+        title: "Deposit submitted",
+        description: `Your ${network.asset} transfer was sent for confirmation`,
         variant: "default"
       });
-      
+
       navigate('/profile');
     } catch (error) {
       console.error("Error processing deposit:", error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Something went wrong. Please try again."
-      });
+      notifyFailure("Deposit not submitted", "The deposit wasn't recorded. Please submit the hash again.", error);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleNextStep = () => {
-    const amount = parseFloat(depositAmount);
-    if (!depositAmount || amount <= 0) {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Please enter a valid amount greater than 0"
-      });
+  const copyToClipboard = async () => {
+    if (!address) return;
+    if (!(await copyText(address))) {
+      notifications.error.copyFailed(address);
       return;
     }
-    setStep('hash');
-  };
-
-  const handleCancel = () => {
-    // Left behind by the countdown this page used to show
-    localStorage.removeItem('countdownEndTime');
-    navigate('/profile');
-  };
-
-  const handleTelegramHelp = () => {
-    window.open('https://t.me/purenftsupport', '_blank');
-  };
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(walletAddress);
     setCopied(true);
     toast({
-      title: "Address copied to clipboard",
-      description: "You can now paste it into your wallet"
+      title: "Address copied",
+      description: "You can now paste it into your wallet.",
+      variant: "success"
     });
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const hasHash = transactionHash !== "";
+  const hashLooksValid = network.hashPattern.test(transactionHash);
+
   return (
-    <div className="container mx-auto py-8 px-4 mt-16 min-h-screen">
-      <div className="max-w-5xl mx-auto">
-        <Button 
-          variant="ghost" 
+    <div className="relative min-h-screen">
+      <div className="container relative mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6 md:pt-12">
+        <Button
+          variant="ghost"
           onClick={() => navigate('/profile')}
-          className="mb-6 pl-0 text-muted-foreground flex items-center gap-2 hover:bg-transparent hover:text-primary transition-colors"
+          className="mb-6 flex items-center gap-2 pl-0 text-muted-foreground transition-colors hover:bg-transparent hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to profile
         </Button>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Main flow */}
-          <div className="md:col-span-2">
-            <Card className="border-border/50 shadow-xl transition-all duration-300 backdrop-blur-xl bg-card/90 overflow-hidden rounded-2xl">
-              <CardHeader className="relative pb-2">
-                <div>
-                  <CardTitle className="text-xl font-semibold text-foreground flex items-center gap-2">
-                    <div className="p-2 rounded-md bg-muted/30 border border-border/50">
-                      <ArrowDownCircle className="w-5 h-5 text-muted-foreground" />
-                    </div>
-                    Deposit
-                  </CardTitle>
-                  <CardDescription className="text-muted-foreground mt-1">
-                    Add funds to your wallet
-                  </CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent className="relative space-y-6 pt-4">
-                {step === 'amount' ? (
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <label className="text-sm font-medium text-muted-foreground">
-                          Amount (ETH)
-                        </label>
-                        <span className="text-xs text-muted-foreground">
-                          Min: 0.0001 ETH
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+          <Panel
+            title="Deposit"
+            description="Send test funds to the address below, then confirm the transfer with its transaction hash"
+            footer={
+              <>
+                <p className="text-sm text-muted-foreground">
+                  The hash is how your transfer is matched to your account
+                </p>
+                <Button
+                  type="submit"
+                  form="deposit-form"
+                  disabled={!address || !transactionHash || isSubmitting}
+                  className={submitClass}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    "Confirm deposit"
+                  )}
+                </Button>
+              </>
+            }
+          >
+            <form id="deposit-form" onSubmit={handleSubmit} className="space-y-8">
+              {/* Network */}
+              <div>
+                <p id="deposit-network-label" className="text-sm font-medium text-foreground">What you are sending</p>
+                <RadioGroup
+                  value={selectedNetwork}
+                  onValueChange={(value) => handleSelectNetwork(value as DepositNetworkKey)}
+                  aria-labelledby="deposit-network-label"
+                  className="mt-3 grid gap-3 sm:grid-cols-2"
+                >
+                  {(Object.keys(DEPOSIT_NETWORKS) as DepositNetworkKey[]).map((key) => {
+                    const option = DEPOSIT_NETWORKS[key];
+                    const selected = selectedNetwork === key;
+
+                    return (
+                      <label
+                        key={key}
+                        htmlFor={`deposit-network-${key}`}
+                        className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+                          selected ? "border-primary/60 bg-primary/5" : "border-border hover:border-primary/30"
+                        }`}
+                      >
+                        <TokenIcon token={key === "eth" ? "eth" : "usdt"} className="h-10 w-10" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-medium text-foreground">{option.asset}</span>
+                          <span className="block text-sm text-muted-foreground">{option.network}</span>
                         </span>
-                      </div>
-                      <div className="relative">
-                        <Input
-                          type="number"
-                          step="0.0001"
-                          min="0.0001"
-                          value={depositAmount}
-                          onChange={(e) => setDepositAmount(e.target.value)}
-                          placeholder="Enter amount"
-                          className="bg-background/60 border border-border/50 focus-visible:ring-2 focus-visible:ring-ring pr-16"
-                        />
-                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-foreground/80 bg-muted/30 px-2 py-0.5 rounded">
-                          ETH
-                        </span>
-                      </div>
-                    </div>
+                        {/* The site makes every button at least 42px on phones, so the button is the
+                            tap target and the 16px ring is drawn inside it. */}
+                        <RadioGroupPrimitive.Item
+                          value={key}
+                          id={`deposit-network-${key}`}
+                          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                        >
+                          <span className="flex h-4 w-4 items-center justify-center rounded-full border border-primary">
+                            <RadioGroupPrimitive.Indicator className="h-2 w-2 rounded-full bg-primary" />
+                          </span>
+                        </RadioGroupPrimitive.Item>
+                      </label>
+                    );
+                  })}
+                </RadioGroup>
+              </div>
 
-                    {parseFloat(depositAmount) > 0 && (
-                      <div className="p-3 border border-border/50 rounded-lg bg-muted/20 space-y-1 animate-in fade-in">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Deposit Amount:</span>
-                          <span className="font-medium text-foreground">{depositAmount} ETH</span>
-                        </div>
-                        <div className="h-px bg-border my-1"></div>
-                        <div className="flex justify-between text-sm font-medium">
-                          <span className="text-muted-foreground">You'll receive:</span>
-                          <span className="text-foreground">{parseFloat(depositAmount) > 0 ? parseFloat(depositAmount).toFixed(4) : '0.0000'} ETH</span>
-                        </div>
-                      </div>
-                    )}
-
-                    <Button 
-                      className="w-full" 
-                      onClick={handleNextStep}
-                    >
-                      Continue
-                    </Button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="rounded-lg border border-border/50 bg-muted/20 p-4">
-                      <p className="text-center text-sm text-foreground font-medium">
-                        Request created for {depositAmount} ETH
-                      </p>
-                    </div>
-                    
-                    <div className="space-y-3 mt-4">
-                      <h3 className="font-medium text-foreground flex items-center gap-2">
-                        <ArrowDownCircle className="h-4 w-4 text-muted-foreground" />
-                        Send ETH to the PureNFT deposit address
-                      </h3>
-                      <div className="bg-muted/20 p-4 rounded-md border border-border/50 hover:border-primary/30 transition-colors group">
-                        <div className="flex justify-between items-center">
-                          <div className="break-all font-mono text-foreground/90 text-sm">
-                            {walletAddress}
-                          </div>
-                          <Button 
-                            variant="ghost" 
-                            size="icon" 
-                            onClick={copyToClipboard}
-                            className="ml-2 h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-accent/20"
-                          >
-                            {copied ? <CheckCircle className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
-                          </Button>
-                        </div>
-                        <div className="mt-2 text-xs text-muted-foreground flex items-center gap-1">
-                          <AlertCircle className="h-3 w-3" />
-                          ERC-20 Network Only
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <label className="text-sm font-medium text-muted-foreground">
-                          Transaction Hash
-                        </label>
-                        <TooltipProvider>
-                          <Tooltip>
-                            <TooltipTrigger>
-                              <HelpCircle className="h-4 w-4 text-primary/60" />
-                            </TooltipTrigger>
-                            <TooltipContent className="max-w-sm bg-background/95 backdrop-blur-sm border-primary/20">
-                              <p>This is the transaction ID. After successful withdrawal of funds from another wallet, you will need to provide a confirmation with the number that appears in the other wallet.</p>
-                              <Button 
-                                variant="link" 
-                                className="mt-2 h-auto p-0 text-primary"
-                                onClick={handleTelegramHelp}
-                              >
-                                I need help <ExternalLink className="ml-1 h-3 w-3" />
-                              </Button>
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      </div>
-                      <Input
-                        value={transactionHash}
-                        onChange={(e) => setTransactionHash(e.target.value)}
-                        placeholder="Enter transaction hash"
-                        className="font-mono bg-background/60 border border-border/50 focus-visible:ring-2 focus-visible:ring-ring"
-                      />
-                    </div>
-
-                    <div className="flex gap-2">
-                      <Button 
-                        variant="outline"
-                        className="flex-1"
-                        onClick={handleCancel}
-                      >
-                        Cancel
-                      </Button>
-                      <Button 
-                        className="flex-1" 
-                        onClick={handleSubmit}
-                        disabled={!transactionHash || isSubmitting}
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            Processing...
-                          </>
-                        ) : (
-                          'Confirm'
-                        )}
-                      </Button>
-                    </div>
-
-                    <div className="text-center mt-2">
-                      <Button
-                        variant="link"
-                        className="h-auto p-0"
-                        onClick={handleTelegramHelp}
-                      >
-                        Need help? <ExternalLink className="ml-0.5 h-3 w-3" />
-                      </Button>
-                    </div>
-                  </>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Info aside */}
-          <div>
-            <Card className="border-border/50 bg-card/80 backdrop-blur-xl rounded-2xl">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base font-semibold flex items-center gap-2 text-foreground">
-                  <Shield className="h-4 w-4" /> How deposits work
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 text-sm text-muted-foreground">
-                <div className="space-y-2">
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5">1.</span>
-                    <p>Enter the amount and create a deposit request.</p>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5">2.</span>
-                    <p>Send ETH to the provided ERC‑20 address.</p>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5">3.</span>
-                    <p>Paste the transaction hash and confirm.</p>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5">4.</span>
-                    <p>We verify and credit your balance.</p>
-                  </div>
+              {/* Address */}
+              <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+                <div className="shrink-0 rounded-2xl bg-white p-3">
+                  {address ? (
+                    <QRCodeSVG
+                      value={network.qrValue(address)}
+                      size={168}
+                      level="M"
+                      bgColor="#ffffff"
+                      fgColor="#0b1020"
+                      title={`QR code of the ${network.asset} deposit address on the ${network.network}`}
+                    />
+                  ) : (
+                    <div className="h-[168px] w-[168px] animate-pulse rounded-lg bg-slate-200" aria-hidden="true" />
+                  )}
                 </div>
-                <div className="h-px bg-border" />
-                <div className="space-y-2">
-                  
-                  <div className="flex items-center gap-2"><AlertCircle className="h-4 w-4" /> Network: ERC‑20 only</div>
-                  <div className="flex items-center gap-2"><AlertCircle className="h-4 w-4" /> Min amount: 0.0001 ETH</div>
-                  <Button variant="link" className="px-0 h-auto" onClick={handleTelegramHelp}>Need help? <ExternalLink className="ml-1 h-3 w-3" /></Button>
+
+                <div className="min-w-0 flex-1 self-stretch">
+                  <p className="text-sm font-medium text-foreground">
+                    {network.asset} deposit address
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">{network.network}</p>
+                  {address ? (
+                    <p className="mt-3 break-all font-mono text-base leading-relaxed text-foreground" data-testid="deposit-address">
+                      {address}
+                    </p>
+                  ) : (
+                    <p className="mt-3 text-base leading-relaxed text-muted-foreground" aria-live="polite">
+                      Loading address…
+                    </p>
+                  )}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={copyToClipboard}
+                    disabled={!address}
+                    className="mt-4 h-10 gap-2 rounded-full px-5"
+                  >
+                    {copied ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
+                    {copied ? "Copied" : "Copy address"}
+                  </Button>
+                  <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-amber-200">
+                    <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                    <span>
+                      Test network only. This is a demo: do not send real {network.asset} to this address.
+                    </span>
+                  </p>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+
+              {/* Hash */}
+              <div>
+                <label htmlFor="deposit-hash" className="text-sm font-medium text-foreground">
+                  Transaction hash
+                </label>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  After you send the transfer, your wallet shows its hash (also called transaction ID). Paste it here.
+                </p>
+                <Input
+                  id="deposit-hash"
+                  value={transactionHash}
+                  onChange={(e) => setTransactionHash(e.target.value)}
+                  placeholder={selectedNetwork === "eth" ? "0x..." : "Transaction ID"}
+                  autoComplete="off"
+                  spellCheck={false}
+                  aria-describedby="deposit-hash-hint"
+                  className="mt-2 h-12 font-mono text-sm"
+                />
+                <p
+                  id="deposit-hash-hint"
+                  className={`mt-2 flex items-start gap-2 text-sm ${
+                    !hasHash ? "text-muted-foreground" : hashLooksValid ? "text-accent" : "text-amber-200"
+                  }`}
+                >
+                  {hasHash && (hashLooksValid ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ))}
+                  <span>
+                    {!hasHash
+                      ? network.hashHint
+                      : hashLooksValid
+                        ? "The format is right."
+                        : `Check the hash. ${network.hashHint}`}
+                  </span>
+                </p>
+              </div>
+            </form>
+          </Panel>
+
+          <aside className="space-y-6">
+            <Panel title="How it works">
+              <ol className="space-y-5 text-sm">
+                {[
+                  ["Send test funds", `Scan the QR code or copy the address in a wallet set to the ${network.network}.`],
+                  ["Paste the transaction hash", "Your wallet shows it once the transfer is sent."],
+                  ["Wait for confirmation", "The request appears in your transaction history as Pending. The team checks the transaction and credits the amount it carries."],
+                ].map(([title, text], index) => (
+                  <li key={title} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold tabular-nums text-primary">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <p className="font-medium text-foreground">{title}</p>
+                      <p className="mt-0.5 leading-relaxed text-muted-foreground">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Panel>
+
+          </aside>
         </div>
       </div>
     </div>

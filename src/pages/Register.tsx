@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
+import { notifications } from "@/utils/notifications";
 import {
   Select,
   SelectContent,
@@ -68,21 +69,13 @@ const Register = () => {
 
     try {
       if (password !== confirmPassword) {
-        toast({
-          title: "Error",
-          description: "Passwords do not match",
-          variant: "destructive",
-        });
+        notifications.error.passwordMismatch();
         setIsLoading(false);
         return;
       }
 
       if (!seedAccessAgreed || !seedTransferAgreed || !policyAgreed) {
-        toast({
-          title: "Error",
-          description: "Please agree to all terms",
-          variant: "destructive",
-        });
+        notifications.error.termsNotAccepted();
         setIsLoading(false);
         return;
       }
@@ -109,18 +102,15 @@ const Register = () => {
         if (signInError) throw signInError;
 
         toast({
-          title: "Success",
-          description: "Registration successful! You are now logged in.",
+          title: "Account created",
+          description: "You are now signed in.",
+          variant: "success",
         });
         
         navigate("/profile");
       }
     } catch (error) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
+      notifications.error.registrationFailed(error);
     } finally {
       setIsLoading(false);
     }
@@ -131,9 +121,7 @@ const Register = () => {
   if (user) return null;
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center px-4 py-12 bg-gradient-to-br from-background via-background/98 to-background/95">
-      {/* Clean background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/2 to-accent/1" />
+    <div className="min-h-screen relative flex items-center justify-center px-4 py-12 bg-background">
       
       {/* Elegant floating elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
@@ -274,7 +262,7 @@ const Register = () => {
             </div>
 
             <div className="flex flex-col space-y-4">
-              <Button type="submit" disabled={isLoading} variant="gradient" className="h-11 w-full">
+              <Button type="submit" disabled={isLoading} variant="brand" className="h-11 w-full">
                 {isLoading ? "Creating Account..." : "Create Account"}
               </Button>
 
