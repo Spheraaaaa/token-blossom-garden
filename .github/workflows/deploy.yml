@@ -1,0 +1,48 @@
+# Deploys the site to the server on every push to main.
+# GitHub connects over SSH, pulls the new code and rebuilds the Docker containers.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   SSH_HOST        server IP or hostname
+#   SSH_USER        user that can run docker (e.g. root or a user in the docker group)
+#   SSH_PRIVATE_KEY private key whose public half is in ~/.ssh/authorized_keys on the server
+# Optional:
+#   SSH_PORT        defaults to 22
+#   DEPLOY_PATH     folder with the cloned repo on the server, defaults to ~/purenft
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the current one
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          COMMIT: ${{ github.sha }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          envs: DEPLOY_PATH,COMMIT
+          command_timeout: 15m
+          script: |
+            set -e
+            cd "${DEPLOY_PATH:-$HOME/purenft}"
+            git fetch --prune origin main
+            # Exactly the pushed commit; deploy.env is git-ignored, so it is kept
+            git reset --hard "$COMMIT"
+            docker compose --env-file deploy.env up -d --build --remove-orphans
+            docker image prune -f
+            echo "Deployed $(git log -1 --format='%h %s')"
